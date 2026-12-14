@@ -18,7 +18,10 @@ export const IconPresentation = ({ className, size = 22 }: P) => (
 export const IconSparkles = ({ className, size = 22 }: P) => (
   <svg {...base(size)} className={className}><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z" /><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z" /></svg>
 );
-export const IconBuilding = ({ className, size = 22 }: P) => (
+export const IconGauge = ({ className, size = 22 }: P) => (
+  <svg {...base(size)} className={className}><path d="M4 18a8 8 0 1 1 16 0" /><path d="M12 18l4-5" /><path d="M12 18h.01" /></svg>
+);
+export const IconBuilding =({ className, size = 22 }: P) => (
   <svg {...base(size)} className={className}><rect x="4" y="3" width="16" height="18" rx="2" /><path d="M9 21v-4h6v4" /><path d="M8 7h.01M12 7h.01M16 7h.01M8 11h.01M12 11h.01M16 11h.01" /></svg>
 );
 export const IconLayers = ({ className, size = 22 }: P) => (

@@ -1,218 +1,204 @@
 import type { Metadata } from "next";
+import { CONTACT } from "@/lib/contact";
+import { IconFile, IconLinkedIn, IconMail } from "@/components/ui/Icons";
 
 export const metadata: Metadata = {
-  title: "Resume — Garrett Young",
-  description: "Resume of Garrett Young, Product Manager / Product-Focused Technical Professional.",
+  title: "Résumé | Garrett Young",
+  description: "Résumé of Garrett Young, product-focused technical professional seeking an Associate Product Manager role.",
 };
 
-const EXPERIENCE = [
+type Role = { title: string; dates: string; bullets: string[] };
+type Job = { company: string; location: string; roles: Role[] };
+
+// Source: "Garrett Young - Resume Draft" Claude Doc (rev 35). Keep the two in sync.
+const EXPERIENCE: Job[] = [
   {
     company: "JobNimbus",
     location: "Lehi, UT",
     roles: [
-      { title: "Escalations Specialist (Product-Focused)", dates: "May 2025 – Present" },
-      { title: "Technical Support Specialist",             dates: "Feb 2025 – May 2025"  },
-    ],
-    bullets: [
-      "Led discovery and validation of multiple CRM feature opportunities using customer feedback, support data, and competitive research",
-      "Developed and presented product proposals to VP and Director of Product, including market fit analysis, development and testing phases, and go-to-market considerations",
-      "Built working proof-of-concept implementations for proposed features, including an AI-guided API integration assistant enabling natural-language integration setup",
-      "Leading iteration on the AI assistant with MCP-based context grounding for accurate, account-specific guidance",
-      "Managed experimental AI token budget to maximize learning while maintaining cost discipline",
-      "Coordinated incident and outage response with Engineering, assessing user impact and contributing to post-incident reliability improvements",
-      "Delivered internal training and documentation to support feature adoption and reduce repeat support issues",
-      "Acted as a product point person for under-owned feature areas, improving prioritization clarity and time-to-resolution",
+      {
+        title: "Knowledge Program Analyst",
+        dates: "Aug 2026 – Present",
+        bullets: [
+          "Designed and built an AI-assisted documentation workflow, in daily use, that keeps the knowledge base current as the product changes: fact-checks update requests against Slack and Confluence, verifies new features in the live app with Playwright, produces annotated screenshots and full article drafts, and flags anything it cannot confirm for human review.",
+          "Defined use cases and acceptance criteria for the Zoom chat and phone virtual agent that answers customer questions from the knowledge base, and worked with Zoom to define a retrieval-optimized article structure, now built into the AI drafting workflow.",
+          "Contribute to interview design and analysis for an ongoing account hierarchy discovery project alongside a senior product designer, and present research findings to the VP of Product.",
+          "Own the external knowledge base and AI chatbot deflection rate. Analyze chats that did not deflect alongside retrieval data to separate content gaps from retrieval faults, so fixes target the right layer.",
+          "Partner with product and marketing managers in launch planning so new features are documented before go-to-market.",
+        ],
+      },
+      {
+        title: "Escalations Specialist (Product-Focused)",
+        dates: "May 2025 – Aug 2026",
+        bullets: [
+          "Identified integration setup complexity as a major source of customer friction from ticket data; built the business case and a working prototype for an AI-powered Integration Assistant and presented it to the VP and Director of Product.",
+          "Spotted a pattern across three unrelated enterprise issues and worked with an engineer to resolve the underlying architectural issue, improving reliability and enabling higher transaction volume through a strategic integration.",
+          "Built AI support automations (Claude API, MCP) that sped up root-cause analysis; contributed to backlog refinement and sprint planning.",
+        ],
+      },
+      { title: "Technical Support Specialist", dates: "Feb 2025 – May 2025", bullets: [] },
     ],
   },
   {
     company: "EasyPost",
     location: "Lehi, UT",
     roles: [
-      { title: "Technical Support Engineer", dates: "July 2024 – Jan 2025" },
-    ],
-    bullets: [
-      "Provided technical support for shipping software and APIs, diagnosing integration and workflow failures",
-      "Investigated issues using SQL and internal tooling to validate data integrity",
-      "Created customer-facing and internal documentation to improve onboarding and reduce repeat inquiries",
-      "Supported incident response and customer enablement efforts, translating technical workflows into clearer onboarding documentation",
-      "Partnered with engineering teams to resolve urgent incidents and improve system reliability",
+      {
+        title: "Technical Support Engineer",
+        dates: "July 2024 – Jan 2025",
+        bullets: [
+          "Partnered with a Senior Implementation Engineer to deploy a production shipping environment for a commercial airline, gathering requirements from warehouse leadership and IT and aligning on costs and timelines; supported API and database integrations using SQL.",
+        ],
+      },
     ],
   },
   {
     company: "Verizon Wireless",
     location: "Riverton, UT",
     roles: [
-      { title: "Sales Specialist", dates: "Sept 2022 – July 2024" },
-    ],
-    bullets: [
-      "Developed and executed sales strategies to increase customer acquisition and retention, exceeding annual quota by 25%+",
-      "Delivered in-store technical troubleshooting and translated complex technical problems into clear recommendations",
-      "Managed inventory flow and high-demand launches, balancing operational execution with customer satisfaction",
-      "Earned top-tier district sales ranking through consistent performance and customer advocacy",
+      {
+        title: "Sales Specialist",
+        dates: "Sept 2022 – July 2024",
+        bullets: ["Guided customers through device selection and technical troubleshooting; exceeded annual sales goals by 25%+."],
+      },
     ],
   },
   {
-    company: "Grandeur Photography",
-    location: "Severance, CO",
-    roles: [
-      { title: "Founder / Photographer", dates: "June 2021 – May 2023" },
-    ],
-    bullets: [
-      "Founded and operated an independent business, owning end-to-end service design, pricing, marketing, and client experience",
-      "Gathered and analyzed client feedback to refine offerings and drive repeat business",
-      "Built and maintained a customer-facing website to support discovery, portfolio review, and booking",
-      "Managed scheduling, finances, and vendor relationships to sustain profitable operations",
-    ],
-  },
-  {
-    company: "University of Utah Hospital",
+    company: "University of Utah Health",
     location: "Salt Lake City, UT",
     roles: [
-      { title: "Health Information Specialist", dates: "Mar 2014 – June 2020" },
-    ],
-    bullets: [
-      "Managed release-of-information requests for insurance billing, audits, and legal cases while ensuring strict compliance with HIPAA and hospital privacy policies",
-      "Worked daily in Epic and PowerChart electronic medical record systems to retrieve, validate, and audit patient documentation across multiple departments",
-      "Performed large-scale medical record indexing and classification using OnBase, improving document accessibility and audit readiness",
-      "Evaluated existing physical inventory workflows and led the selection and implementation of a new warehouse management system for archived records, improving tracking accuracy and retrieval times",
-      "Analyzed operational gaps in record retention and access policies to better align with state and federal regulations, and presented recommendations to senior hospital leadership; proposed changes were adopted organization-wide",
-      "Acted as a liaison between frontline operations, IT, compliance teams, and hospital administrators to improve systems, workflows, and regulatory alignment",
+      {
+        title: "Health Information Specialist",
+        dates: "Mar 2014 – June 2020",
+        bullets: [
+          "Led evaluation and implementation of a cloud-based warehouse management system for archived medical records, defining requirements with the vendor, then trained staff to re-inventory about 50,000 record boxes, improving data accuracy and reducing software costs.",
+          "Researched state and federal retention requirements and recommended replacing a 30-year standard with record-specific periods of 22, 15, or 7 years; adopted system-wide, enabling compliant disposal of thousands of boxes and lower storage costs.",
+        ],
+      },
     ],
   },
+];
+
+const AWARDS = [
+  "AI Builder Day, Utah AI Hackathon (Aug 2026): won a cash bounty on a three-person team building a DME ordering system for BetterRX, shaping clinical workflow and product decisions with a healthcare operations background.",
 ];
 
 const SKILLS = [
-  "Product Discovery & Roadmapping",
-  "Agile / Scrum",
-  "Stakeholder Management",
-  "Data Analysis & Reporting",
-  "API Integrations & Technical Troubleshooting",
-  "CRM Platforms",
-  "SQL, Python, Javascript",
-  "MVC Software Development",
-  "HIPAA Compliance & Healthcare Systems",
-  "Epic, PowerChart, OnBase",
-  "Incident & Outage Response",
+  {
+    group: "Product and analysis",
+    items: ["Product Discovery", "User Research", "Product Requirements", "User Stories", "Acceptance Criteria", "Backlog Management", "Agile / Scrum", "Stakeholder Management", "Go-to-Market Support", "KPI Ownership"],
+  },
+  {
+    group: "AI, technical, healthcare",
+    items: ["Claude API", "Prompt Engineering", "Playwright", "MCP", "APIs", "SQL", "Python", "JavaScript", "Epic", "HIPAA"],
+  },
 ];
+
+function SectionLabel({ children }: { children: React.ReactNode }) {
+  return <h2 className="text-sm font-semibold tracking-[0.08em] uppercase text-site-accent mb-6">{children}</h2>;
+}
 
 export default function Resume() {
   return (
-    <div className="max-w-3xl mx-auto px-6 py-12 sm:py-20">
-
+    <div className="max-w-3xl mx-auto px-6 sm:px-8 py-14 sm:py-20">
       {/* ── HEADER ── */}
-      <div className="mb-10">
-        <h1 className="text-3xl sm:text-4xl font-bold text-site-ink leading-tight mb-1">
-          Garrett Young
-        </h1>
-        <p className="text-site-secondary text-lg mb-5">
-          Product Manager / Product-Focused Technical Professional
-        </p>
-
-        <div className="text-sm text-site-muted space-y-1.5 mb-8">
-          <p>South Jordan, UT</p>
-          <p>
-            <a href="mailto:garrett.bryce.young@gmail.com" className="hover:text-site-ink transition-colors">
-              garrett.bryce.young@gmail.com
-            </a>
-          </p>
-          <p>
-            <a
-              href="https://linkedin.com/in/garrett-young-274179245"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-site-ink transition-colors"
-            >
-              linkedin.com/in/garrett-young-274179245
-            </a>
-          </p>
-        </div>
-
-        <div className="flex gap-3 flex-wrap">
-          <a
-            href="/Garrett_Young_Resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-5 py-2.5 bg-site-warm text-white text-sm font-bold rounded-full hover:bg-site-warm/85 transition-colors"
-          >
-            View PDF
+      <header className="mb-12">
+        <h1 className="font-display font-bold text-4xl sm:text-5xl tracking-tight text-site-ink mb-2">Garrett Young</h1>
+        <p className="text-lg text-site-secondary mb-1">Product-Focused Technical Professional</p>
+        <p className="text-[15px] text-site-muted mb-8">South Jordan, UT · Seeking an Associate Product Manager role</p>
+        <div className="flex flex-wrap gap-3">
+          <a href="/Garrett_Young_Resume.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-site-action text-white text-[15px] font-semibold hover:brightness-110 transition">
+            <IconFile /> PDF résumé
           </a>
-          <a
-            href="/Garrett_Young_Resume.pdf"
-            download="Garrett_Young_Resume.pdf"
-            className="px-5 py-2.5 border border-site-border/40 text-site-ink text-sm font-medium rounded-full hover:border-site-accent/60 hover:bg-site-accent/10 transition-colors"
-          >
-            Download PDF
+          <a href={`mailto:${CONTACT.email}`} className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-site-strong text-site-ink text-[15px] font-medium hover:border-site-accent hover:text-site-accent transition-colors">
+            <IconMail /> Email
+          </a>
+          <a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-site-strong text-site-ink text-[15px] font-medium hover:border-site-accent hover:text-site-accent transition-colors">
+            <IconLinkedIn /> LinkedIn
           </a>
         </div>
-      </div>
-
-      <div className="border-t border-site-border/20 mb-10" />
+      </header>
 
       {/* ── SUMMARY ── */}
-      <section className="mb-12">
-        <p className="text-xs text-site-emerald font-semibold uppercase tracking-widest mb-4">Summary</p>
-        <p className="text-site-secondary text-base leading-relaxed max-w-2xl">
-          Product-focused technical professional with hands-on experience in SaaS product discovery,
-          opportunity validation, and early-stage delivery. Rapidly promoted within a CRM company
-          from Tier 1 to Tier 2 support and escalations, now partnering closely with Product and
-          Engineering to identify feature gaps, validate solutions with real user and market data, and
-          prototype product improvements. Currently leading iteration on an AI-guided API
-          integration assistant designed to reduce integration friction and support burden. Strong
-          technical foundation in APIs, full-stack development, AI-enabled systems, and data-driven
-          problem solving.
+      <section className="mb-14 pt-10 border-t border-site-border">
+        <SectionLabel>Summary</SectionLabel>
+        <p className="text-lg leading-relaxed text-site-lead">
+          Knowledge Program Analyst at a B2B SaaS CRM company who builds AI systems that keep customer-facing documentation
+          accurate as the product changes, and owns the knowledge base and AI chatbot deflection rate as core KPIs.
+          Background in healthcare operations, software implementation, and full-stack development. Seeking an Associate
+          Product Manager role.
         </p>
       </section>
 
-      <div className="border-t border-site-border/20 mb-10" />
-
       {/* ── EXPERIENCE ── */}
-      <section className="mb-12">
-        <p className="text-xs text-site-emerald font-semibold uppercase tracking-widest mb-8">Professional Experience</p>
-
-        <div className="space-y-12 divide-y divide-site-border/15">
-          {EXPERIENCE.map((job, idx) => (
-            <div key={job.company} className={idx > 0 ? "pt-12" : ""}>
-              <div className="mb-4">
-                <p className="text-base font-semibold text-site-ink mb-0.5">
-                  {job.company} <span className="font-normal text-site-muted">— {job.location}</span>
-                </p>
+      <section className="mb-14 pt-10 border-t border-site-border">
+        <SectionLabel>Experience</SectionLabel>
+        <div className="flex flex-col gap-12">
+          {EXPERIENCE.map((job) => (
+            <article key={job.company}>
+              <h3 className="font-display font-semibold text-2xl text-site-ink">
+                {job.company} <span className="font-sans font-normal text-base text-site-muted">· {job.location}</span>
+              </h3>
+              <div className="mt-4 flex flex-col gap-6 border-l-2 border-site-border pl-5">
                 {job.roles.map((role) => (
-                  <p key={role.title} className="text-sm text-site-secondary mt-0.5">
-                    {role.title}
-                    <span className="text-xs text-site-muted"> · {role.dates}</span>
-                  </p>
+                  <div key={role.title}>
+                    <p className="font-semibold text-site-ink">
+                      {role.title} <span className="font-normal text-sm text-site-muted">· {role.dates}</span>
+                    </p>
+                    {role.bullets.length > 0 && (
+                      <ul className="mt-3 flex flex-col gap-2.5">
+                        {role.bullets.map((b) => (
+                          <li key={b} className="flex gap-3 text-[15px] leading-relaxed text-site-secondary">
+                            <span className="w-1.5 h-1.5 rounded-full bg-site-accent/60 mt-2.5 shrink-0" aria-hidden="true" />
+                            {b}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
                 ))}
               </div>
-              <ul className="space-y-2.5 ml-1">
-                {job.bullets.map((bullet, i) => (
-                  <li key={i} className="flex gap-3 items-start text-sm text-site-secondary leading-relaxed">
-                    <span className="w-1.5 h-1.5 rounded-full bg-site-muted/60 mt-1.5 shrink-0" />
-                    {bullet}
-                  </li>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* ── AWARDS ── */}
+      <section className="mb-14 pt-10 border-t border-site-border">
+        <SectionLabel>Awards and projects</SectionLabel>
+        <ul className="flex flex-col gap-2.5">
+          {AWARDS.map((a) => (
+            <li key={a} className="flex gap-3 text-[15px] leading-relaxed text-site-secondary">
+              <span className="w-1.5 h-1.5 rounded-full bg-site-accent/60 mt-2.5 shrink-0" aria-hidden="true" />
+              {a}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* ── EDUCATION ── */}
+      <section className="mb-14 pt-10 border-t border-site-border">
+        <SectionLabel>Education</SectionLabel>
+        <p className="font-semibold text-site-ink">University of Utah <span className="font-normal text-sm text-site-muted">· Salt Lake City, UT</span></p>
+        <p className="text-[15px] text-site-secondary mt-1">B.S. Game Development (Producing Emphasis) · Full Stack Web Development Certificate</p>
+      </section>
+
+      {/* ── SKILLS ── */}
+      <section className="pt-10 border-t border-site-border">
+        <SectionLabel>Skills</SectionLabel>
+        <div className="flex flex-col gap-6">
+          {SKILLS.map((s) => (
+            <div key={s.group}>
+              <p className="text-sm font-semibold text-site-ink mb-3">{s.group}</p>
+              <ul className="flex flex-wrap gap-2">
+                {s.items.map((i) => (
+                  <li key={i} className="px-3 py-1.5 rounded-lg bg-site-surface border border-site-border text-sm text-site-secondary">{i}</li>
                 ))}
               </ul>
             </div>
           ))}
         </div>
       </section>
-
-      <div className="border-t border-site-border/20 mb-10" />
-
-      {/* ── SKILLS ── */}
-      <section className="mb-10">
-        <p className="text-xs text-site-emerald font-semibold uppercase tracking-widest mb-5">Skills</p>
-        <div className="flex flex-wrap gap-2">
-          {SKILLS.map((skill) => (
-            <span
-              key={skill}
-              className="px-3 py-1.5 bg-site-surface border border-site-border/25 rounded-lg text-xs text-site-secondary"
-            >
-              {skill}
-            </span>
-          ))}
-        </div>
-      </section>
-
     </div>
   );
 }
