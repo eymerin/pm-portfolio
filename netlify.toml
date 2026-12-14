@@ -1,6 +1,17 @@
-[build]
-  command = "npm run build"
-  publish = ".next"
+# The portfolio is hosted on Vercel: https://garrettyoungportfolio.vercel.app
+# This Netlify site only forwards the old address (garrettyoungportfolio.netlify.app,
+# still printed on older résumés) to Vercel, keeping the same path.
+# No Next.js build runs here.
 
-[[plugins]]
-  package = "@netlify/plugin-nextjs"
+[build]
+  command = "echo 'Netlify only redirects to Vercel'"
+  publish = "netlify-redirect"
+
+[build.environment]
+  NETLIFY_NEXT_PLUGIN_SKIP = "true"
+
+[[redirects]]
+  from = "/*"
+  to = "https://garrettyoungportfolio.vercel.app/:splat"
+  status = 301
+  force = true
