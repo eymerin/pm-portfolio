@@ -1,12 +1,24 @@
 /** @type {import('tailwindcss').Config} */
+
+// Site colors are CSS variables (see app/globals.css) so the whole site
+// follows the visitor's light/dark setting. Each variable holds "R G B"
+// channels, which keeps Tailwind opacity modifiers like bg-site-ink/10 working.
+const v = (name) => `rgb(var(--c-${name}) / <alpha-value>)`;
+
 module.exports = {
   content: [
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
+    "./lib/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
+        display: ["var(--font-manrope)", "var(--font-inter)", "system-ui", "sans-serif"],
+      },
       colors: {
+        // FreshPrep case study palette (always dark, mirrors the app)
         brand: {
           bg:      '#1C1F28',
           surface: '#2A3240',
@@ -14,6 +26,7 @@ module.exports = {
           accent:  '#3D6A9A',
           muted:   '#CFD9E6',
         },
+        // MakePerfect case study palette (always dark, mirrors the app)
         skill: {
           bg:      '#0f0f0f',
           surface: '#1a1a1a',
@@ -28,21 +41,46 @@ module.exports = {
           red:     '#e05555',
           orange:  '#F97316',
         },
+        // Site palette: light by default, dark when the visitor prefers it
         site: {
-          bg:      '#00243D',  // darkest navy — page base
-          surface: '#004D85',  // dark blue — card/panel surfaces
-          raised:  '#0063A3',  // mid blue — raised elements, alt sections
-          ink:     '#C8E4F5',  // light blue-white — primary text
-          secondary:'#8FA4B2', // blue-gray — secondary text
-          muted:   '#646E78',  // slate — muted/placeholder text
-          border:  '#0063A3',  // mid blue — borders (with opacity)
-          accent:  '#0089CE',  // vivid blue — interactive elements
-          warm:    '#F97316',  // deeper tangerine — action (buttons, stats, CTAs)
-          emerald: '#059669',  // emerald green — informational (labels, borders, categories)
-          header:  '#00243D',  // seamless with bg
-          // Blue World alt theme (swap these if revisiting):
-          // bg:#0063A3  surface:#004D85  raised:#00243D  accent:#C8E4F5  header:#00243D
+          bg:        v('bg'),        // page base
+          surface:   v('surface'),   // cards
+          raised:    v('raised'),    // alternate bands
+          slot:      v('slot'),      // image wells
+          ink:       v('ink'),       // primary text
+          lead:      v('lead'),      // intro paragraphs
+          secondary: v('secondary'), // body copy
+          muted:     v('muted'),     // captions, meta
+          border:    v('border'),    // hairlines
+          strong:    v('strong'),    // outlined buttons, chips
+          accent:    v('accent'),    // links, labels, highlights
+          action:    v('action'),    // filled buttons (white text)
+          tint:      v('tint'),      // soft accent background
+          tintink:   v('tintink'),   // text on tint
+          // Older names, kept so existing pages keep working
+          warm:      v('action'),
+          emerald:   v('accent'),
+          header:    v('bg'),
         },
+        // Per-project accents for cards and snapshot pages
+        fp: { DEFAULT: v('fp'), tint: v('fp-tint') },
+        mp: { DEFAULT: v('mp'), tint: v('mp-tint') },
+        bb: { DEFAULT: v('bb'), tint: v('bb-tint') },
+      },
+      keyframes: {
+        "float-y": {
+          "0%, 100%": { transform: "translateY(0)" },
+          "50%": { transform: "translateY(-8px)" },
+        },
+        "pulse-dot": {
+          "0%": { boxShadow: "0 0 0 0 rgb(var(--c-accent) / 0.45)" },
+          "70%": { boxShadow: "0 0 0 8px rgb(var(--c-accent) / 0)" },
+          "100%": { boxShadow: "0 0 0 0 rgb(var(--c-accent) / 0)" },
+        },
+      },
+      animation: {
+        "float-y": "float-y 6s ease-in-out infinite",
+        "pulse-dot": "pulse-dot 2.2s ease-out infinite",
       },
     },
   },

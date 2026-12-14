@@ -1,149 +1,147 @@
 import Link from "next/link";
+import { PROJECTS } from "@/lib/projects";
+import { CONTACT } from "@/lib/contact";
+import ProjectCard from "@/components/home/ProjectCard";
+import Portrait from "@/components/home/Portrait";
+import Reveal from "@/components/ui/Reveal";
+import { IconBuilding, IconLayers, IconMail, IconLinkedIn, IconPresentation, IconSparkles } from "@/components/ui/Icons";
+
+const TRACK = [
+  { icon: IconPresentation, title: "To the VP", body: "Feature proposals presented to JobNimbus's VP and Director of Product" },
+  { icon: IconSparkles, title: "AI assistant", body: "Built and leading an AI-guided API integration prototype" },
+  { icon: IconBuilding, title: "Org-wide", body: "Records-policy recommendations adopted at U of U Hospital" },
+  { icon: IconLayers, title: "3 products", body: "Designed, scoped and built solo, two for Android" },
+];
+
+const EMPLOYERS = ["JobNimbus", "EasyPost", "Verizon", "University of Utah Health"];
+
+const BELIEFS = [
+  {
+    title: "Execution gaps, not inspiration gaps",
+    body: "Users usually know what they want to do. The hard part is following through. The better question is where the workflow breaks.",
+  },
+  {
+    title: "Objects with a lifecycle",
+    body: "A prep batch, a support ticket, a reservation: things that get created, used up and resolved. That's where small UX decisions carry real weight.",
+  },
+  {
+    title: "The seam between deciding and doing",
+    body: "Planning tools and logging tools are everywhere. The interesting gap is the handoff between deciding and actually doing.",
+  },
+];
 
 export default function Home() {
+  const [featured, ...rest] = PROJECTS;
+
   return (
-    <div>
-
+    <>
       {/* ── HERO ── */}
-      <section className="hero-glow relative overflow-hidden">
-        <div className="max-w-5xl mx-auto px-6 pt-16 pb-20 sm:pt-28 sm:pb-32">
-          <p className="text-sm text-site-secondary mb-3">
-            Hi, I&apos;m <span className="text-site-ink font-semibold">Garrett Young</span>, a PM candidate who builds working products, not just presentations.
+      <section className="max-w-6xl mx-auto px-6 sm:px-8 pt-12 pb-20 sm:pt-20 sm:pb-24 grid lg:grid-cols-[1fr_380px] gap-14 lg:gap-16 items-center">
+        <div>
+          <p className="inline-flex items-center gap-2.5 px-4 py-2 mb-7 rounded-full bg-site-tint text-site-tintink text-[15px] font-medium">
+            <span className="w-2 h-2 rounded-full bg-site-accent animate-pulse-dot" aria-hidden="true" />
+            Open to product manager roles
           </p>
-          <h1 className="text-4xl sm:text-6xl font-bold text-site-ink leading-[1.08] tracking-tight max-w-3xl mb-6">
-            I turn user problems<br />
-            into shipped products.
+          <h1 className="font-display font-bold text-[40px] leading-[1.1] sm:text-6xl lg:text-[64px] sm:leading-[1.06] tracking-[-0.025em] text-site-ink mb-6">
+            Hi, I&apos;m Garrett. I turn user problems into shipped products.
           </h1>
-          <p className="text-base sm:text-lg text-site-secondary max-w-lg leading-relaxed mb-10">
-            My background spans design, production, and technical support, where I learned to spot the gap between what products promise and where users actually get stuck.
+          <p className="text-lg sm:text-xl leading-relaxed text-site-secondary max-w-[600px] mb-10">
+            Years on the support and operations side of software taught me where users actually get stuck. Now I find
+            those gaps, scope the fix, and build it.
           </p>
-          <div className="flex items-center gap-4 flex-wrap">
-            <Link
-              href="/projects/freshprep"
-              className="px-6 py-3 bg-site-warm text-white text-sm font-bold rounded-full hover:bg-site-warm/85 transition-colors shadow-lg"
-            >
-              View FreshPrep Case Study
+          <div className="flex flex-wrap gap-3.5">
+            <Link href="#work" className="px-7 py-4 rounded-full bg-site-action text-white font-semibold hover:brightness-110 transition">
+              See my work
             </Link>
-            <a
-              href="https://linkedin.com/in/garrett-young-274179245"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-6 py-3 border border-site-border/40 text-site-ink text-sm font-medium rounded-full hover:border-site-accent/60 hover:bg-site-accent/10 transition-colors"
-            >
-              Connect on LinkedIn
-            </a>
+            <Link href="#contact" className="px-7 py-4 rounded-full border border-site-strong bg-site-surface text-site-ink font-medium hover:border-site-accent hover:text-site-accent transition-colors">
+              Get in touch
+            </Link>
           </div>
+        </div>
+        <Portrait />
+      </section>
+
+      {/* ── TRACK RECORD ── */}
+      <section aria-label="Track record" className="bg-site-raised border-y border-site-border">
+        <div className="max-w-6xl mx-auto px-6 sm:px-8 pt-10 pb-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {TRACK.map(({ icon: Icon, title, body }, i) => (
+            <Reveal key={title} delay={i * 80} className="flex gap-4">
+              <span className="mt-1 w-10 h-10 shrink-0 rounded-xl bg-site-surface border border-site-border flex items-center justify-center text-site-accent">
+                <Icon />
+              </span>
+              <div>
+                <p className="font-display font-semibold text-2xl text-site-ink mb-1.5">{title}</p>
+                <p className="text-[15px] leading-relaxed text-site-secondary">{body}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+        <div className="max-w-6xl mx-auto px-6 sm:px-8 pb-9 flex flex-wrap items-center gap-x-9 gap-y-3 font-display font-medium text-[17px] text-site-muted">
+          <span className="font-sans text-[13px] tracking-[0.08em] uppercase">Worked at</span>
+          {EMPLOYERS.map((e) => <span key={e}>{e}</span>)}
         </div>
       </section>
 
-      <div className="divider-fade mx-6" />
-
-      {/* ── FEATURED PROJECT ── */}
-      <section className="max-w-5xl mx-auto px-6 py-20">
-        <p className="text-xs text-site-emerald uppercase tracking-widest font-semibold mb-8">Featured Project</p>
-
-        <div className="bg-site-surface rounded-2xl p-8 border border-site-border/25">
-
-          <div className="mb-8">
-            <h2 className="text-3xl font-bold text-site-ink">FreshPrep</h2>
-          </div>
-
-          <div className="border-l-2 border-site-emerald pl-5 mb-8">
-            <p className="text-base text-site-ink font-medium leading-relaxed">
-              &ldquo;The unit of value isn&apos;t the recipe. It&apos;s the prepped batch.&rdquo;
-            </p>
-            <p className="text-xs text-site-muted mt-1.5">— the insight that shaped the entire product</p>
-          </div>
-
-          <p className="text-site-secondary text-sm leading-relaxed mb-8 max-w-xl">
-            Meal prep fails after cooking, not before it. FreshPrep solves the operational gap: tracking what you made,
-            how much is left, whether it&apos;s still fresh, and what to eat this week.
+      {/* ── SELECTED WORK ── */}
+      <section id="work" className="scroll-mt-20 max-w-6xl mx-auto px-6 sm:px-8 pt-24 sm:pt-28 pb-10">
+        <Reveal className="flex flex-wrap items-end justify-between gap-6 mb-12">
+          <h2 className="font-display font-semibold text-4xl sm:text-[44px] tracking-tight text-site-ink">Selected work</h2>
+          <p className="text-base leading-relaxed text-site-secondary max-w-[440px]">
+            Start with a two-minute snapshot of each product. The full case study, with every decision and tradeoff, is one click further.
           </p>
+        </Reveal>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-6 border-t border-site-border/20 mb-8">
-            {([
-              { n: "4",          label: "User failure modes solved",  sub: null },
-              { n: "Scope",      label: "Intentional tradeoffs",      sub: "Focused v1 on the workflows most likely to create immediate value." },
-              { n: "Lifecycle",  label: "Plan → prep → repeat",       sub: null },
-              { n: "0",          label: "Accounts required to start", sub: null },
-            ] as { n: string | null; label: string; sub: string | null }[]).map((stat) => (
-              <div key={stat.label}>
-                {stat.n !== null && <p className="text-3xl font-bold text-site-emerald">{stat.n}</p>}
-                <p className={stat.n !== null ? "text-xs text-site-muted mt-1" : "text-sm font-semibold text-site-ink mb-1"}>
-                  {stat.label}
-                </p>
-                {stat.sub && <p className="text-xs text-site-muted mt-0.5 leading-relaxed">{stat.sub}</p>}
-              </div>
-            ))}
-          </div>
-
-          <Link
-            href="/projects/freshprep"
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-site-emerald text-white text-sm font-bold rounded-full hover:bg-site-emerald/85 transition-colors shadow-lg"
-          >
-            Read the full case study
-          </Link>
-
+        <Reveal className="mb-6">
+          <ProjectCard project={featured} large />
+        </Reveal>
+        <div className="grid md:grid-cols-2 gap-6">
+          {rest.map((p, i) => (
+            <Reveal key={p.slug} delay={i * 100}>
+              <ProjectCard project={p} />
+            </Reveal>
+          ))}
         </div>
       </section>
 
-      {/* ── POINT OF VIEW ── */}
-      <section className="bg-site-raised">
-        <div className="max-w-5xl mx-auto px-6 py-20">
-          <p className="text-xs text-site-emerald uppercase tracking-widest font-semibold mb-2">Point of view</p>
-          <h2 className="text-2xl font-bold text-site-ink mb-3">The product problems I&apos;m drawn to</h2>
-          <p className="text-site-secondary text-sm mb-10 max-w-lg">
-            These are patterns I&apos;ve seen in support escalations, product proposals, and the products I built for this portfolio.
+      {/* ── HOW I THINK ── */}
+      <section className="max-w-6xl mx-auto px-6 sm:px-8 py-24">
+        <Reveal>
+          <h2 className="font-display font-semibold text-4xl sm:text-[44px] tracking-tight text-site-ink mb-3">How I think about products</h2>
+          <p className="text-[17px] leading-relaxed text-site-secondary max-w-[620px] mb-12">
+            Patterns I&apos;ve seen in support escalations, product proposals, and the products I&apos;ve built.
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-            {[
-              {
-                title: "Execution gaps, not inspiration gaps",
-                body: "The user often knows what they want to do. The harder part is following through consistently. Most apps try to solve that with reminders or motivation, but the better question is where the workflow breaks.",
-              },
-              {
-                title: "Objects with a lifecycle",
-                body: "Some product objects have real state: a prep batch, a support ticket, a reservation. They get created, updated, consumed, and resolved. That is where small UX decisions start to carry real weight.",
-              },
-              {
-                title: "The seam between deciding and doing",
-                body: "Planning tools exist everywhere, and logging tools do too. The more interesting product gap is the handoff between deciding and actually doing.",
-              },
-            ].map((item) => (
-              <div key={item.title} className="bg-site-bg/50 border border-site-bg/60 rounded-xl p-6">
-                <h3 className="text-sm font-semibold text-site-ink mb-3">{item.title}</h3>
-                <p className="text-sm text-site-secondary leading-relaxed">{item.body}</p>
-              </div>
-            ))}
-          </div>
+        </Reveal>
+        <div className="grid md:grid-cols-3 gap-10">
+          {BELIEFS.map((b, i) => (
+            <Reveal key={b.title} delay={i * 100} className={`pt-6 border-t-2 ${i === 0 ? "border-site-accent" : "border-site-strong"}`}>
+              <h3 className="font-display font-semibold text-[22px] leading-snug text-site-ink mb-3">{b.title}</h3>
+              <p className="text-[17px] leading-relaxed text-site-secondary">{b.body}</p>
+            </Reveal>
+          ))}
         </div>
       </section>
 
       {/* ── CONTACT ── */}
-      <section id="contact" className="max-w-5xl mx-auto px-6 py-20">
-        <div className="bg-site-surface rounded-2xl px-6 py-10 sm:px-10 sm:py-14 text-center border border-site-border/25 relative overflow-hidden">
-          <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-            <div className="w-96 h-48 bg-site-warm/10 rounded-full blur-3xl" />
-          </div>
-          <div className="relative">
-            <p className="text-xs text-site-emerald font-semibold uppercase tracking-widest mb-3">Actively seeking PM roles</p>
-            <h2 className="text-2xl sm:text-3xl font-bold text-site-ink mb-4">Let&apos;s talk product</h2>
-            <p className="text-site-secondary text-base mb-3 max-w-sm mx-auto leading-relaxed">
-              If your team is building products where execution, adoption, or workflow friction matters, I&apos;d welcome the conversation.
+      <section id="contact" className="scroll-mt-20 border-t border-site-border">
+        <Reveal className="max-w-6xl mx-auto px-6 sm:px-8 pt-24 pb-28 flex flex-wrap items-end justify-between gap-10">
+          <div className="max-w-[640px]">
+            <h2 className="font-display font-semibold text-5xl sm:text-[56px] leading-[1.05] tracking-[-0.025em] text-site-ink mb-5">
+              Let&apos;s talk product.
+            </h2>
+            <p className="text-lg leading-relaxed text-site-secondary">
+              If your team is working on adoption, execution or workflow friction, I&apos;d welcome the conversation.
             </p>
-            <p className="text-site-muted text-sm mb-6">garrett.bryce.young@gmail.com</p>
-            <a
-              href="https://linkedin.com/in/garrett-young-274179245"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-block px-8 py-3.5 bg-site-warm text-white text-sm font-bold rounded-full hover:bg-site-warm/85 transition-colors shadow-lg"
-            >
-              Connect on LinkedIn
+          </div>
+          <div className="flex flex-wrap gap-3.5">
+            <a href={`mailto:${CONTACT.email}`} className="inline-flex items-center gap-2 px-6 py-[15px] rounded-full bg-site-action text-white font-semibold hover:brightness-110 transition">
+              <IconMail /> Email me
+            </a>
+            <a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-6 py-[15px] rounded-full border border-site-strong text-site-ink font-medium hover:border-site-accent hover:text-site-accent transition-colors">
+              <IconLinkedIn /> LinkedIn
             </a>
           </div>
-        </div>
+        </Reveal>
       </section>
-
-    </div>
+    </>
   );
 }
