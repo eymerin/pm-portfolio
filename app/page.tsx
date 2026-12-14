@@ -4,13 +4,14 @@ import { CONTACT } from "@/lib/contact";
 import ProjectCard from "@/components/home/ProjectCard";
 import Portrait from "@/components/home/Portrait";
 import Reveal from "@/components/ui/Reveal";
-import { IconBuilding, IconLayers, IconMail, IconLinkedIn, IconPresentation, IconSparkles } from "@/components/ui/Icons";
+import { IconBuilding, IconGauge, IconLayers, IconMail, IconLinkedIn, IconSparkles } from "@/components/ui/Icons";
 
+// Highest-leverage proof points, drawn from the current résumé (see app/resume/page.tsx).
 const TRACK = [
-  { icon: IconPresentation, title: "To the VP", body: "Feature proposals presented to JobNimbus's VP and Director of Product" },
-  { icon: IconSparkles, title: "AI assistant", body: "Built and leading an AI-guided API integration prototype" },
-  { icon: IconBuilding, title: "Org-wide", body: "Records-policy recommendations adopted at U of U Hospital" },
-  { icon: IconLayers, title: "3 products", body: "Designed, scoped and built solo, two for Android" },
+  { icon: IconSparkles, title: "AI workflow in daily use", body: "Built the AI system JobNimbus uses every day to keep its help center accurate" },
+  { icon: IconGauge, title: "Owns a KPI", body: "Responsible for the knowledge base and the AI chatbot's deflection rate" },
+  { icon: IconLayers, title: "3 products shipped", body: "Researched, designed and built solo, two for Android" },
+  { icon: IconBuilding, title: "Policy adopted system-wide", body: "Replaced U of U Health's 30-year records rule with 22, 15 or 7-year periods" },
 ];
 
 const EMPLOYERS = ["JobNimbus", "EasyPost", "Verizon", "University of Utah Health"];
@@ -70,7 +71,7 @@ export default function Home() {
                 <Icon />
               </span>
               <div>
-                <p className="font-display font-semibold text-2xl text-site-ink mb-1.5">{title}</p>
+                <p className="font-display font-semibold text-xl leading-snug text-site-ink mb-1.5">{title}</p>
                 <p className="text-[15px] leading-relaxed text-site-secondary">{body}</p>
               </div>
             </Reveal>
