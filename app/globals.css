@@ -2,33 +2,112 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ── Color tokens ──────────────────────────────────────────────
+   "R G B" channels; used through tailwind.config.js as site-*, fp, mp, bb.
+   Light is the default; dark follows the visitor's system setting. */
+:root {
+  color-scheme: light;
+  --c-bg: 251 250 247;        /* #FBFAF7 */
+  --c-surface: 255 255 255;
+  --c-raised: 244 241 235;    /* #F4F1EB */
+  --c-slot: 239 236 229;      /* #EFECE5 */
+  --c-ink: 26 29 35;          /* #1A1D23 */
+  --c-lead: 58 64 74;         /* #3A404A */
+  --c-secondary: 82 90 102;   /* #525A66 */
+  --c-muted: 95 102 114;      /* #5F6672 */
+  --c-border: 231 227 219;    /* #E7E3DB */
+  --c-strong: 196 190 178;    /* #C4BEB2 */
+  --c-accent: 31 95 102;      /* #1F5F66 */
+  --c-action: 31 95 102;
+  --c-tint: 232 240 239;      /* #E8F0EF */
+  --c-tintink: 31 74 79;      /* #1F4A4F */
+
+  --c-fp: 30 96 60;           /* FreshPrep green #1E603C */
+  --c-fp-tint: 210 226 214;   /* #D2E2D6, the app's own background */
+  --c-mp: 37 99 196;          /* MakePerfect blue #2563C4 */
+  --c-mp-tint: 220 231 247;   /* #DCE7F7 */
+  --c-bb: 109 77 199;         /* Brobot violet #6D4DC7 */
+  --c-bb-tint: 232 225 250;   /* #E8E1FA */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --c-bg: 18 20 24;          /* #121418 */
+    --c-surface: 27 30 36;     /* #1B1E24 */
+    --c-raised: 23 26 31;      /* #171A1F */
+    --c-slot: 34 38 45;        /* #22262D */
+    --c-ink: 236 234 228;      /* #ECEAE4 */
+    --c-lead: 205 208 213;     /* #CDD0D5 */
+    --c-secondary: 176 182 191;/* #B0B6BF */
+    --c-muted: 150 156 166;    /* #969CA6 */
+    --c-border: 44 48 56;      /* #2C3038 */
+    --c-strong: 74 80 90;      /* #4A505A */
+    --c-accent: 124 199 205;   /* #7CC7CD */
+    --c-action: 42 124 132;    /* #2A7C84, white text passes 4.5:1 */
+    --c-tint: 25 48 51;        /* #193033 */
+    --c-tintink: 168 220 224;  /* #A8DCE0 */
+
+    --c-fp: 126 200 150;       /* #7EC896 */
+    --c-fp-tint: 26 42 32;     /* #1A2A20 */
+    --c-mp: 120 175 255;       /* #78AFFF */
+    --c-mp-tint: 22 32 50;     /* #162032 */
+    --c-bb: 182 156 255;       /* #B69CFF */
+    --c-bb-tint: 36 30 56;     /* #241E38 */
+  }
+}
+
 html {
   scroll-behavior: smooth;
 }
 
 body {
-  background-color: #00243D;
-  color: #C8E4F5;
+  background-color: rgb(var(--c-bg));
+  color: rgb(var(--c-ink));
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
 }
 
 ::selection {
-  background: #0089CE;
-  color: #fff;
+  background: rgb(var(--c-accent) / 0.25);
 }
 
-/* Subtle radial glow for hero sections */
+:focus-visible {
+  outline: 2px solid rgb(var(--c-accent));
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ── Scroll reveal (see components/ui/Reveal.tsx) ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Older helpers still used by inner pages */
 .hero-glow {
   background:
-    radial-gradient(ellipse at 80% 0%, rgba(0, 137, 206, 0.18) 0%, transparent 55%),
-    radial-gradient(ellipse at 20% 100%, rgba(0, 99, 163, 0.12) 0%, transparent 50%);
+    radial-gradient(ellipse at 80% 0%, rgb(var(--c-accent) / 0.10) 0%, transparent 55%),
+    radial-gradient(ellipse at 20% 100%, rgb(var(--c-accent) / 0.06) 0%, transparent 50%);
 }
-
-/* Gradient dividers — no harsh lines */
 .divider-fade {
   height: 1px;
-  background: linear-gradient(90deg, transparent, #0063A3 30%, #0063A3 70%, transparent);
-  opacity: 0.3;
+  background: linear-gradient(90deg, transparent, rgb(var(--c-strong)) 30%, rgb(var(--c-strong)) 70%, transparent);
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
