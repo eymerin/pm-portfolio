@@ -20,7 +20,7 @@ const EXPERIENCE: Job[] = [
         title: "Knowledge Program Analyst",
         dates: "Aug 2026 – Present",
         bullets: [
-          "Designed and built an AI-assisted documentation workflow, in daily use, that keeps the knowledge base current as the product changes: fact-checks update requests against Slack and Confluence, verifies new features in the live app with Playwright, produces annotated screenshots and full article drafts, and flags anything it cannot confirm for human review.",
+          "Designed and built an AI-assisted documentation workflow that sped up knowledge base updates nearly 5x: fact-checks update requests against internal sources, verifies new features in the live app with browser automation, produces annotated screenshots and full article drafts, and flags anything it cannot confirm for human review.",
           "Defined use cases and acceptance criteria for the Zoom chat and phone virtual agent that answers customer questions from the knowledge base, and worked with Zoom to define a retrieval-optimized article structure, now built into the AI drafting workflow.",
           "Contribute to interview design and analysis for an ongoing account hierarchy discovery project alongside a senior product designer, and present research findings to the VP of Product.",
           "Own the external knowledge base and AI chatbot deflection rate. Analyze chats that did not deflect alongside retrieval data to separate content gaps from retrieval faults, so fixes target the right layer.",
