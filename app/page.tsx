@@ -1,20 +1,18 @@
 import Link from "next/link";
 import { PROJECTS } from "@/lib/projects";
 import { CONTACT } from "@/lib/contact";
-import ProjectCard from "@/components/home/ProjectCard";
-import Portrait from "@/components/home/Portrait";
 import Reveal from "@/components/ui/Reveal";
-import { IconBuilding, IconGauge, IconLayers, IconMail, IconLinkedIn, IconSparkles } from "@/components/ui/Icons";
+import { IconMail, IconLinkedIn } from "@/components/ui/Icons";
 
 // Highest-leverage proof points, drawn from the current résumé (see app/resume/page.tsx).
 const TRACK = [
-  { icon: IconSparkles, title: "AI workflow in daily use", body: "Built the AI system JobNimbus uses every day to keep its help center accurate" },
-  { icon: IconGauge, title: "Owns a KPI", body: "Responsible for the knowledge base and the AI chatbot's deflection rate" },
-  { icon: IconLayers, title: "3 products shipped", body: "Researched, designed and built solo, two for Android" },
-  { icon: IconBuilding, title: "Policy adopted system-wide", body: "Replaced U of U Health's 30-year records rule with 22, 15 or 7-year periods" },
+  { value: "Daily", label: "AI workflow in use at JobNimbus" },
+  { value: "1 KPI", label: "Chatbot deflection, owned" },
+  { value: "3", label: "Products shipped solo" },
+  { value: "System-wide", label: "Records policy adopted at U of U Health" },
 ];
 
-const EMPLOYERS = ["JobNimbus", "EasyPost", "Verizon", "University of Utah Health"];
+const NUMERALS = ["i.", "ii.", "iii.", "iv.", "v."];
 
 const BELIEFS = [
   {
@@ -32,76 +30,57 @@ const BELIEFS = [
 ];
 
 export default function Home() {
-  const [featured, ...rest] = PROJECTS;
-
   return (
     <>
-      {/* ── HERO ── */}
-      <section className="max-w-6xl mx-auto px-6 sm:px-8 pt-12 pb-20 sm:pt-20 sm:pb-24 grid lg:grid-cols-[1fr_380px] gap-14 lg:gap-16 items-center">
-        <div>
-          <p className="inline-flex items-center gap-2.5 px-4 py-2 mb-7 rounded-full bg-site-tint text-site-tintink text-[15px] font-medium">
-            <span className="w-2 h-2 rounded-full bg-site-accent animate-pulse-dot" aria-hidden="true" />
-            Open to product manager roles
-          </p>
-          <h1 className="font-display font-bold text-[40px] leading-[1.1] sm:text-6xl lg:text-[64px] sm:leading-[1.06] tracking-[-0.025em] text-site-ink mb-6">
-            Hi, I&apos;m Garrett. I turn user problems into shipped products.
+      {/* ── HERO (drenched: the "30" of 60-30-10) ── */}
+      <section data-deep-hero className="bg-site-deep text-site-ondeep">
+        <div className="max-w-6xl mx-auto px-6 sm:px-8 pt-16 pb-20 sm:pt-20 sm:pb-24">
+          <p className="text-[13px] uppercase tracking-[0.16em] text-site-deepsub mb-5">● Open to PM roles</p>
+          <h1 className="font-display font-bold text-[42px] sm:text-6xl lg:text-[68px] leading-[1.04] tracking-[-0.035em] max-w-[880px]">
+            I turn user problems into <span className="text-site-deepaccent">shipped products.</span>
           </h1>
-          <p className="text-lg sm:text-xl leading-relaxed text-site-secondary max-w-[600px] mb-10">
-            Years on the support and operations side of software taught me where users actually get stuck. Now I find
-            those gaps, scope the fix, and build it.
+          <p className="mt-6 text-lg sm:text-xl leading-relaxed text-site-deepsub max-w-[600px]">
+            Support and ops taught me where users get stuck. Now I find the gap, scope the fix, and build it.
           </p>
-          <div className="flex flex-wrap gap-3.5">
-            <Link href="#work" className="px-7 py-4 rounded-full bg-site-action text-white font-semibold hover:brightness-110 transition">
+          <div className="mt-9 flex flex-wrap gap-3">
+            <Link href="#work" className="px-6 py-3.5 rounded-md bg-site-deepbtn text-site-ondeepbtn text-[16px] font-medium hover:brightness-110 transition">
               See my work
             </Link>
-            <Link href="#contact" className="px-7 py-4 rounded-full border border-site-strong bg-site-surface text-site-ink font-medium hover:border-site-accent hover:text-site-accent transition-colors">
+            <Link href="#contact" className="px-6 py-3.5 rounded-md bg-site-deepbtn2 text-site-ondeepbtn2 text-[16px] hover:brightness-110 transition">
               Get in touch
             </Link>
           </div>
         </div>
-        <Portrait />
       </section>
 
-      {/* ── TRACK RECORD ── */}
-      <section aria-label="Track record" className="bg-site-raised border-y border-site-border">
-        <div className="max-w-6xl mx-auto px-6 sm:px-8 pt-10 pb-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {TRACK.map(({ icon: Icon, title, body }, i) => (
-            <Reveal key={title} delay={i * 80} className="flex gap-4">
-              <span className="mt-1 w-10 h-10 shrink-0 rounded-xl bg-site-surface border border-site-border flex items-center justify-center text-site-accent">
-                <Icon />
-              </span>
-              <div>
-                <p className="font-display font-semibold text-xl leading-snug text-site-ink mb-1.5">{title}</p>
-                <p className="text-[15px] leading-relaxed text-site-secondary">{body}</p>
-              </div>
+      {/* ── PROOF: big numbers (light) ── */}
+      <section aria-label="Track record" className="border-b border-site-border">
+        <div className="max-w-6xl mx-auto px-6 sm:px-8 py-12 grid gap-10 grid-cols-2 lg:grid-cols-4">
+          {TRACK.map(({ value, label }, i) => (
+            <Reveal key={label} delay={i * 80}>
+              <p className="font-display font-bold text-4xl lg:text-[40px] leading-none tracking-[-0.03em] whitespace-nowrap text-site-accent mb-2">{value}</p>
+              <p className="text-[15px] leading-snug text-site-secondary">{label}</p>
             </Reveal>
           ))}
         </div>
-        <div className="max-w-6xl mx-auto px-6 sm:px-8 pb-9 flex flex-wrap items-center gap-x-9 gap-y-3 font-display font-medium text-[17px] text-site-muted">
-          <span className="font-sans text-[13px] tracking-[0.08em] uppercase">Worked at</span>
-          {EMPLOYERS.map((e) => <span key={e}>{e}</span>)}
-        </div>
       </section>
 
-      {/* ── SELECTED WORK ── */}
-      <section id="work" className="scroll-mt-20 max-w-6xl mx-auto px-6 sm:px-8 pt-24 sm:pt-28 pb-10">
-        <Reveal className="flex flex-wrap items-end justify-between gap-6 mb-12">
-          <h2 className="font-display font-semibold text-4xl sm:text-[44px] tracking-tight text-site-ink">Selected work</h2>
-          <p className="text-base leading-relaxed text-site-secondary max-w-[440px]">
-            Start with a two-minute snapshot of each product. The full case study, with every decision and tradeoff, is one click further.
-          </p>
+      {/* ── SELECTED WORK: numbered list (light) ── */}
+      <section id="work" className="scroll-mt-20 max-w-6xl mx-auto px-6 sm:px-8 pt-16 sm:pt-20 pb-10">
+        <Reveal>
+          <h2 className="font-display font-bold text-3xl sm:text-[40px] tracking-[-0.03em] text-site-ink mb-6">Selected work</h2>
         </Reveal>
-
-        <Reveal className="mb-6">
-          <ProjectCard project={featured} large />
-        </Reveal>
-        <div className="grid md:grid-cols-2 gap-6">
-          {rest.map((p, i) => (
-            <Reveal key={p.slug} delay={i * 100}>
-              <ProjectCard project={p} />
+        <ol className="border-b border-site-border">
+          {PROJECTS.map((p, i) => (
+            <Reveal as="li" key={p.slug} delay={i * 80} className="border-t border-site-border">
+              <Link href={`/work/${p.slug}`} className="group grid grid-cols-[48px_1fr_auto] items-center gap-4 py-5">
+                <span className="font-display text-lg text-site-accent">{NUMERALS[i]}</span>
+                <span className="text-lg sm:text-xl text-site-ink group-hover:text-site-accent transition-colors">{p.name}</span>
+                <span className="text-[13px] px-3 py-1 rounded-full bg-site-tint text-site-tintink">{p.tags[p.tags.length - 1]}</span>
+              </Link>
             </Reveal>
           ))}
-        </div>
+        </ol>
       </section>
 
       {/* ── HOW I THINK ── */}
@@ -134,7 +113,7 @@ export default function Home() {
             </p>
           </div>
           <div className="flex flex-wrap gap-3.5">
-            <a href={`mailto:${CONTACT.email}`} className="inline-flex items-center gap-2 px-6 py-[15px] rounded-full bg-site-action text-white font-semibold hover:brightness-110 transition">
+            <a href={`mailto:${CONTACT.email}`} className="inline-flex items-center gap-2 px-6 py-[15px] rounded-full bg-site-action text-site-onaction font-semibold hover:brightness-110 transition">
               <IconMail /> Email me
             </a>
             <a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-6 py-[15px] rounded-full border border-site-strong text-site-ink font-medium hover:border-site-accent hover:text-site-accent transition-colors">

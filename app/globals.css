@@ -4,23 +4,41 @@
 
 /* ── Color tokens ──────────────────────────────────────────────
    "R G B" channels; used through tailwind.config.js as site-*, fp, mp, bb.
-   Light is the default; dark follows the visitor's system setting. */
+   Light is the default; dark follows the visitor's system setting.
+
+   Palette: Radix Colors (radix-ui.com/colors) blue accent with its matched
+   slate gray, applied 60-30-10 (NN/g): ~60% light neutral page, ~30% deep
+   blue sections (site-deep), ~10% bright blue accents. Each Radix step keeps
+   its documented job: 1-2 backgrounds, 6-7 borders, 9-10 solids, 11-12 text.
+   Light = "Crisp" variant, dark = "Soft graphite" variant. */
 :root {
   color-scheme: light;
-  --c-bg: 251 250 247;        /* #FBFAF7 */
-  --c-surface: 255 255 255;
-  --c-raised: 244 241 235;    /* #F4F1EB */
-  --c-slot: 239 236 229;      /* #EFECE5 */
-  --c-ink: 26 29 35;          /* #1A1D23 */
-  --c-lead: 58 64 74;         /* #3A404A */
-  --c-secondary: 82 90 102;   /* #525A66 */
-  --c-muted: 95 102 114;      /* #5F6672 */
-  --c-border: 231 227 219;    /* #E7E3DB */
-  --c-strong: 196 190 178;    /* #C4BEB2 */
-  --c-accent: 31 95 102;      /* #1F5F66 */
-  --c-action: 31 95 102;
-  --c-tint: 232 240 239;      /* #E8F0EF */
-  --c-tintink: 31 74 79;      /* #1F4A4F */
+  --c-bg: 252 252 253;        /* slate 1  #FCFCFD */
+  --c-surface: 249 249 251;   /* slate 2  #F9F9FB */
+  --c-raised: 249 249 251;    /* slate 2 */
+  --c-slot: 240 240 243;      /* slate 3  #F0F0F3 */
+  --c-ink: 28 32 36;          /* slate 12 #1C2024 */
+  --c-lead: 28 32 36;         /* slate 12 */
+  --c-secondary: 96 100 108;  /* slate 11 #60646C */
+  --c-muted: 96 100 108;      /* slate 11 */
+  --c-border: 217 217 224;    /* slate 6  #D9D9E0 */
+  --c-strong: 205 206 214;    /* slate 7  #CDCED6 */
+  --c-accent: 13 116 206;     /* blue 11  #0D74CE */
+  --c-action: 0 144 255;      /* blue 9   #0090FF (white text is 3.3:1: AA for large text only) */
+  --c-onaction: 255 255 255;
+  --c-tint: 230 244 254;      /* blue 3   #E6F4FE */
+  --c-tintink: 13 116 206;    /* blue 11 */
+
+  /* Deep (the "30"): drenched sections such as the Home hero */
+  --c-deep: 17 50 100;        /* blue 12  #113264 */
+  --c-ondeep: 252 252 253;    /* slate 1 */
+  --c-deepsub: 194 229 255;   /* blue 5   #C2E5FF */
+  --c-deepaccent: 142 200 246;/* blue 7   #8EC8F6 */
+  --c-deepline: 13 116 206;   /* blue 11 */
+  --c-deepbtn: 0 144 255;     /* blue 9 */
+  --c-ondeepbtn: 255 255 255;
+  --c-deepbtn2: 13 116 206;   /* blue 11 */
+  --c-ondeepbtn2: 251 253 255;/* blue 1 */
 
   --c-fp: 30 96 60;           /* FreshPrep green #1E603C */
   --c-fp-tint: 210 226 214;   /* #D2E2D6, the app's own background */
@@ -33,20 +51,31 @@
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --c-bg: 18 20 24;          /* #121418 */
-    --c-surface: 27 30 36;     /* #1B1E24 */
-    --c-raised: 23 26 31;      /* #171A1F */
-    --c-slot: 34 38 45;        /* #22262D */
-    --c-ink: 236 234 228;      /* #ECEAE4 */
-    --c-lead: 205 208 213;     /* #CDD0D5 */
-    --c-secondary: 176 182 191;/* #B0B6BF */
-    --c-muted: 150 156 166;    /* #969CA6 */
-    --c-border: 44 48 56;      /* #2C3038 */
-    --c-strong: 74 80 90;      /* #4A505A */
-    --c-accent: 124 199 205;   /* #7CC7CD */
-    --c-action: 42 124 132;    /* #2A7C84, white text passes 4.5:1 */
-    --c-tint: 25 48 51;        /* #193033 */
-    --c-tintink: 168 220 224;  /* #A8DCE0 */
+    --c-bg: 24 25 27;          /* slate dark 2  #18191B */
+    --c-surface: 39 42 45;     /* slate dark 4  #272A2D */
+    --c-raised: 33 34 37;      /* slate dark 3  #212225 */
+    --c-slot: 46 49 53;        /* slate dark 5  #2E3135 */
+    --c-ink: 237 238 240;      /* slate dark 12 #EDEEF0 */
+    --c-lead: 237 238 240;     /* slate dark 12 */
+    --c-secondary: 176 180 186;/* slate dark 11 #B0B4BA */
+    --c-muted: 176 180 186;    /* slate dark 11 */
+    --c-border: 54 58 63;      /* slate dark 6  #363A3F */
+    --c-strong: 67 72 78;      /* slate dark 7  #43484E */
+    --c-accent: 112 184 255;   /* blue dark 11  #70B8FF */
+    --c-action: 0 144 255;     /* blue dark 9   #0090FF */
+    --c-onaction: 255 255 255;
+    --c-tint: 0 51 98;         /* blue dark 4   #003362 */
+    --c-tintink: 112 184 255;  /* blue dark 11 */
+
+    --c-deep: 0 51 98;         /* blue dark 4 */
+    --c-ondeep: 237 238 240;   /* slate dark 12 */
+    --c-deepsub: 112 184 255;  /* blue dark 11 */
+    --c-deepaccent: 112 184 255;/* blue dark 11 */
+    --c-deepline: 16 77 135;   /* blue dark 6   #104D87 */
+    --c-deepbtn: 0 144 255;    /* blue dark 9 */
+    --c-ondeepbtn: 255 255 255;
+    --c-deepbtn2: 0 64 116;    /* blue dark 5   #004074 */
+    --c-ondeepbtn2: 194 230 255;/* blue dark 12 */
 
     --c-fp: 126 200 150;       /* #7EC896 */
     --c-fp-tint: 26 42 32;     /* #1A2A20 */

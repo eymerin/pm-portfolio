@@ -14,8 +14,8 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
-        display: ["var(--font-manrope)", "var(--font-inter)", "system-ui", "sans-serif"],
+        sans: ["var(--font-inter-tight)", "system-ui", "sans-serif"],
+        display: ["var(--font-inter-tight)", "system-ui", "sans-serif"],
       },
       colors: {
         // FreshPrep case study palette (always dark, mirrors the app)
@@ -57,6 +57,17 @@ module.exports = {
           action:    v('action'),    // filled buttons (white text)
           tint:      v('tint'),      // soft accent background
           tintink:   v('tintink'),   // text on tint
+          onaction:  v('onaction'),  // text on action
+          // Deep (drenched) sections
+          deep:       v('deep'),
+          ondeep:     v('ondeep'),
+          deepsub:    v('deepsub'),
+          deepaccent: v('deepaccent'),
+          deepline:   v('deepline'),
+          deepbtn:    v('deepbtn'),
+          ondeepbtn:  v('ondeepbtn'),
+          deepbtn2:   v('deepbtn2'),
+          ondeepbtn2: v('ondeepbtn2'),
           // Older names, kept so existing pages keep working
           warm:      v('action'),
           emerald:   v('accent'),

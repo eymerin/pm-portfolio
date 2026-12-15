@@ -62,7 +62,7 @@ export default function ProjectSnapshot({ params }: { params: { slug: string } }
 
               <div className="flex flex-wrap items-center gap-3.5">
                 {p.caseStudy ? (
-                  <Link href={p.caseStudy} className="inline-flex items-center gap-2 px-6 py-[15px] rounded-full bg-site-action text-white font-semibold hover:brightness-110 transition">
+                  <Link href={p.caseStudy} className="inline-flex items-center gap-2 px-6 py-[15px] rounded-full bg-site-action text-site-onaction font-semibold hover:brightness-110 transition">
                     Read the full case study <IconArrowRight />
                   </Link>
                 ) : (

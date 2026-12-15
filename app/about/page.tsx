@@ -86,7 +86,7 @@ export default function About() {
       <div className="mt-10 flex gap-4 flex-wrap">
         <Link
           href="/projects/freshprep"
-          className="px-6 py-3 bg-site-warm text-white text-sm font-bold rounded-full hover:bg-site-warm/85 transition-colors"
+          className="px-6 py-3 bg-site-warm text-site-onaction text-sm font-bold rounded-full hover:bg-site-warm/85 transition-colors"
         >
           View FreshPrep Case Study
         </Link>

@@ -13,48 +13,56 @@ export default function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  // True while a drenched section (marked data-deep-hero) is still under the header.
+  const [overDeep, setOverDeep] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 8);
+      const hero = document.querySelector("[data-deep-hero]");
+      setOverDeep(!!hero && hero.getBoundingClientRect().bottom > 72);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [pathname]);
 
   useEffect(() => setOpen(false), [pathname]);
 
+  const onDeep = overDeep && !open;
+
+  // Small uppercase, letter-spaced nav (matches the chosen builder style).
   const linkClass = (match: string | null) =>
-    `text-[15px] transition-colors ${
-      match && pathname.startsWith(match) ? "text-site-ink font-medium" : "text-site-secondary hover:text-site-accent"
+    `text-[13px] uppercase tracking-[0.16em] transition-colors ${
+      onDeep
+        ? "text-site-ondeep/75 hover:text-site-ondeep"
+        : match && pathname.startsWith(match) ? "text-site-ink" : "text-site-ink/75 hover:text-site-accent"
     }`;
 
   return (
     <header
       className={`sticky top-0 z-50 backdrop-blur-md transition-[background-color,border-color] duration-300 border-b ${
-        scrolled || open ? "bg-site-bg/85 border-site-border" : "bg-site-bg/0 border-transparent"
+        onDeep ? (scrolled ? "bg-site-deep/95 border-site-deepline" : "bg-site-deep border-site-deepline") : scrolled || open ? "bg-site-bg/90 border-site-border" : "bg-site-bg border-site-border"
       }`}
     >
-      <div className="max-w-6xl mx-auto px-6 sm:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-6">
-        <Link href="/" className="font-display font-bold text-lg tracking-tight text-site-ink hover:text-site-accent transition-colors">
+      <div className="max-w-6xl mx-auto px-6 sm:px-8 h-16 flex items-center justify-between gap-6">
+        <Link href="/" className={`text-[13px] font-medium uppercase tracking-[0.16em] transition-colors ${onDeep ? "text-site-ondeep" : "text-site-ink hover:text-site-accent"}`}>
           Garrett Young
         </Link>
 
-        <nav aria-label="Main" className="hidden sm:flex items-center gap-7">
+        <nav aria-label="Main" className="hidden sm:flex items-center gap-8">
           {NAV.map((item) => (
             <Link key={item.label} href={item.href} className={linkClass(item.match)}>
               {item.label}
             </Link>
           ))}
-          <a
-            href="/resume"
-            className="text-[15px] font-medium px-[18px] py-2 rounded-full border border-site-strong text-site-ink hover:border-site-accent hover:text-site-accent transition-colors"
-          >
+          <a href="/resume" className={linkClass("/resume")}>
             Résumé
           </a>
         </nav>
 
         <button
-          className="sm:hidden -mr-2 p-2 text-site-ink"
+          className={`sm:hidden -mr-2 p-2 ${onDeep ? "text-site-ondeep" : "text-site-ink"}`}
           onClick={() => setOpen(!open)}
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
@@ -76,7 +84,7 @@ export default function Header() {
                 {item.label}
               </Link>
             ))}
-            <a href="/resume" className="text-[15px] font-medium px-4 py-2.5 rounded-full border border-site-strong text-site-ink text-center">
+            <a href="/resume" className={linkClass("/resume")}>
               Résumé
             </a>
           </div>
