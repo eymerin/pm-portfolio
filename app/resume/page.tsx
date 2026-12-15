@@ -107,13 +107,13 @@ export default function Resume() {
         <p className="text-lg text-site-secondary mb-1">Product-Focused Technical Professional</p>
         <p className="text-[15px] text-site-muted mb-8">South Jordan, UT · Seeking an Associate Product Manager role</p>
         <div className="flex flex-wrap gap-3">
-          <a href="/Garrett_Young_Resume.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-site-action text-site-onaction text-[15px] font-semibold hover:brightness-110 transition">
+          <a href="/Garrett_Young_Resume.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-site-action text-site-onaction text-[19px] font-bold hover:brightness-110 transition">
             <IconFile /> PDF résumé
           </a>
-          <a href={`mailto:${CONTACT.email}`} className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-site-strong text-site-ink text-[15px] font-medium hover:border-site-accent hover:text-site-accent transition-colors">
+          <a href={`mailto:${CONTACT.email}`} className="inline-flex items-center gap-2 px-5 py-[11px] rounded-md border border-site-strong text-site-ink text-[19px] font-medium hover:border-site-accent hover:text-site-accent transition-colors">
             <IconMail /> Email
           </a>
-          <a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-site-strong text-site-ink text-[15px] font-medium hover:border-site-accent hover:text-site-accent transition-colors">
+          <a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-[11px] rounded-md border border-site-strong text-site-ink text-[19px] font-medium hover:border-site-accent hover:text-site-accent transition-colors">
             <IconLinkedIn /> LinkedIn
           </a>
         </div>

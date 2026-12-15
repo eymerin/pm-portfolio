@@ -43,10 +43,10 @@ export default function Home() {
             Support and ops taught me where users get stuck. Now I find the gap, scope the fix, and build it.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
-            <Link href="#work" className="px-6 py-3.5 rounded-md bg-site-deepbtn text-site-ondeepbtn text-[16px] font-medium hover:brightness-110 transition">
+            <Link href="#work" className="px-6 py-3 rounded-md bg-site-deepbtn text-site-ondeepbtn text-[19px] font-bold hover:brightness-110 transition">
               See my work
             </Link>
-            <Link href="#contact" className="px-6 py-3.5 rounded-md bg-site-deepbtn2 text-site-ondeepbtn2 text-[16px] hover:brightness-110 transition">
+            <Link href="#contact" className="px-6 py-[11px] rounded-md border border-site-deepsub text-site-ondeep text-[19px] font-medium hover:bg-site-ondeep/10 transition-colors">
               Get in touch
             </Link>
           </div>
@@ -113,10 +113,10 @@ export default function Home() {
             </p>
           </div>
           <div className="flex flex-wrap gap-3.5">
-            <a href={`mailto:${CONTACT.email}`} className="inline-flex items-center gap-2 px-6 py-[15px] rounded-full bg-site-action text-site-onaction font-semibold hover:brightness-110 transition">
+            <a href={`mailto:${CONTACT.email}`} className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-site-action text-site-onaction text-[19px] font-bold hover:brightness-110 transition">
               <IconMail /> Email me
             </a>
-            <a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-6 py-[15px] rounded-full border border-site-strong text-site-ink font-medium hover:border-site-accent hover:text-site-accent transition-colors">
+            <a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-6 py-[11px] rounded-md border border-site-strong text-site-ink text-[19px] font-medium hover:border-site-accent hover:text-site-accent transition-colors">
               <IconLinkedIn /> LinkedIn
             </a>
           </div>

@@ -27,7 +27,7 @@
   --c-action: 0 144 255;      /* blue 9   #0090FF (white text is 3.3:1: AA for large text only) */
   --c-onaction: 255 255 255;
   --c-tint: 230 244 254;      /* blue 3   #E6F4FE */
-  --c-tintink: 13 116 206;    /* blue 11 */
+  --c-tintink: 17 50 100;     /* blue 12: small text on the tint (blue 11 there is 4.3:1, under AA) */
 
   /* Deep (the "30"): drenched sections such as the Home hero */
   --c-deep: 17 50 100;        /* blue 12  #113264 */
@@ -37,15 +37,19 @@
   --c-deepline: 13 116 206;   /* blue 11 */
   --c-deepbtn: 0 144 255;     /* blue 9 */
   --c-ondeepbtn: 255 255 255;
-  --c-deepbtn2: 13 116 206;   /* blue 11 */
-  --c-ondeepbtn2: 251 253 255;/* blue 1 */
+  /* Second buttons on deep sections are outlined (deepsub border, ondeep text),
+     not a second fill: filled = primary, outlined = secondary (Material 3
+     button hierarchy), so the pair never reads as two near-matching colors. */
 
-  /* Per-project themes: Radix siblings of the site blue (step 11 = text-safe main, step 3 = tint) */
-  --c-fp: 33 131 88;          /* FreshPrep: green 11  #218358 */
-  --c-fp-tint: 230 246 235;   /* green 3   #E6F6EB */
-  --c-mp: 206 44 49;          /* MakePerfect: red 11  #CE2C31 */
+  /* Per-project themes: each project page uses its app's own colors for that
+     mode (main color + tint), so a page matches the product it shows. Where an
+     app has no colors for a mode, Radix siblings of the site blue fill in
+     (step 11 = main, step 3 = tint). */
+  --c-fp: 31 171 55;          /* FreshPrep app light accent  #1FAB37 (3.0:1 on white, as in the app) */
+  --c-fp-tint: 218 240 218;   /* FreshPrep app light tint    #DAF0DA */
+  --c-mp: 206 44 49;          /* MakePerfect: Radix red 11  #CE2C31 (the app is dark-only; its accent is Radix red 9 #E5484D) */
   --c-mp-tint: 254 235 236;   /* red 3     #FEEBEC */
-  --c-bb: 101 80 185;         /* Brobot: violet 11  #6550B9 */
+  --c-bb: 101 80 185;         /* Brobot: Radix violet 11  #6550B9 (the app is dark-only) */
   --c-bb-tint: 244 240 254;   /* violet 3  #F4F0FE */
 }
 
@@ -75,15 +79,13 @@
     --c-deepline: 16 77 135;   /* blue dark 6   #104D87 */
     --c-deepbtn: 0 144 255;    /* blue dark 9 */
     --c-ondeepbtn: 255 255 255;
-    --c-deepbtn2: 0 64 116;    /* blue dark 5   #004074 */
-    --c-ondeepbtn2: 194 230 255;/* blue dark 12 */
 
-    --c-fp: 61 214 140;        /* green dark 11  #3DD68C */
-    --c-fp-tint: 19 45 33;     /* green dark 3   #132D21 */
-    --c-mp: 255 149 146;       /* red dark 11    #FF9592 */
+    --c-fp: 61 214 140;        /* FreshPrep app dark accent text  #3DD68C */
+    --c-fp-tint: 25 59 45;     /* FreshPrep app dark tint         #193B2D */
+    --c-mp: 255 149 146;       /* MakePerfect app highlight, red dark 11 #FF9592 */
     --c-mp-tint: 59 18 25;     /* red dark 3     #3B1219 */
-    --c-bb: 186 167 255;       /* violet dark 11 #BAA7FF */
-    --c-bb-tint: 41 31 67;     /* violet dark 3  #291F43 */
+    --c-bb: 186 167 255;       /* Brobot app accent       #BAA7FF */
+    --c-bb-tint: 41 31 67;     /* Brobot app tertiary tint #291F43 */
   }
 }
 
@@ -139,5 +141,107 @@ body {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Project page themes ───────────────────────────────────────
+   Each project page (and the header above it) re-scopes the site's color
+   roles to its app's colors, step for step, so the page follows the Home
+   formula exactly: same 60-30-10 split, same roles, same step per role
+   (deep = 12 light / 4 dark, solids = 9, text accents = 11, tint = 3,
+   small text on the tint = 12 so it passes WCAG AA,
+   hero sub-text = 5 and 7). Only the hue changes; neutrals stay slate. */
+
+/* FreshPrep. Light: the app's own method, each site-blue step rotated to
+   #1FAB37's hue in OKLCH (same lightness and chroma); tint is the app's own
+   #DAF0DA. Dark: the app's Radix green dark steps; deep is its bar color. */
+.theme-fp {
+  --c-accent: 24 122 39;      /* #187A27  blue 11 rotated, then darkened to pass AA: 5.3:1 on the page, 4.5:1 on the tint */
+  --c-action: 31 171 55;      /* #1FAB37  blue 9 rotated = app accent */
+  --c-onaction: 255 255 255;
+  --c-tint: 218 240 218;      /* #DAF0DA  app tint */
+  --c-tintink: 6 64 15;       /* step 12 on the tint, as on Home */
+  --c-deep: 6 64 15;          /* #06400F  blue 12 rotated */
+  --c-ondeep: 252 252 253;
+  --c-deepsub: 203 233 203;   /* #CBE9CB  blue 5 rotated */
+  --c-deepaccent: 157 209 158;/* #9DD19E  blue 7 rotated */
+  --c-deepline: 28 138 45;    /* #1C8A2D */
+  --c-deepbtn: 31 171 55;
+  --c-ondeepbtn: 255 255 255;
+}
+@media (prefers-color-scheme: dark) {
+  .theme-fp {
+    --c-accent: 61 214 140;     /* #3DD68C  green dark 11 (app text) */
+    --c-action: 48 164 108;     /* #30A46C  green dark 9 (app solid) */
+    --c-tint: 25 59 45;         /* #193B2D  app bars */
+    --c-tintink: 61 214 140;
+    --c-deep: 25 59 45;         /* #193B2D  app bars */
+    --c-ondeep: 237 238 240;
+    --c-deepsub: 61 214 140;
+    --c-deepaccent: 61 214 140;
+    --c-deepline: 32 87 62;     /* #20573E  green dark 6 */
+    --c-deepbtn: 48 164 108;
+  }
+}
+
+/* MakePerfect. The app's accent is Radix red 9 #E5484D; the rest are its
+   Radix red siblings. */
+.theme-mp {
+  --c-accent: 206 44 49;      /* red 11 #CE2C31 */
+  --c-action: 229 72 77;      /* red 9  #E5484D  app accent */
+  --c-onaction: 255 255 255;
+  --c-tint: 254 235 236;      /* red 3  #FEEBEC */
+  --c-tintink: 100 23 35;     /* red 12 */
+  --c-deep: 100 23 35;        /* red 12 #641723 */
+  --c-ondeep: 252 252 253;
+  --c-deepsub: 255 205 206;   /* red 5  #FFCDCE */
+  --c-deepaccent: 244 169 170;/* red 7  #F4A9AA */
+  --c-deepline: 206 44 49;
+  --c-deepbtn: 229 72 77;
+  --c-ondeepbtn: 255 255 255;
+}
+@media (prefers-color-scheme: dark) {
+  .theme-mp {
+    --c-accent: 255 149 146;    /* red dark 11 #FF9592  app highlight */
+    --c-action: 229 72 77;      /* red dark 9 */
+    --c-tint: 80 15 28;         /* red dark 4 #500F1C */
+    --c-tintink: 255 149 146;
+    --c-deep: 80 15 28;         /* red dark 4 */
+    --c-ondeep: 237 238 240;
+    --c-deepsub: 255 149 146;
+    --c-deepaccent: 255 149 146;
+    --c-deepline: 114 35 45;    /* red dark 6 #72232D */
+    --c-deepbtn: 229 72 77;
+  }
+}
+
+/* Brobot. The app's accent is Radix violet dark 11 #BAA7FF; the rest are its
+   Radix violet siblings. */
+.theme-bb {
+  --c-accent: 101 80 185;     /* violet 11 #6550B9 */
+  --c-action: 110 86 207;     /* violet 9  #6E56CF */
+  --c-onaction: 255 255 255;
+  --c-tint: 244 240 254;      /* violet 3  #F4F0FE */
+  --c-tintink: 47 38 95;      /* violet 12 */
+  --c-deep: 47 38 95;         /* violet 12 #2F265F */
+  --c-ondeep: 252 252 253;
+  --c-deepsub: 225 217 255;   /* violet 5  #E1D9FF */
+  --c-deepaccent: 194 181 245;/* violet 7  #C2B5F5 */
+  --c-deepline: 101 80 185;
+  --c-deepbtn: 110 86 207;
+  --c-ondeepbtn: 255 255 255;
+}
+@media (prefers-color-scheme: dark) {
+  .theme-bb {
+    --c-accent: 186 167 255;    /* violet dark 11 #BAA7FF  app accent */
+    --c-action: 110 86 207;     /* violet dark 9 */
+    --c-tint: 51 37 91;         /* violet dark 4 #33255B */
+    --c-tintink: 186 167 255;
+    --c-deep: 51 37 91;         /* violet dark 4 */
+    --c-ondeep: 237 238 240;
+    --c-deepsub: 186 167 255;
+    --c-deepaccent: 186 167 255;
+    --c-deepline: 71 56 118;    /* violet dark 6 #473876 */
+    --c-deepbtn: 110 86 207;
   }
 }

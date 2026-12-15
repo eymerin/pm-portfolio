@@ -5,7 +5,7 @@ export default function AppMark({ slug, size = 48 }: { slug: ProjectSlug; size?:
   const icon = size * 0.62;
   if (slug === "freshprep") {
     return (
-      <span className="inline-flex items-center justify-center rounded-[28%] bg-[#218358] text-[#E4F2E8] shrink-0" style={{ width: size, height: size }} aria-hidden="true">
+      <span className="inline-flex items-center justify-center rounded-[28%] bg-[#1FAB37] text-white shrink-0" style={{ width: size, height: size }} aria-hidden="true">
         <svg width={icon} height={icon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
           <path d="M12 21 V13" />
           <path d="M12 16 C10 14 7 14 5 15 C6 18 9 18 12 16Z" />
@@ -19,9 +19,9 @@ export default function AppMark({ slug, size = 48 }: { slug: ProjectSlug; size?:
     return (
       <span className="inline-flex items-center justify-center rounded-[28%] bg-[#0B0B0B] shrink-0" style={{ width: size, height: size }} aria-hidden="true">
         <svg width={icon} height={icon} viewBox="0 0 40 40" fill="none">
-          <circle cx="20" cy="20" r="16" stroke="#4F9EFF" strokeOpacity="0.45" strokeWidth="2.5" />
-          <circle cx="20" cy="20" r="9.5" stroke="#4F9EFF" strokeOpacity="0.8" strokeWidth="2.5" />
-          <circle cx="20" cy="20" r="3.5" fill="#4F9EFF" />
+          <circle cx="20" cy="20" r="16" stroke="#E5484D" strokeOpacity="0.45" strokeWidth="2.5" />
+          <circle cx="20" cy="20" r="9.5" stroke="#E5484D" strokeOpacity="0.8" strokeWidth="2.5" />
+          <circle cx="20" cy="20" r="3.5" fill="#E5484D" />
         </svg>
       </span>
     );

@@ -86,7 +86,7 @@ export default function About() {
       <div className="mt-10 flex gap-4 flex-wrap">
         <Link
           href="/projects/freshprep"
-          className="px-6 py-3 bg-site-warm text-site-onaction text-sm font-bold rounded-full hover:bg-site-warm/85 transition-colors"
+          className="px-6 py-3 bg-site-warm text-site-onaction text-[19px] font-bold rounded-md hover:bg-site-warm/85 transition-colors"
         >
           View FreshPrep Case Study
         </Link>
@@ -94,7 +94,7 @@ export default function About() {
           href="https://linkedin.com/in/garrett-young-274179245"
           target="_blank"
           rel="noopener noreferrer"
-          className="px-6 py-3 border border-site-border/40 text-site-ink text-sm font-medium rounded-full hover:border-site-accent/60 hover:bg-site-accent/10 transition-colors"
+          className="px-6 py-[11px] border border-site-strong text-site-ink text-[19px] font-medium rounded-md hover:border-site-accent/60 hover:bg-site-accent/10 transition-colors"
         >
           Connect on LinkedIn
         </a>

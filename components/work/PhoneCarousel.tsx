@@ -5,7 +5,18 @@ import PhoneShot from "@/components/ui/PhoneShot";
 
 /** Cycles through screens every few seconds. Pauses on hover or focus,
  *  and stays still for visitors who prefer reduced motion. */
-export default function PhoneCarousel({ screens, labels, dotClass }: { screens: Screen[]; labels: string[]; dotClass: string }) {
+export default function PhoneCarousel({
+  screens,
+  labels,
+  dotClass,
+  restClass = "bg-site-strong hover:bg-site-muted",
+}: {
+  screens: Screen[];
+  labels: string[];
+  dotClass: string;
+  /** Classes for the dots that are not selected. */
+  restClass?: string;
+}) {
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
 
@@ -43,7 +54,7 @@ export default function PhoneCarousel({ screens, labels, dotClass }: { screens: 
             onClick={() => setI(n)}
             aria-label={`Show screen ${n + 1}: ${labels[n]}`}
             aria-pressed={n === i}
-            className={`h-2.5 rounded-full transition-all duration-300 ${n === i ? `w-8 ${dotClass}` : "w-2.5 bg-site-strong hover:bg-site-muted"}`}
+            className={`h-2.5 rounded-full transition-all duration-300 ${n === i ? `w-8 ${dotClass}` : `w-2.5 ${restClass}`}`}
           />
         ))}
       </div>

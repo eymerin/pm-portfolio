@@ -15,12 +15,16 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   // True while a drenched section (marked data-deep-hero) is still under the header.
   const [overDeep, setOverDeep] = useState(false);
+  // Project pages carry a color theme (data-theme on their wrapper); the header
+  // takes it too, so its drenched state uses that page's deep color.
+  const [theme, setTheme] = useState<string | null>(null);
 
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 8);
       const hero = document.querySelector("[data-deep-hero]");
       setOverDeep(!!hero && hero.getBoundingClientRect().bottom > 72);
+      setTheme(hero?.closest("[data-theme]")?.getAttribute("data-theme") ?? null);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -41,7 +45,7 @@ export default function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-50 backdrop-blur-md transition-[background-color,border-color] duration-300 border-b ${
+      className={`${theme ? `theme-${theme} ` : ""}sticky top-0 z-50 backdrop-blur-md transition-[background-color,border-color] duration-300 border-b ${
         onDeep ? (scrolled ? "bg-site-deep/95 border-site-deepline" : "bg-site-deep border-site-deepline") : scrolled || open ? "bg-site-bg/90 border-site-border" : "bg-site-bg border-site-border"
       }`}
     >

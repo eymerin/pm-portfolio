@@ -66,8 +66,6 @@ module.exports = {
           deepline:   v('deepline'),
           deepbtn:    v('deepbtn'),
           ondeepbtn:  v('ondeepbtn'),
-          deepbtn2:   v('deepbtn2'),
-          ondeepbtn2: v('ondeepbtn2'),
           // Older names, kept so existing pages keep working
           warm:      v('action'),
           emerald:   v('accent'),
