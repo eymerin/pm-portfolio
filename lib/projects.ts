@@ -3,7 +3,8 @@
 
 export type ProjectSlug = "freshprep" | "makeperfect" | "brobot";
 
-export type Screen = { src: string; alt: string };
+/** srcDark: optional capture of the app in dark mode, shown when the visitor uses dark mode. */
+export type Screen = { src: string; alt: string; srcDark?: string };
 
 export type Step = { title: string; body: string; screen: Screen };
 
@@ -27,22 +28,26 @@ export type Project = {
   screens: Screen[];
 };
 
-const shot = (file: string, alt: string): Screen => ({ src: `/work/${file}.png`, alt });
+const shot = (file: string, alt: string, hasDark = false): Screen => ({
+  src: `/work/${file}.png`,
+  alt,
+  ...(hasDark ? { srcDark: `/work/${file}-dark.png` } : {}),
+});
 
 const FP = {
-  ready: shot("freshprep-ready", "FreshPrep's Ready screen: meals in inventory with freshness bars and a 'Covered through Thursday' banner"),
-  today: shot("freshprep-today", "FreshPrep's Today view: the week strip, today's lunch and dinner, and weekly progress"),
-  done: shot("freshprep-prep-done", "FreshPrep after a prep session: 13 servings added and a prompt to schedule them"),
+  ready: shot("freshprep-ready-v2", "FreshPrep's Ready screen: meal, serving and unscheduled counts above meals sorted by urgency, with an expiring Protein Hummus Plate first", true),
+  today: shot("freshprep-today-v2", "FreshPrep's Schedule: an expiring-meal alert, lunch marked eaten, and dinner ready to mark", true),
+  done: shot("freshprep-prep-done-v2", "FreshPrep after logging prep: meals ready, how far they cover the week, and a prompt to schedule them", true),
 };
 const MP = {
-  home: shot("makeperfect-home", "MakePerfect home: weekly momentum, a week strip, and today's Morning Guitar routine"),
-  session: shot("makeperfect-session", "MakePerfect during a session: a rep counter at target and a required status choice"),
-  rank: shot("makeperfect-rank", "MakePerfect after a session: ranked up to Bronze in Guitar with a summary of each exercise"),
+  home: shot("makeperfect-home-v2", "MakePerfect home: a Strong Week banner, one session to Bronze in Guitar, the week strip, and today's routines"),
+  session: shot("makeperfect-session-v2", "MakePerfect during a session: an exercise timer running, the status marked Complete, and a practice note"),
+  rank: shot("makeperfect-rank-v2", "MakePerfect after a session: Bronze rank in Guitar with a summary of each exercise"),
 };
 const BB = {
-  chat: shot("brobot-chat", "Brobot chat: the coach negotiates a tired user from 30 minutes down to 15"),
-  routine: shot("brobot-routine", "Brobot's routine ticket: Push Day trimmed to a 15 minute version"),
-  streak: shot("brobot-streak", "Brobot after a workout: a 5 day streak celebration"),
+  chat: shot("brobot-chat", "Brobot chat: he cheers a tired user on and talks them from 30 minutes down to 15"),
+  writes: shot("brobot-writes", "Brobot writes an Upper body blast routine on request, with home and gym versions ready to save"),
+  reminders: shot("brobot-reminders", "Brobot's evening reminders: vitamins marked done at 8:03 PM, then a 10:30 PM bedtime nudge"),
 };
 
 export const PROJECTS: Project[] = [
@@ -77,15 +82,15 @@ export const PROJECTS: Project[] = [
         screen: FP.ready,
       },
       {
-        title: "Know the week is covered",
-        body: "Meals land on days, and the app answers the real question: \"Covered through Thursday.\"",
+        title: "Plan the week around what expires",
+        body: "Meals land on days, an alert flags what to eat first, and each one gets marked eaten as the week goes.",
         screen: FP.today,
       },
     ],
     decisions: [
       {
-        title: "Coverage language over inventory counts",
-        body: "\"Covered through Thursday\" instead of \"5 meals remaining\". People want confidence, not arithmetic.",
+        title: "Coverage first, counts second",
+        body: "After a prep session the app says \"Covered through Sunday,\" not \"4 meals remaining.\" The counts wait on the Ready screen for when you're choosing what to eat.",
         tradeoff: "Clarity vs. precision",
       },
       {
@@ -137,7 +142,7 @@ export const PROJECTS: Project[] = [
       },
       {
         title: "Log honestly, one thumb",
-        body: "Big counter buttons for reps, and a required status for every exercise: complete, partial or rescheduled.",
+        body: "A timer or rep counter for each exercise, and a required status before moving on: complete or partial, or rescheduled where the routine allows it.",
         screen: MP.session,
       },
       {
@@ -178,65 +183,65 @@ export const PROJECTS: Project[] = [
     slug: "brobot",
     name: "Brobot",
     color: "bb",
-    tagline: "Never zero.",
+    tagline: "Your endlessly optimistic accountability buddy.",
     summary:
-      "A workout coach that texts you at gym time and negotiates you into it, from 30 minutes down to 10, never zero.",
-    tags: ["Android", "AI product", "Habit loop"],
+      "Brobot texts you at gym time, cheers you past every excuse, and writes your workouts for you. He'll also remind you to take your supplements and get to bed on time, because Brobot cares about your self-care.",
+    tags: ["Android", "AI product", "Accountability"],
     meta: [
-      { label: "Role", value: "Solo: product, prompt design, build" },
+      { label: "Role", value: "Solo: product, personality design, build" },
       { label: "Platform", value: "Android, replies written by Claude" },
-      { label: "Focus", value: "Turning a skip into a short workout" },
+      { label: "Focus", value: "Showing up for yourself, every day" },
     ],
     problem: {
-      headline: "Most workouts are lost to one excuse.",
+      headline: "Willpower runs out. Good friends don't.",
       body:
-        "Reminders are easy to swipe away, and \"I'm tired\" ends the day. The real choice isn't a full workout or nothing. It's a shorter workout or nothing.",
+        "Reminders are easy to swipe away, and \"I'm tired\" ends the day. Workouts, sleep and supplements all slip the same way: nobody's in your corner when it counts.",
     },
-    insight: "A smaller workout beats a skipped one, so the coach negotiates instead of nags.",
+    insight: "People show up for a friend who believes in them, so Brobot cheers instead of nags.",
     steps: [
       {
-        title: "It reaches out, then negotiates",
-        body: "A check-in lands Monday to Thursday at 4:45 PM. Every excuse gets an answer and a smaller offer: 30, 20, 15, 10 minutes.",
+        title: "He checks in and hypes you up",
+        body: "A text lands at gym time. Every excuse gets a cheerful answer and a smaller offer: 30, 20, 15, then 10 minutes. Never zero.",
         screen: BB.chat,
       },
       {
-        title: "It trims the plan to fit",
-        body: "Today's routine arrives as a ticket, cut down to the time you agreed on. A real reason like being sick gets a no-guilt rest day.",
-        screen: BB.routine,
+        title: "He writes the workout",
+        body: "Ask and Brobot writes a routine, with home and gym versions, ready to save to your rotation. Each day's ticket is trimmed to the time you agreed on. Feeling sick? Rest day, no guilt.",
+        screen: BB.writes,
       },
       {
-        title: "It celebrates the streak",
-        body: "Finishing keeps the streak alive, and the next routine in your rotation moves up.",
-        screen: BB.streak,
+        title: "He celebrates, then tucks you in",
+        body: "Every finished workout keeps the streak alive. At night he's back to remind you about your vitamins and bedtime, because recovery counts too.",
+        screen: BB.reminders,
       },
     ],
     decisions: [
       {
-        title: "One text thread, not a dashboard",
-        body: "The whole app is a conversation, because a message from a coach is harder to ignore than a badge.",
-        tradeoff: "Simplicity vs. browsability",
+        title: "A buddy, not a drill sergeant",
+        body: "Brobot is relentlessly wholesome. Encouragement keeps people coming back. Guilt gets the notifications muted.",
+        tradeoff: "Warmth vs. pressure",
       },
       {
         title: "A floor of 10 minutes",
-        body: "The coach can come down, but never to zero. The habit matters more than the length of any one workout.",
+        body: "He'll happily come down, but never to zero. The habit matters more than the length of any one workout.",
         tradeoff: "Flexibility vs. consistency",
       },
       {
-        title: "Skipped days never lose a routine",
-        body: "Routines move forward only when you finish one, so a missed day costs nothing but the day.",
-        tradeoff: "Strict plan vs. forgiveness",
+        title: "Self-care beyond the gym",
+        body: "Supplements, bedtime or anything else you want a nudge on lives in the same chat, in the same voice, so one friend has your back all day.",
+        tradeoff: "Focus vs. breadth",
       },
     ],
     status: {
       headline: "Working Android build. Case study in progress.",
       points: [
-        "Coaching replies come from Claude, shaped by a personality prompt",
-        "Notifications cover the two weeks ahead, even while the app is closed",
-        "Unresolved days are logged as rest days at 7 PM",
+        "Brobot's replies come from Claude, shaped by a wholesome gym-bro personality prompt",
+        "Check-ins and reminders are scheduled two weeks ahead, even while the app is closed",
+        "Skipped days never lose a routine: the next one moves up only when you finish",
       ],
     },
     caseStudy: null,
-    screens: [BB.chat, BB.routine, BB.streak],
+    screens: [BB.chat, BB.writes, BB.reminders],
   },
 ];
 
