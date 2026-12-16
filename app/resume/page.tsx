@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 type Role = { title: string; dates: string; bullets: string[] };
 type Job = { company: string; location: string; roles: Role[] };
 
-// Source: "Garrett Young - Resume Draft" Claude Doc (rev 35). Keep the two in sync.
+// Source: "Garrett Young - Resume Draft" Claude Doc (rev 36). Keep the two in sync.
 const EXPERIENCE: Job[] = [
   {
     company: "JobNimbus",
@@ -23,7 +23,7 @@ const EXPERIENCE: Job[] = [
           "Designed and built an AI-assisted documentation workflow that sped up knowledge base updates nearly 5x: fact-checks update requests against internal sources, verifies new features in the live app with browser automation, produces annotated screenshots and full article drafts, and flags anything it cannot confirm for human review.",
           "Defined use cases and acceptance criteria for the Zoom chat and phone virtual agent that answers customer questions from the knowledge base, and worked with Zoom to define a retrieval-optimized article structure, now built into the AI drafting workflow.",
           "Contribute to interview design and analysis for an ongoing account hierarchy discovery project alongside a senior product designer, and present research findings to the VP of Product.",
-          "Own the external knowledge base and AI chatbot deflection rate. Analyze chats that did not deflect alongside retrieval data to separate content gaps from retrieval faults, so fixes target the right layer.",
+          "Own the external knowledge base and AI chatbot deflection rate, raising deflection 10% to date by analyzing chats that did not deflect alongside retrieval data to separate content gaps from retrieval faults, so fixes target the right layer.",
           "Partner with product and marketing managers in launch planning so new features are documented before go-to-market.",
         ],
       },

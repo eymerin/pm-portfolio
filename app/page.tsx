@@ -7,7 +7,7 @@ import { IconMail, IconLinkedIn } from "@/components/ui/Icons";
 // Highest-leverage proof points, drawn from the current résumé (see app/resume/page.tsx).
 const TRACK = [
   { value: "~5x", label: "Faster knowledge base updates from my AI workflow" },
-  { value: "1 KPI", label: "Chatbot deflection, owned" },
+  { value: "+10%", label: "Chatbot deflection, a KPI I own" },
   { value: "3", label: "Products shipped solo" },
   { value: "System-wide", label: "Records policy adopted at U of U Health" },
 ];
