@@ -69,6 +69,7 @@ const NAV_LINKS = [
   { href: "#demos",     label: "Demos"      },
   { href: "#decisions", label: "Decisions"  },
   { href: "#scope",     label: "Scope"      },
+  { href: "#audit",     label: "UX Audit"   },
   { href: "#metrics",   label: "Metrics"    },
   { href: "#next",      label: "What's Next"},
 ];
@@ -566,6 +567,123 @@ export default function FreshPrepCaseStudy() {
                 </div>
               </details>
             ))}
+          </div>
+        </section>
+
+        <Divider />
+
+        {/* ── UX AUDIT ── */}
+        <section id="audit" className="mb-16">
+          <Label>UX Audit</Label>
+          <SectionHeading>Measure where the effort goes, then fix only that.</SectionHeading>
+
+          <p className="text-brand-muted/75 leading-relaxed mb-4 max-w-2xl">
+            After the build, I audited the app with scripted Playwright journeys instead of judging it by eye. Twelve core tasks ran on a phone (Pixel 7) and a desktop screen, 24 runs in all, plus axe accessibility scans of 69 screens. Each run counted taps, typing and scrolling, and compared them with the shortest possible path.
+          </p>
+          <p className="text-brand-muted/75 leading-relaxed mb-8 max-w-2xl">
+            The bar came from NN/g&apos;s interaction-cost guidance rather than a click limit: at most 1.5× the minimum path for frequent tasks and 2× for occasional ones. Findings were checked against NN/g, Material 3 and WCAG 2.2.
+          </p>
+
+          {/* What the data said */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+            <div className="bg-brand-surface border border-brand-raised/40 rounded-xl px-5 py-5">
+              <p className="text-xs text-brand-muted/75 uppercase tracking-widest font-medium mb-2">The weekly loop</p>
+              <p className="text-3xl font-bold text-brand-muted mb-2">1.0–1.1×</p>
+              <p className="text-sm text-brand-muted/75 leading-relaxed">Plan, shop, prep, schedule and eat all ran at or near their minimum path. I recommended no layout changes there.</p>
+            </div>
+            <div className="bg-brand-raised rounded-xl px-5 py-5 border border-brand-accent/30">
+              <p className="text-xs text-brand-muted/75 uppercase tracking-widest font-medium mb-2">The recipe editor</p>
+              <p className="text-3xl font-bold text-brand-muted mb-2">2.2–2.5×</p>
+              <p className="text-sm text-brand-muted/80 leading-relaxed">Creating a recipe and changing a quantity cost more than twice the minimum, deletes had no way back, and one shortcut silently saved the wrong quantity.</p>
+            </div>
+          </div>
+
+          {/* Before / after */}
+          <p className="text-xs text-brand-muted/80 font-semibold uppercase tracking-widest mb-4">Before and after, re-measured on the same scripted journeys</p>
+          <div className="overflow-hidden rounded-xl border border-brand-raised/40 mb-3">
+            <table className="w-full text-left">
+              <thead className="bg-brand-raised">
+                <tr>
+                  <th scope="col" className="px-4 py-2.5 text-xs font-semibold text-brand-muted/80 uppercase tracking-wider">Measure</th>
+                  <th scope="col" className="px-4 py-2.5 text-xs font-semibold text-brand-muted/80 uppercase tracking-wider">Before</th>
+                  <th scope="col" className="px-4 py-2.5 text-xs font-semibold text-brand-muted/80 uppercase tracking-wider">After</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-brand-raised/30">
+                {[
+                  ["Create a recipe with 3 ingredients",      "26 taps",                     "19 taps"],
+                  ["Change one ingredient's quantity",         "10 taps, saved the wrong amount", "5 taps"],
+                  ["Recover a mistaken delete",                "Not possible",                "1 tap (Undo)"],
+                  ["Add a variant",                            "10 taps",                     "8 taps"],
+                  ["Accessibility issues, dark mode (axe)",    "2,885",                       "67"],
+                  ["Accessibility issues, light mode (axe)",   "3,321",                       "287"],
+                  ["Controls with no accessible name",         "46",                          "0"],
+                  ["Tap targets under 24 px",                  "310",                         "74"],
+                  ["Unrequested calls to the USDA API",        "12",                          "0"],
+                ].map(([measure, before, after]) => (
+                  <tr key={measure} className="align-top">
+                    <th scope="row" className="px-4 py-3 text-sm font-medium text-brand-muted/90">{measure}</th>
+                    <td className="px-4 py-3 text-sm text-brand-muted/75">{before}</td>
+                    <td className="px-4 py-3 text-sm font-semibold text-brand-muted">{after}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-xs text-brand-muted/75 mb-10 max-w-2xl">
+            Shipped in three pull requests. After each one, the same journeys and scans ran again, so every &ldquo;after&rdquo; number is measured, not estimated. Phone and desktop results matched.
+          </p>
+
+          {/* Decisions */}
+          <p className="text-xs text-brand-muted/80 font-semibold uppercase tracking-widest mb-4">Decisions the audit drove</p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+            {[
+              {
+                title: "Left the weekly loop alone",
+                body: "I liked the plan-to-eat flow, so before the audit I set a rule: change it only with both a cited guideline and measured evidence. The data showed it at its minimum path, so it stayed as it was, apart from accessibility fixes.",
+                tradeoff: "Consistency vs. polish",
+              },
+              {
+                title: "Fixed the data bug first",
+                body: "Reusing a saved ingredient copied that ingredient's quantity from another recipe over the one you typed. Speed fixes came second: a faster editor that saves the wrong amount is worse than a slow one.",
+                tradeoff: "Data integrity vs. speed",
+              },
+              {
+                title: "Undo instead of a confirmation",
+                body: "Following NN/g, routine deletes of an ingredient or a variant now show an Undo snackbar and restore the row in place. Deleting a whole recipe still asks first, because that's rare and costly.",
+                tradeoff: "Safety vs. friction",
+              },
+              {
+                title: "Kept the privacy promise literal",
+                body: "The app says nothing leaves the device, but opening some screens quietly sent ingredient names to the USDA database. Now it searches only when asked, says what it sends, and caches what it already knows.",
+                tradeoff: "Convenience vs. trust",
+              },
+              {
+                title: "Fixed contrast in the tokens, not screen by screen",
+                body: "Most failures came from muted text at 20–60% opacity. Raising two text tiers and darkening the light-mode text colors cleared over 90% of the issues without changing a single layout.",
+                tradeoff: "Systemic fix vs. local patches",
+              },
+              {
+                title: "Left the brand green as an open decision",
+                body: "What remains is white text on the solid green buttons and bars, at 3.0–3.2:1. That's a brand-color decision, not a token fix, so it's flagged separately instead of being quietly changed.",
+                tradeoff: "Brand vs. accessibility",
+              },
+            ].map((item) => (
+              <Card key={item.title}>
+                <div className="flex items-start justify-between gap-2 mb-2">
+                  <h4 className="text-sm font-semibold text-brand-muted">{item.title}</h4>
+                  <span className="text-xs text-brand-muted/80 border border-brand-accent/50 px-2 py-0.5 rounded-full whitespace-nowrap shrink-0">{item.tradeoff}</span>
+                </div>
+                <p className="text-sm text-brand-muted/75 leading-relaxed">{item.body}</p>
+              </Card>
+            ))}
+          </div>
+
+          <div className="border-l-2 border-brand-accent pl-5 max-w-2xl">
+            <h4 className="text-sm font-semibold text-brand-muted mb-1">What it taught me</h4>
+            <p className="text-sm text-brand-muted/75 leading-relaxed">
+              My instincts about which flow was painful and which one worked turned out right, but only the numbers made them safe to act on. Measuring first kept the fixes where the effort actually was, and re-measuring turned &ldquo;should be better&rdquo; into &ldquo;is better.&rdquo;
+            </p>
           </div>
         </section>
 
