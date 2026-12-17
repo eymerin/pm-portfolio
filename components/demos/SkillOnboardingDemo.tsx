@@ -4,7 +4,7 @@ import { useState } from "react";
 const bg      = "#0f0f0f";
 const surface = "#171717";
 const border  = "#262626";
-const accent  = "#4f9eff";
+const accent  = "#e5484d";
 const success = "#3ecf8e";
 const text    = "#f0f0f0";
 const sec     = "#888";
@@ -61,7 +61,7 @@ export default function SkillOnboardingDemo() {
             </div>
             <button
               onClick={() => go("category")}
-              style={{ width: "100%", background: accent, color: "#fff", border: "none", borderRadius: 10, fontSize: 16, fontWeight: 600, padding: 15, cursor: "pointer", fontFamily: "system-ui, sans-serif", boxShadow: "0 2px 14px rgba(79,158,255,0.3)" }}
+              style={{ width: "100%", background: accent, color: "#fff", border: "none", borderRadius: 10, fontSize: 16, fontWeight: 600, padding: 15, cursor: "pointer", fontFamily: "system-ui, sans-serif", boxShadow: "0 2px 14px rgba(229,72,77,0.3)" }}
             >
               Get Started
             </button>
@@ -82,7 +82,7 @@ export default function SkillOnboardingDemo() {
                   key={c.key}
                   onClick={() => go("preview", c.key)}
                   style={{ background: surface, border: `1.5px solid ${border}`, borderRadius: 11, padding: "20px 12px", textAlign: "center", cursor: "pointer", transition: "border-color 0.12s, background 0.12s" }}
-                  onMouseEnter={e => { e.currentTarget.style.borderColor = accent; e.currentTarget.style.background = "rgba(79,158,255,0.06)"; }}
+                  onMouseEnter={e => { e.currentTarget.style.borderColor = accent; e.currentTarget.style.background = "rgba(229,72,77,0.06)"; }}
                   onMouseLeave={e => { e.currentTarget.style.borderColor = border; e.currentTarget.style.background = surface; }}
                 >
                   <div style={{ fontSize: 28, marginBottom: 6 }}>{c.icon}</div>
@@ -127,7 +127,7 @@ export default function SkillOnboardingDemo() {
 
             <button
               onClick={() => go("success")}
-              style={{ width: "100%", background: accent, color: "#fff", border: "none", borderRadius: 10, fontSize: 16, fontWeight: 600, padding: 15, cursor: "pointer", fontFamily: "system-ui, sans-serif", boxShadow: "0 2px 14px rgba(79,158,255,0.3)" }}
+              style={{ width: "100%", background: accent, color: "#fff", border: "none", borderRadius: 10, fontSize: 16, fontWeight: 600, padding: 15, cursor: "pointer", fontFamily: "system-ui, sans-serif", boxShadow: "0 2px 14px rgba(229,72,77,0.3)" }}
             >
               Install Starter Pack
             </button>
@@ -151,7 +151,7 @@ export default function SkillOnboardingDemo() {
             </div>
             <button
               onClick={() => go("home")}
-              style={{ width: "100%", background: accent, color: "#fff", border: "none", borderRadius: 10, fontSize: 16, fontWeight: 600, padding: 15, cursor: "pointer", fontFamily: "system-ui, sans-serif", boxShadow: "0 2px 14px rgba(79,158,255,0.3)" }}
+              style={{ width: "100%", background: accent, color: "#fff", border: "none", borderRadius: 10, fontSize: 16, fontWeight: 600, padding: 15, cursor: "pointer", fontFamily: "system-ui, sans-serif", boxShadow: "0 2px 14px rgba(229,72,77,0.3)" }}
             >
               Go to Home →
             </button>
@@ -189,13 +189,13 @@ export default function SkillOnboardingDemo() {
                   <span style={{ fontSize: 12, color: sec }}>{pack.exercises} exercises</span>
                 </div>
                 <div style={{ padding: "0 14px 12px", display: "flex", justifyContent: "flex-end" }}>
-                  <button style={{ fontSize: 13, fontWeight: 600, padding: "7px 18px", border: "none", borderRadius: 7, cursor: "pointer", background: accent, color: "#fff", boxShadow: "0 2px 8px rgba(79,158,255,0.4)" }}>Start</button>
+                  <button style={{ fontSize: 13, fontWeight: 600, padding: "7px 18px", border: "none", borderRadius: 7, cursor: "pointer", background: accent, color: "#fff", boxShadow: "0 2px 8px rgba(229,72,77,0.4)" }}>Start</button>
                 </div>
               </div>
 
               {/* Smart CTA */}
               <button
-                style={{ width: "100%", background: "rgba(79,158,255,0.13)", border: `1px solid rgba(79,158,255,0.22)`, borderRadius: 12, padding: "15px 16px", textAlign: "left", cursor: "pointer", display: "flex", flexDirection: "column", gap: 4 }}
+                style={{ width: "100%", background: "rgba(229,72,77,0.13)", border: `1px solid rgba(229,72,77,0.22)`, borderRadius: 12, padding: "15px 16px", textAlign: "left", cursor: "pointer", display: "flex", flexDirection: "column", gap: 4 }}
               >
                 <span style={{ fontSize: 15, fontWeight: 700, color: accent }}>Start a Session →</span>
                 <span style={{ fontSize: 12, color: sec, fontWeight: 500 }}>{pack.routines[0]}</span>

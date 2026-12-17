@@ -18,28 +18,14 @@ module.exports = {
         display: ["var(--font-inter-tight)", "system-ui", "sans-serif"],
       },
       colors: {
-        // FreshPrep case study palette (always dark, mirrors the app)
+        // FreshPrep app palette for the case study demos: the app's own colors, light and dark
+        // (values in app/globals.css, copied from the FreshPrep app's src/index.css)
         brand: {
-          bg:      '#1C1F28',
-          surface: '#2A3240',
-          raised:  '#1E3A68',
-          accent:  '#3D6A9A',
-          muted:   '#CFD9E6',
-        },
-        // MakePerfect case study palette (always dark, mirrors the app)
-        skill: {
-          bg:      '#0f0f0f',
-          surface: '#1a1a1a',
-          raised:  '#222222',
-          border:  '#2a2a2a',
-          text:    '#f0f0f0',
-          muted:   '#aaaaaa',
-          dim:     '#888888',
-          brand:   '#4f9eff',
-          green:   '#4caf50',
-          amber:   '#ffb432',
-          red:     '#e05555',
-          orange:  '#F97316',
+          bg:      v('fpa-bg'),
+          surface: v('fpa-surface'),
+          raised:  v('fpa-raised'),
+          accent:  v('fpa-accent'),
+          muted:   v('fpa-muted'),
         },
         // Site palette: light by default, dark when the visitor prefers it
         site: {

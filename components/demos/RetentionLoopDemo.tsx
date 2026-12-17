@@ -110,7 +110,7 @@ export default function RetentionLoopDemo() {
                   ) : (
                     <button
                       onClick={() => markEaten(meal.id)}
-                      className="text-xs bg-brand-accent text-brand-muted px-3 py-1.5 rounded-lg font-medium hover:bg-brand-accent/80 transition-colors"
+                      className="text-xs bg-brand-accent text-white px-3 py-1.5 rounded-lg font-medium hover:bg-brand-accent/80 transition-colors"
                     >
                       Mark as Eaten
                     </button>

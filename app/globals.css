@@ -51,6 +51,14 @@
   --c-mp-tint: 254 235 236;   /* red 3     #FEEBEC */
   --c-bb: 101 80 185;         /* Brobot: Radix violet 11  #6550B9 (the app is dark-only) */
   --c-bb-tint: 244 240 254;   /* violet 3  #F4F0FE */
+
+  /* FreshPrep app palette, for the case study's demos (brand-* in Tailwind). The demos imitate
+     the app, so these copy the app's own tokens (FreshPrep src/index.css) for each mode. */
+  --c-fpa-bg: 255 255 255;      /* #FFFFFF */
+  --c-fpa-surface: 255 255 255; /* #FFFFFF */
+  --c-fpa-raised: 218 240 218;  /* #DAF0DA app tint */
+  --c-fpa-accent: 31 171 55;    /* #1FAB37 app accent */
+  --c-fpa-muted: 26 33 30;      /* #1A211E sage 12, the app's text */
 }
 
 @media (prefers-color-scheme: dark) {
@@ -86,6 +94,12 @@
     --c-mp-tint: 59 18 25;     /* red dark 3     #3B1219 */
     --c-bb: 186 167 255;       /* Brobot app accent       #BAA7FF */
     --c-bb-tint: 41 31 67;     /* Brobot app tertiary tint #291F43 */
+
+    --c-fpa-bg: 16 18 17;        /* #101211 sage dark 1 */
+    --c-fpa-surface: 32 34 33;   /* #202221 sage dark 3 */
+    --c-fpa-raised: 25 59 45;    /* #193B2D app bars */
+    --c-fpa-accent: 48 164 108;  /* #30A46C green dark 9, the app's solid */
+    --c-fpa-muted: 173 181 178;  /* #ADB5B2 sage dark 11, the app's text */
   }
 }
 

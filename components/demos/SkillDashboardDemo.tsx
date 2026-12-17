@@ -5,11 +5,11 @@ const bg        = "#0b0b0b";
 const surface   = "#171717";
 const raised    = "#202020";
 const border    = "#262626";
-const accent    = "#4f9eff";
-const accentGlow= "rgba(79,158,255,0.13)";
+const accent    = "#e5484d";
+const accentGlow= "rgba(229,72,77,0.13)";
 const success   = "#3ecf8e";
 const warning   = "#f59e0b";
-const danger    = "#e05555";
+const danger    = "#ff9592";
 const text      = "#f0f0f0";
 const sec       = "#888";
 const bronze    = "#cd7f32";
@@ -65,14 +65,14 @@ function HomeScreen({ done, onStart }: { done: boolean; onStart: () => void }) {
       <div style={{ flex: 1, overflowY: "auto", padding: "18px 16px" }}>
 
         {/* Hero */}
-        <div style={{ background: accentGlow, border: `1px solid rgba(79,158,255,0.2)`, borderTop: `2px solid rgba(79,158,255,0.55)`, borderRadius: 12, padding: "20px 20px 18px", marginBottom: 8 }}>
+        <div style={{ background: accentGlow, border: `1px solid rgba(229,72,77,0.2)`, borderTop: `2px solid rgba(229,72,77,0.55)`, borderRadius: 12, padding: "20px 20px 18px", marginBottom: 8 }}>
           <div style={{ fontSize: 26, fontWeight: 800, letterSpacing: -0.7, lineHeight: 1.05, marginBottom: 8 }}>{heroHeadline}</div>
           <div style={{ fontSize: 13, fontWeight: 500, color: "rgba(255,255,255,0.5)" }}>{heroStats}</div>
         </div>
 
         {/* Chips */}
         <div style={{ display: "flex", gap: 6, marginBottom: 16 }}>
-          <span style={{ fontSize: 12, fontWeight: 600, color: accent, background: accentGlow, border: `1px solid rgba(79,158,255,0.28)`, borderRadius: 20, padding: "5px 12px" }}>
+          <span style={{ fontSize: 12, fontWeight: 600, color: accent, background: accentGlow, border: `1px solid rgba(229,72,77,0.28)`, borderRadius: 20, padding: "5px 12px" }}>
             {done ? "3 to Bronze in Guitar" : "6 to Bronze in Guitar"}
           </span>
           <span style={{ fontSize: 12, fontWeight: 600, color: sec, background: surface, border: `1px solid ${border}`, borderRadius: 20, padding: "5px 12px" }}>
@@ -88,15 +88,15 @@ function HomeScreen({ done, onStart }: { done: boolean; onStart: () => void }) {
             const bg2 =
               isToday        ? accent :
               st === "completed" ? "rgba(76,175,80,0.18)" :
-              st === "missed"    ? "rgba(224,85,85,0.18)"  :
-              st === "upcoming"  ? "rgba(79,158,255,0.15)" : surface;
+              st === "missed"    ? "rgba(255,149,146,0.18)"  :
+              st === "upcoming"  ? "rgba(229,72,77,0.15)" : surface;
             const lc =
               isToday        ? "rgba(255,255,255,0.8)" :
               st === "completed" ? "#4caf50" :
               st === "missed"    ? danger     :
               st === "upcoming"  ? accent     : sec;
             return (
-              <div key={i} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 2, padding: "6px 0", borderRadius: 8, background: bg2, boxShadow: isToday ? "0 0 0 1px rgba(79,158,255,0.4), 0 4px 14px rgba(79,158,255,0.25)" : "none", transform: isToday ? "scale(1.07)" : "none", opacity: st === "missed" ? 0.45 : 1, transition: "background 0.25s" }}>
+              <div key={i} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 2, padding: "6px 0", borderRadius: 8, background: bg2, boxShadow: isToday ? "0 0 0 1px rgba(229,72,77,0.4), 0 4px 14px rgba(229,72,77,0.25)" : "none", transform: isToday ? "scale(1.07)" : "none", opacity: st === "missed" ? 0.45 : 1, transition: "background 0.25s" }}>
                 <span style={{ fontSize: 9, color: lc, fontWeight: 700, textTransform: "uppercase" }}>{d.label}</span>
                 <span style={{ fontSize: 14, fontWeight: 700, color: isToday ? "#fff" : text }}>{d.date}</span>
               </div>
@@ -115,14 +115,14 @@ function HomeScreen({ done, onStart }: { done: boolean; onStart: () => void }) {
             {done ? (
               <span style={{ fontSize: 12, fontWeight: 500, padding: "6px 14px", border: `1px solid rgba(62,207,142,0.25)`, borderRadius: 7, color: success, opacity: 0.75 }}>Completed</span>
             ) : (
-              <button onClick={onStart} style={{ fontSize: 13, fontWeight: 600, padding: "7px 18px", border: "none", borderRadius: 7, cursor: "pointer", background: accent, color: "#fff", boxShadow: "0 2px 8px rgba(79,158,255,0.4)" }}>Start</button>
+              <button onClick={onStart} style={{ fontSize: 13, fontWeight: 600, padding: "7px 18px", border: "none", borderRadius: 7, cursor: "pointer", background: accent, color: "#fff", boxShadow: "0 2px 8px rgba(229,72,77,0.4)" }}>Start</button>
             )}
           </div>
         </div>
 
         {/* Smart CTA */}
         {!done && (
-          <button onClick={onStart} style={{ width: "100%", background: accentGlow, border: `1px solid rgba(79,158,255,0.22)`, borderRadius: 12, padding: "15px 16px", textAlign: "left", cursor: "pointer", display: "flex", flexDirection: "column", gap: 4, marginBottom: 20 }}>
+          <button onClick={onStart} style={{ width: "100%", background: accentGlow, border: `1px solid rgba(229,72,77,0.22)`, borderRadius: 12, padding: "15px 16px", textAlign: "left", cursor: "pointer", display: "flex", flexDirection: "column", gap: 4, marginBottom: 20 }}>
             <span style={{ fontSize: 15, fontWeight: 700, color: accent }}>Start a Session →</span>
             <span style={{ fontSize: 12, color: sec, fontWeight: 500 }}>Morning Guitar</span>
           </button>
@@ -217,7 +217,7 @@ function SessionScreen({ onFinish }: { onFinish: (results: { name: string; reps:
         </div>
 
         {/* Next / Finish */}
-        <button onClick={next} style={{ width: "100%", background: accent, color: "#fff", fontSize: 16, fontWeight: 700, padding: 15, borderRadius: 12, border: "none", cursor: "pointer", fontFamily: "system-ui, sans-serif", boxShadow: "0 2px 14px rgba(79,158,255,0.3)" }}>
+        <button onClick={next} style={{ width: "100%", background: accent, color: "#fff", fontSize: 16, fontWeight: 700, padding: 15, borderRadius: 12, border: "none", cursor: "pointer", fontFamily: "system-ui, sans-serif", boxShadow: "0 2px 14px rgba(229,72,77,0.3)" }}>
           {isLast ? "Finish Session" : "Next Exercise"}
         </button>
       </div>
@@ -283,7 +283,7 @@ function CompleteScreen({ results, onReturn }: { results: { name: string; reps: 
         ))}
 
         {/* Return */}
-        <button onClick={onReturn} style={{ width: "100%", background: accent, color: "#fff", fontSize: 15, fontWeight: 700, padding: 15, borderRadius: 12, border: "none", cursor: "pointer", fontFamily: "system-ui, sans-serif", marginTop: 8, marginBottom: 4, boxShadow: "0 2px 14px rgba(79,158,255,0.3)" }}>
+        <button onClick={onReturn} style={{ width: "100%", background: accent, color: "#fff", fontSize: 15, fontWeight: 700, padding: 15, borderRadius: 12, border: "none", cursor: "pointer", fontFamily: "system-ui, sans-serif", marginTop: 8, marginBottom: 4, boxShadow: "0 2px 14px rgba(229,72,77,0.3)" }}>
           Back to Home
         </button>
       </div>

@@ -4,7 +4,7 @@ import { useState } from "react";
 const bg      = "#0b0b0b";
 const surface = "#171717";
 const border  = "#262626";
-const accent  = "#4f9eff";
+const accent  = "#e5484d";
 const success = "#3ecf8e";
 const warning = "#f59e0b";
 const text    = "#f0f0f0";
@@ -163,8 +163,8 @@ export default function SkillProgressDemo() {
           disabled={guitarSessions >= 22}
           style={{
             width: "100%",
-            background: guitarSessions >= 22 ? "#1a1a1a" : "rgba(79,158,255,0.13)",
-            border: `1px solid ${guitarSessions >= 22 ? border : "rgba(79,158,255,0.28)"}`,
+            background: guitarSessions >= 22 ? "#1a1a1a" : "rgba(229,72,77,0.13)",
+            border: `1px solid ${guitarSessions >= 22 ? border : "rgba(229,72,77,0.28)"}`,
             borderRadius: 12,
             padding: "14px 16px",
             color: guitarSessions >= 22 ? sec : accent,

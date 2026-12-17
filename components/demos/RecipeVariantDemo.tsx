@@ -246,7 +246,7 @@ export default function RecipeVariantDemo() {
           Shopping List
           {shopBadge > 0 && (
             <span className={`inline-flex items-center justify-center w-4 h-4 text-[10px] rounded-full font-semibold ${
-              activeTab === "shopping" ? "bg-brand-accent text-brand-muted" : "bg-brand-raised/60 text-brand-muted/50"
+              activeTab === "shopping" ? "bg-brand-accent text-white" : "bg-brand-raised/60 text-brand-muted/50"
             }`}>{shopBadge}</span>
           )}
         </button>
@@ -319,7 +319,7 @@ export default function RecipeVariantDemo() {
                                     onClick={() => toggleSlot(entry.id, slot.id, opt.name)}
                                     className={`px-3 py-1.5 rounded-lg border text-xs transition-colors ${
                                       picked.includes(opt.name)
-                                        ? "bg-brand-accent text-brand-muted border-brand-accent"
+                                        ? "bg-brand-accent text-white border-brand-accent"
                                         : "bg-brand-bg text-brand-muted/60 border-brand-muted/20 hover:border-brand-accent/50"
                                     }`}
                                   >
@@ -424,7 +424,7 @@ export default function RecipeVariantDemo() {
                               <div className={`w-4 h-4 rounded border flex items-center justify-center shrink-0 transition-colors ${
                                 isGrabbed ? "bg-brand-accent border-brand-accent" : "border-brand-muted/30"
                               }`}>
-                                {isGrabbed && <span className="text-brand-muted text-[10px] font-bold">✓</span>}
+                                {isGrabbed && <span className="text-white text-[10px] font-bold">✓</span>}
                               </div>
                               <span className={`text-sm flex-1 transition-colors ${isGrabbed ? "text-brand-muted/30 line-through" : "text-brand-muted"}`}>
                                 {item.name}
@@ -448,7 +448,7 @@ export default function RecipeVariantDemo() {
                               className="w-full flex items-center gap-3 px-3 py-2.5 text-left hover:bg-brand-muted/5 transition-colors"
                             >
                               <div className="w-4 h-4 rounded border bg-brand-accent border-brand-accent flex items-center justify-center shrink-0">
-                                <span className="text-brand-muted text-[10px] font-bold">✓</span>
+                                <span className="text-white text-[10px] font-bold">✓</span>
                               </div>
                               <span className="text-sm text-brand-muted flex-1">{picked}</span>
                             </button>

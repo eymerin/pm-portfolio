@@ -140,7 +140,7 @@ export default function ScheduleSwapDemo() {
                       <div className="flex gap-2 mt-2.5">
                         <button
                           onClick={() => markEaten(slot.date, slot.mealTime)}
-                          className="flex-1 text-xs py-1.5 bg-brand-accent text-brand-muted rounded-lg hover:bg-brand-accent/80 transition-colors font-medium"
+                          className="flex-1 text-xs py-1.5 bg-brand-accent text-white rounded-lg hover:bg-brand-accent/80 transition-colors font-medium"
                         >
                           Mark as Eaten
                         </button>

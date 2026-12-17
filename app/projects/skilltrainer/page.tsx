@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import AppMark from "@/components/ui/AppMark";
 import SkillRoutineDemo from "@/components/demos/SkillRoutineDemo";
 import SkillDashboardDemo from "@/components/demos/SkillDashboardDemo";
 import SkillOnboardingDemo from "@/components/demos/SkillOnboardingDemo";
@@ -14,23 +15,23 @@ export const metadata: Metadata = {
 
 function Label({ children }: { children: React.ReactNode }) {
   return (
-    <p className="text-xs text-skill-brand font-semibold uppercase tracking-widest mb-2">
+    <p className="text-xs text-site-accent font-semibold uppercase tracking-widest mb-2">
       {children}
     </p>
   );
 }
 
 function SectionHeading({ children }: { children: React.ReactNode }) {
-  return <h2 className="text-2xl font-bold text-skill-text mb-5 leading-snug">{children}</h2>;
+  return <h2 className="text-2xl font-bold text-site-ink mb-5 leading-snug">{children}</h2>;
 }
 
 function Divider() {
-  return <div className="border-t border-skill-raised/40 my-16" />;
+  return <div className="border-t border-site-border my-16" />;
 }
 
 function Card({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className={`bg-skill-surface border border-skill-raised/40 rounded-xl p-5 ${className}`}>
+    <div className={`bg-site-surface border border-site-border rounded-xl p-5 ${className}`}>
       {children}
     </div>
   );
@@ -45,17 +46,17 @@ function DemoSection({
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
       <div className="lg:sticky lg:top-24">
         {subtitle && (
-          <p className="text-xs text-skill-brand font-semibold uppercase tracking-widest mb-2">{subtitle}</p>
+          <p className="text-xs text-site-accent font-semibold uppercase tracking-widest mb-2">{subtitle}</p>
         )}
-        <h3 className="text-lg font-bold text-skill-text mb-5">{title}</h3>
+        <h3 className="text-lg font-bold text-site-ink mb-5">{title}</h3>
         <div className="space-y-4">
-          <div className="border-l-2 border-skill-raised/80 pl-4">
-            <p className="text-xs text-skill-dim uppercase tracking-wider font-medium mb-1">The problem</p>
-            <p className="text-sm text-skill-muted/80 leading-relaxed">{problem}</p>
+          <div className="border-l-2 border-site-border pl-4">
+            <p className="text-xs text-site-muted uppercase tracking-wider font-medium mb-1">The problem</p>
+            <p className="text-sm text-site-secondary leading-relaxed">{problem}</p>
           </div>
-          <div className="border-l-2 border-skill-brand pl-4">
-            <p className="text-xs text-skill-dim uppercase tracking-wider font-medium mb-1">The decision</p>
-            <p className="text-sm text-skill-muted/80 leading-relaxed">{insight}</p>
+          <div className="border-l-2 border-site-accent pl-4">
+            <p className="text-xs text-site-muted uppercase tracking-wider font-medium mb-1">The decision</p>
+            <p className="text-sm text-site-secondary leading-relaxed">{insight}</p>
           </div>
         </div>
       </div>
@@ -82,17 +83,61 @@ const NAV_LINKS = [
 
 export default function SkillTrainerCaseStudy() {
   return (
-    <div className="bg-skill-bg min-h-screen">
+    <div data-theme="mp" className="theme-mp bg-site-bg min-h-screen">
+
+      {/* ── HERO: the Home hero's roles, in this app's colors ── */}
+      <section data-deep-hero className="bg-site-deep text-site-ondeep">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-14 sm:pb-16">
+          <Link href="/projects" className="text-sm text-site-deepsub hover:text-site-ondeep transition-colors">
+            Back to projects
+          </Link>
+
+          <p className="mt-10 text-[13px] uppercase tracking-[0.16em] text-site-deepsub mb-5">PM Case Study</p>
+          <div className="flex items-center gap-4 mb-6">
+            <AppMark slug="makeperfect" size={56} />
+            <h1 className="font-display font-bold text-4xl sm:text-6xl tracking-[-0.025em]">MakePerfect</h1>
+          </div>
+
+          <p className="text-lg sm:text-xl leading-relaxed max-w-2xl mb-3">
+            A universal structured practice system for people who already show up, but still are not improving.
+          </p>
+          <p className="font-display font-semibold text-lg sm:text-xl leading-snug text-site-deepaccent max-w-2xl mb-2">
+            Showing up consistently is a solved problem. Getting better consistently isn&apos;t.
+          </p>
+          <p className="text-[15px] text-site-deepsub max-w-xl">
+            Built solo as a working product with web and Android builds, designed to support progress across any skill.
+          </p>
+
+          <div className="grid grid-cols-3 gap-3 mt-9 mb-4 max-w-xl">
+            {[
+              { value: "74%",  label: "of U.S. adults actively pursue personal learning",  source: "Pew Research, 2016" },
+              { value: "3%",   label: "Day-30 retention in education apps",                source: "AppsFlyer, 2022"    },
+              { value: "$6B",  label: "global education apps market",                      source: "IMARC, 2024"        },
+            ].map(item => (
+              <div key={item.value} className="border border-site-deepline rounded-xl px-3 py-3">
+                <p className="font-display text-2xl font-bold text-site-deepaccent mb-0.5">{item.value}</p>
+                <p className="text-xs text-site-ondeep leading-snug mb-1">{item.label}</p>
+                <p className="text-xs text-site-deepsub">{item.source}</p>
+              </div>
+            ))}
+          </div>
+          <p className="text-sm text-site-deepsub max-w-xl mb-8">The learners exist. The tools aren&apos;t keeping them.</p>
+
+          <a href="#demos" className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-site-deepbtn text-site-ondeepbtn text-[19px] font-bold hover:brightness-110 transition">
+            Jump to interactive demos
+          </a>
+        </div>
+      </section>
 
       {/* Sticky nav */}
-      <nav className="sticky top-14 z-40 bg-skill-bg/90 backdrop-blur border-b border-skill-raised/30">
+      <nav className="sticky top-16 z-40 bg-site-bg/90 backdrop-blur border-b border-site-border">
         <div className="max-w-5xl mx-auto px-6">
           <div className="flex items-center gap-1 overflow-x-auto py-2 scrollbar-hide">
             {NAV_LINKS.map(link => (
               <a
                 key={link.href}
                 href={link.href}
-                className="text-xs text-skill-muted/50 hover:text-skill-muted whitespace-nowrap px-3 py-1.5 rounded-full hover:bg-skill-surface transition-colors font-medium"
+                className="text-xs text-site-muted hover:text-site-ink whitespace-nowrap px-3 py-1.5 rounded-full hover:bg-site-surface transition-colors font-medium"
               >
                 {link.label}
               </a>
@@ -103,69 +148,16 @@ export default function SkillTrainerCaseStudy() {
 
       <article className="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
 
-        {/* ── HERO ── */}
-        <div className="mb-16">
-          <Link href="/projects" className="text-xs text-skill-muted/40 hover:text-skill-muted/70 transition-colors">
-            Back to projects
-          </Link>
-
-          <div className="mt-8 mb-10">
-            <p className="text-xs text-skill-brand font-semibold uppercase tracking-widest mb-4">PM Case Study</p>
-
-            <div className="flex items-center gap-3 mb-4">
-              <svg width="40" height="40" viewBox="0 0 40 40" fill="none" strokeLinecap="round" className="flex-shrink-0">
-                <circle cx="20" cy="20" r="17" stroke="currentColor" strokeWidth="1.5" className="text-skill-brand opacity-40" />
-                <circle cx="20" cy="20" r="10" stroke="currentColor" strokeWidth="1.5" className="text-skill-brand opacity-70" />
-                <circle cx="20" cy="20" r="3" fill="currentColor" className="text-skill-brand" />
-              </svg>
-              <h1 className="text-3xl sm:text-5xl font-bold text-skill-text tracking-tight">MakePerfect</h1>
-            </div>
-
-            <p className="text-base sm:text-xl text-skill-muted/80 max-w-2xl leading-relaxed mb-3">
-              A universal structured practice system for people who already show up, but still are not improving.
-            </p>
-            <p className="text-sm text-skill-muted/60 max-w-xl">
-              Showing up consistently is a solved problem. Getting better consistently isn&apos;t.
-            </p>
-            <p className="text-sm text-skill-muted/40 max-w-xl mt-2">
-              Built solo as a working product with web and Android builds, designed to support progress across any skill.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-3 gap-3 mb-4 max-w-xl">
-            {[
-              { value: "74%",  label: "of U.S. adults actively pursue personal learning",  source: "Pew Research, 2016" },
-              { value: "3%",   label: "Day-30 retention in education apps",                source: "AppsFlyer, 2022"    },
-              { value: "$6B",  label: "global education apps market",                      source: "IMARC, 2024"        },
-            ].map(item => (
-              <div key={item.value} className="bg-skill-surface border border-skill-raised/40 rounded-xl px-3 py-3">
-                <p className="text-xl font-bold text-skill-brand mb-0.5">{item.value}</p>
-                <p className="text-xs text-skill-muted/60 leading-snug mb-1">{item.label}</p>
-                <p className="text-xs text-skill-muted/30">{item.source}</p>
-              </div>
-            ))}
-          </div>
-          <p className="text-xs text-skill-muted/40 max-w-xl mb-6">The learners exist. The tools aren&apos;t keeping them.</p>
-
-          <a
-            href="#demos"
-            className="inline-flex items-center gap-2 text-sm text-skill-brand border border-skill-brand/30 px-4 py-2 rounded-full hover:bg-skill-brand/10 transition-colors font-medium"
-          >
-            Jump to interactive demos
-          </a>
-        </div>
-
-        <Divider />
 
         {/* ── PROBLEM ── */}
         <section id="problem" className="mb-16">
           <Label>The Problem</Label>
           <SectionHeading>People practice consistently. Improvement still stalls.</SectionHeading>
 
-          <p className="text-skill-muted/60 leading-relaxed mb-2 max-w-2xl">
+          <p className="text-site-muted leading-relaxed mb-2 max-w-2xl">
             The failure mode is not missing sessions. It is what happens inside them. When there is no plan, decisions get made under pressure. Familiar exercises win, and the ones that matter get deferred.
           </p>
-          <p className="text-skill-muted/60 text-sm mb-8 max-w-xl">
+          <p className="text-site-muted text-sm mb-8 max-w-xl">
             When sessions don&apos;t show visible progress, users disengage. That&apos;s not a motivation problem — it&apos;s a product design problem.
           </p>
 
@@ -189,17 +181,17 @@ export default function SkillTrainerCaseStudy() {
               },
             ].map(item => (
               <Card key={item.title}>
-                <h4 className="text-sm font-semibold text-skill-text mb-1.5">{item.title}</h4>
-                <p className="text-sm text-skill-muted/60 leading-relaxed">{item.body}</p>
+                <h4 className="text-sm font-semibold text-site-ink mb-1.5">{item.title}</h4>
+                <p className="text-sm text-site-muted leading-relaxed">{item.body}</p>
               </Card>
             ))}
           </div>
 
-          <div className="bg-skill-surface border border-skill-raised/40 rounded-xl overflow-hidden">
-            <div className="px-4 py-2.5 bg-skill-raised/60">
-              <p className="text-xs font-semibold text-skill-muted/60 uppercase tracking-wider">Why existing tools don&apos;t solve this</p>
+          <div className="bg-site-surface border border-site-border rounded-xl overflow-hidden">
+            <div className="px-4 py-2.5 bg-site-tint">
+              <p className="text-xs font-semibold text-site-muted uppercase tracking-wider">Why existing tools don&apos;t solve this</p>
             </div>
-            <div className="divide-y divide-skill-raised/20">
+            <div className="divide-y divide-site-border">
               {[
                 ["Habit trackers (Streaks, Loop)", "Track attendance, not quality. A 5-minute warmup and a 45-minute session look identical."],
                 ["Domain-specific apps",            "Built for one discipline. Multi-skill users need a separate app for each."],
@@ -207,13 +199,13 @@ export default function SkillTrainerCaseStudy() {
                 ["Notion, spreadsheets",            "Flexible, but users must build and maintain the system. Most abandon it by week two."],
               ].map(([tool, gap]) => (
                 <div key={tool} className="px-4 py-3 flex flex-col sm:flex-row sm:gap-4">
-                  <p className="text-sm font-medium text-skill-muted/80 sm:w-56 sm:shrink-0 mb-0.5 sm:mb-0">{tool}</p>
-                  <p className="text-sm text-skill-muted/50">{gap}</p>
+                  <p className="text-sm font-medium text-site-secondary sm:w-56 sm:shrink-0 mb-0.5 sm:mb-0">{tool}</p>
+                  <p className="text-sm text-site-muted">{gap}</p>
                 </div>
               ))}
-              <div className="px-4 py-3 flex flex-col sm:flex-row sm:gap-4 bg-skill-brand/5">
-                <p className="text-sm font-semibold text-skill-brand sm:w-56 sm:shrink-0 mb-0.5 sm:mb-0">MakePerfect</p>
-                <p className="text-sm text-skill-muted/70">Most tools track time or streaks. MakePerfect tracks measurable progress within exercises — reusable across any skill, with the structure already defined before each session starts.</p>
+              <div className="px-4 py-3 flex flex-col sm:flex-row sm:gap-4 bg-site-accent/5">
+                <p className="text-sm font-semibold text-site-accent sm:w-56 sm:shrink-0 mb-0.5 sm:mb-0">MakePerfect</p>
+                <p className="text-sm text-site-secondary">Most tools track time or streaks. MakePerfect tracks measurable progress within exercises — reusable across any skill, with the structure already defined before each session starts.</p>
               </div>
             </div>
           </div>
@@ -226,13 +218,13 @@ export default function SkillTrainerCaseStudy() {
           <Label>The Opportunity</Label>
           <SectionHeading>A real market gap no existing tool owns.</SectionHeading>
 
-          <p className="text-skill-muted/60 leading-relaxed mb-6 max-w-2xl">
+          <p className="text-site-muted leading-relaxed mb-6 max-w-2xl">
             Millions of adults practice skills seriously outside formal instruction. Most already have consistency. What they lack is structure that transfers across disciplines.
           </p>
 
-          <div className="bg-skill-surface border border-skill-raised/40 rounded-xl px-5 py-5 mb-8">
-            <p className="text-xs text-skill-muted/40 uppercase tracking-widest font-medium mb-3">Market Context</p>
-            <p className="text-sm text-skill-muted/60 leading-relaxed max-w-2xl">
+          <div className="bg-site-surface border border-site-border rounded-xl px-5 py-5 mb-8">
+            <p className="text-xs text-site-muted uppercase tracking-widest font-medium mb-3">Market Context</p>
+            <p className="text-sm text-site-muted leading-relaxed max-w-2xl">
               The personal development market is large and growing — education apps alone represent a $6 billion global category (IMARC, 2024), and 74% of U.S. adults actively pursued personal learning in the past year (Pew Research, 2016). Most tools in this space track attendance or are locked to a single discipline. The cross-domain, structure-first layer remains largely unaddressed. That is where MakePerfect operates.
             </p>
           </div>
@@ -253,35 +245,35 @@ export default function SkillTrainerCaseStudy() {
               },
             ].map(item => (
               <Card key={item.title}>
-                <h4 className="text-sm font-semibold text-skill-text mb-2">{item.title}</h4>
-                <p className="text-sm text-skill-muted/60 leading-relaxed">{item.body}</p>
+                <h4 className="text-sm font-semibold text-site-ink mb-2">{item.title}</h4>
+                <p className="text-sm text-site-muted leading-relaxed">{item.body}</p>
               </Card>
             ))}
           </div>
 
           {/* Gap validation */}
-          <div className="bg-skill-surface border border-skill-raised/40 rounded-xl px-5 py-5 mb-8">
-            <p className="text-xs text-skill-muted/40 uppercase tracking-widest font-medium mb-4">How I validated the gap</p>
+          <div className="bg-site-surface border border-site-border rounded-xl px-5 py-5 mb-8">
+            <p className="text-xs text-site-muted uppercase tracking-widest font-medium mb-4">How I validated the gap</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              <div className="border-l-2 border-skill-raised/80 pl-4">
-                <p className="text-xs text-skill-muted/40 uppercase tracking-wider font-medium mb-1">Personal experience</p>
-                <p className="text-sm text-skill-muted/60 leading-relaxed">Practiced a skill consistently for years — regular sessions, real motivation — but noticed improvement wasn&apos;t keeping pace with the time invested. Sessions ended without a clear record, no defined plan for what was next, and no way to tell whether the effort had been well-spent. The gap between showing up and actually getting better was visible before any tool existed to address it.</p>
+              <div className="border-l-2 border-site-border pl-4">
+                <p className="text-xs text-site-muted uppercase tracking-wider font-medium mb-1">Personal experience</p>
+                <p className="text-sm text-site-muted leading-relaxed">Practiced a skill consistently for years — regular sessions, real motivation — but noticed improvement wasn&apos;t keeping pace with the time invested. Sessions ended without a clear record, no defined plan for what was next, and no way to tell whether the effort had been well-spent. The gap between showing up and actually getting better was visible before any tool existed to address it.</p>
               </div>
-              <div className="border-l-2 border-skill-brand pl-4">
-                <p className="text-xs text-skill-muted/40 uppercase tracking-wider font-medium mb-1">Competitive analysis</p>
-                <p className="text-sm text-skill-muted/60 leading-relaxed">Reviewed tools across the space: Streaks and Loop (habit trackers — attendance only, no session structure); Yousician and Strong (domain-specific, single discipline each); Notion and spreadsheets (flexible but require users to design and maintain the system, which most abandon within weeks). Every option either locked users to one domain, ignored what happened inside a session, or imposed a setup burden most users don&apos;t sustain.</p>
+              <div className="border-l-2 border-site-accent pl-4">
+                <p className="text-xs text-site-muted uppercase tracking-wider font-medium mb-1">Competitive analysis</p>
+                <p className="text-sm text-site-muted leading-relaxed">Reviewed tools across the space: Streaks and Loop (habit trackers — attendance only, no session structure); Yousician and Strong (domain-specific, single discipline each); Notion and spreadsheets (flexible but require users to design and maintain the system, which most abandon within weeks). Every option either locked users to one domain, ignored what happened inside a session, or imposed a setup burden most users don&apos;t sustain.</p>
               </div>
             </div>
-            <p className="text-xs text-skill-muted/30 mt-4 pt-4 border-t border-skill-raised/30">Finding: no tool provided structured, cross-domain practice management without requiring the user to build the system themselves.</p>
+            <p className="text-xs text-site-muted mt-4 pt-4 border-t border-site-border">Finding: no tool provided structured, cross-domain practice management without requiring the user to build the system themselves.</p>
           </div>
 
           {/* Target user */}
-          <div className="bg-skill-raised/70 rounded-2xl px-7 py-8 mb-8 border border-skill-brand/20">
-            <p className="text-xs text-skill-muted/40 uppercase tracking-widest font-medium mb-3">Initial target user</p>
-            <h3 className="text-lg font-bold text-skill-text mb-3">
+          <div className="bg-site-tint rounded-2xl px-7 py-8 mb-8 border border-site-accent/20">
+            <p className="text-xs text-site-muted uppercase tracking-widest font-medium mb-3">Initial target user</p>
+            <h3 className="text-lg font-bold text-site-ink mb-3">
               Self-directed adult learners who already practice, but lack a system.
             </h3>
-            <p className="text-sm text-skill-muted/70 max-w-xl leading-relaxed mb-5">
+            <p className="text-sm text-site-secondary max-w-xl leading-relaxed mb-5">
               Not beginners who need instruction. Not professionals with coaches. Someone who shows up consistently and has noticed that unstructured effort isn&apos;t translating into improvement.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -290,9 +282,9 @@ export default function SkillTrainerCaseStudy() {
                 { label: "Pain is real",        detail: "They can feel that sessions aren't improving. The problem is visible to them." },
                 { label: "Reachable",           detail: "Active in music, fitness, and language communities where self-improvement culture is strong." },
               ].map(item => (
-                <div key={item.label} className="bg-skill-surface/60 rounded-lg px-3 py-2.5">
-                  <p className="text-xs font-semibold text-skill-brand mb-0.5">{item.label}</p>
-                  <p className="text-xs text-skill-muted/50 leading-relaxed">{item.detail}</p>
+                <div key={item.label} className="bg-site-surface/60 rounded-lg px-3 py-2.5">
+                  <p className="text-xs font-semibold text-site-accent mb-0.5">{item.label}</p>
+                  <p className="text-xs text-site-muted leading-relaxed">{item.detail}</p>
                 </div>
               ))}
             </div>
@@ -306,27 +298,27 @@ export default function SkillTrainerCaseStudy() {
         <section id="insight" className="mb-16">
           <Label>The Insight</Label>
 
-          <div className="bg-skill-raised/70 rounded-2xl px-7 py-9 mb-8 border border-skill-brand/20">
-            <p className="text-xs text-skill-muted/40 uppercase tracking-widest font-medium mb-4">The realization that shaped every design decision</p>
-            <p className="text-2xl font-bold text-skill-text leading-snug mb-4">
+          <div className="bg-site-tint rounded-2xl px-7 py-9 mb-8 border border-site-accent/20">
+            <p className="text-xs text-site-muted uppercase tracking-widest font-medium mb-4">The realization that shaped every design decision</p>
+            <p className="text-2xl font-bold text-site-ink leading-snug mb-4">
               &ldquo;Tracking is not the same as structure.&rdquo;
             </p>
-            <p className="text-sm text-skill-muted/70 max-w-xl leading-relaxed">
+            <p className="text-sm text-site-secondary max-w-xl leading-relaxed">
               Most tools log what happened after a session ends. MakePerfect asks a different question first: what are you supposed to be practicing? The answer has to exist before the session starts. A routine isn&apos;t a log — it&apos;s a plan that runs before you sit down.
             </p>
           </div>
 
-          <div className="bg-skill-raised/70 rounded-2xl px-7 py-8 mb-8 border border-skill-brand/10">
-            <p className="text-xs text-skill-muted/40 uppercase tracking-widest font-medium mb-3">The harder problem</p>
-            <p className="text-lg font-bold text-skill-text leading-snug mb-3">
+          <div className="bg-site-tint rounded-2xl px-7 py-8 mb-8 border border-site-accent/10">
+            <p className="text-xs text-site-muted uppercase tracking-widest font-medium mb-3">The harder problem</p>
+            <p className="text-lg font-bold text-site-ink leading-snug mb-3">
               Getting users to their first session is a UX problem. Getting them to return after progress stalls is a product design problem.
             </p>
-            <p className="text-sm text-skill-muted/60 max-w-xl leading-relaxed">
+            <p className="text-sm text-site-muted max-w-xl leading-relaxed">
               Starter packs handle the cold start. The harder challenge is week three, when novelty fades and effort starts to feel unrewarded. Mastery ranks, streak tracking, and visible completion trends all exist for that moment — not as engagement mechanics, but as evidence that the work is accumulating into something real.
             </p>
           </div>
 
-          <p className="text-xs text-skill-brand font-semibold uppercase tracking-widest mb-5">How that shaped the strategy</p>
+          <p className="text-xs text-site-accent font-semibold uppercase tracking-widest mb-5">How that shaped the strategy</p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {[
               {
@@ -343,8 +335,8 @@ export default function SkillTrainerCaseStudy() {
               },
             ].map(item => (
               <Card key={item.title}>
-                <h4 className="text-sm font-semibold text-skill-text mb-2">{item.title}</h4>
-                <p className="text-sm text-skill-muted/60 leading-relaxed">{item.body}</p>
+                <h4 className="text-sm font-semibold text-site-ink mb-2">{item.title}</h4>
+                <p className="text-sm text-site-muted leading-relaxed">{item.body}</p>
               </Card>
             ))}
           </div>
@@ -357,51 +349,51 @@ export default function SkillTrainerCaseStudy() {
           <Label>Business Case</Label>
           <SectionHeading>The product has to earn the second session.</SectionHeading>
 
-          <p className="text-skill-muted/60 leading-relaxed mb-4 max-w-2xl">
+          <p className="text-site-muted leading-relaxed mb-4 max-w-2xl">
             Education apps have some of the worst retention numbers of any app category. Day-30 retention sits around 3% (AppsFlyer, 2022). The underlying cause is usually the same: users cannot see whether their effort is translating to improvement. Invisible progress leads to disengagement, and disengagement leads to churn.
           </p>
 
-          <p className="text-skill-muted/60 leading-relaxed mb-4 max-w-2xl">
+          <p className="text-site-muted leading-relaxed mb-4 max-w-2xl">
             In freemium products, early retention is the primary driver of lifetime value. Improving it increases revenue per user and reduces the treadmill of chasing new installs to maintain growth.
           </p>
 
-          <p className="text-skill-muted/60 leading-relaxed mb-8 max-w-2xl">
+          <p className="text-site-muted leading-relaxed mb-8 max-w-2xl">
             The research supports the direction. A meta-analysis across 88 studies found that deliberate practice — structured, goal-directed effort with measurable feedback — explains 21% of performance variance in music and 18% in sport (Macnamara et al., 2014, Psychological Science). Most tools don&apos;t support deliberate practice. They log time. MakePerfect builds the structure that deliberate practice requires.
           </p>
 
           {/* Visual 1 — Modeled Impact */}
-          <div className="bg-skill-raised/70 rounded-2xl px-7 py-8 mb-8 border border-skill-brand/20">
-            <p className="text-xs text-skill-muted/40 uppercase tracking-widest font-medium mb-1">Modeled Impact</p>
-            <p className="text-xs text-skill-muted/30 italic mb-5">Illustrative model only. Improvement rate assumed, not measured. Baseline from AppsFlyer education app benchmarks, 2022.</p>
+          <div className="bg-site-tint rounded-2xl px-7 py-8 mb-8 border border-site-accent/20">
+            <p className="text-xs text-site-muted uppercase tracking-widest font-medium mb-1">Modeled Impact</p>
+            <p className="text-xs text-site-muted italic mb-5">Illustrative model only. Improvement rate assumed, not measured. Baseline from AppsFlyer education app benchmarks, 2022.</p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
               {[
                 { value: "3%",        label: "Day-30 retention baseline",                   note: "AppsFlyer benchmark for education apps (2022)"                                                     },
                 { value: "+5pp",      label: "Modeled improvement for engaged users",        note: "Assumed for users completing 2+ structured sessions — consistent with Amplitude activation research" },
                 { value: "+50 users", label: "Additional retained users per 1,000 signups",  note: "At modeled improvement rate — illustrative only"                                                   },
               ].map(item => (
-                <div key={item.label} className="bg-skill-surface/60 rounded-xl px-4 py-4">
-                  <p className="text-2xl font-bold text-skill-brand mb-1">{item.value}</p>
-                  <p className="text-xs font-medium text-skill-muted/70 mb-1">{item.label}</p>
-                  <p className="text-xs text-skill-muted/30 leading-relaxed">{item.note}</p>
+                <div key={item.label} className="bg-site-surface/60 rounded-xl px-4 py-4">
+                  <p className="text-2xl font-bold text-site-accent mb-1">{item.value}</p>
+                  <p className="text-xs font-medium text-site-secondary mb-1">{item.label}</p>
+                  <p className="text-xs text-site-muted leading-relaxed">{item.note}</p>
                 </div>
               ))}
             </div>
-            <div className="border-t border-skill-raised/60 pt-5">
-              <p className="text-xs text-skill-muted/50 leading-relaxed max-w-2xl">
+            <div className="border-t border-site-border pt-5">
+              <p className="text-xs text-site-muted leading-relaxed max-w-2xl">
                 At scale, small improvements in early retention compound across cohorts. The more durable effect is conversion: MakePerfect&apos;s freemium trigger fires at the second subject — exactly when a user has proven they want structure across more than one skill. Users who reach that moment have already demonstrated the habit the product is designed to build. Amplitude research shows 69% of products with strong week-1 activation are also top 3-month retention performers (2025 Product Benchmark Report, 2,600+ companies).
               </p>
             </div>
           </div>
 
           {/* Visual 2 — Product to Metric Mapping */}
-          <p className="text-xs text-skill-brand font-semibold uppercase tracking-widest mb-4">How product decisions connect to metrics</p>
-          <div className="overflow-hidden rounded-xl border border-skill-raised/40">
-            <div className="grid grid-cols-3 bg-skill-raised/60 px-4 py-2.5">
-              <p className="text-xs font-semibold text-skill-muted/40 uppercase tracking-wider">Product Decision</p>
-              <p className="text-xs font-semibold text-skill-muted/40 uppercase tracking-wider">Metric Affected</p>
-              <p className="text-xs font-semibold text-skill-muted/40 uppercase tracking-wider">Business Value</p>
+          <p className="text-xs text-site-accent font-semibold uppercase tracking-widest mb-4">How product decisions connect to metrics</p>
+          <div className="overflow-hidden rounded-xl border border-site-border">
+            <div className="grid grid-cols-3 bg-site-tint px-4 py-2.5">
+              <p className="text-xs font-semibold text-site-muted uppercase tracking-wider">Product Decision</p>
+              <p className="text-xs font-semibold text-site-muted uppercase tracking-wider">Metric Affected</p>
+              <p className="text-xs font-semibold text-site-muted uppercase tracking-wider">Business Value</p>
             </div>
-            <div className="divide-y divide-skill-raised/20">
+            <div className="divide-y divide-site-border">
               {[
                 { decision: "Routine-first model",               metric: "Session completion rate", value: "No plan means no session. Users with routines complete sessions; without them, they stall before starting."   },
                 { decision: "Starter packs",                     metric: "Time to first session",   value: "Gets users to value before cold-start kills motivation — under two minutes from install."                    },
@@ -409,9 +401,9 @@ export default function SkillTrainerCaseStudy() {
                 { decision: "Second subject as upgrade trigger", metric: "Freemium conversion",     value: "Fires at peak intent: the user has proven the model works for one skill and wants it for another."           },
               ].map(row => (
                 <div key={row.decision} className="grid grid-cols-3 gap-4 px-4 py-3.5">
-                  <p className="text-sm font-medium text-skill-muted/80">{row.decision}</p>
-                  <p className="text-sm text-skill-muted/60">{row.metric}</p>
-                  <p className="text-sm text-skill-muted/50 leading-relaxed">{row.value}</p>
+                  <p className="text-sm font-medium text-site-secondary">{row.decision}</p>
+                  <p className="text-sm text-site-muted">{row.metric}</p>
+                  <p className="text-sm text-site-muted leading-relaxed">{row.value}</p>
                 </div>
               ))}
             </div>
@@ -424,7 +416,7 @@ export default function SkillTrainerCaseStudy() {
         <section id="demos" className="mb-16">
           <Label>Interactive Demos</Label>
           <SectionHeading>Interactive demos of the highest-leverage product decisions behind MakePerfect.</SectionHeading>
-          <div className="space-y-1 text-sm text-skill-muted/50 mb-12 max-w-xl">
+          <div className="space-y-1 text-sm text-site-muted mb-12 max-w-xl">
             <p>The app also has an Android build, so the flows were designed for real mobile use.</p>
             <p>Each demo focuses on a different product problem: structure, activation, execution, or retention.</p>
           </div>
@@ -520,10 +512,10 @@ export default function SkillTrainerCaseStudy() {
             ].map(item => (
               <Card key={item.title}>
                 <div className="flex items-start justify-between gap-2 mb-2">
-                  <h4 className="text-sm font-semibold text-skill-text">{item.title}</h4>
-                  <span className="text-xs text-skill-brand/70 border border-skill-brand/20 px-2 py-0.5 rounded-full whitespace-nowrap shrink-0">{item.tradeoff}</span>
+                  <h4 className="text-sm font-semibold text-site-ink">{item.title}</h4>
+                  <span className="text-xs text-site-tintink bg-site-tint px-2 py-0.5 rounded-full whitespace-nowrap shrink-0">{item.tradeoff}</span>
                 </div>
-                <p className="text-sm text-skill-muted/60 leading-relaxed">{item.body}</p>
+                <p className="text-sm text-site-muted leading-relaxed">{item.body}</p>
               </Card>
             ))}
           </div>
@@ -537,11 +529,11 @@ export default function SkillTrainerCaseStudy() {
           <SectionHeading>What shipped, what didn&apos;t, and what changed.</SectionHeading>
 
           {/* Shipped */}
-          <div className="bg-skill-surface border border-skill-raised/40 rounded-xl overflow-hidden mb-6">
-            <div className="px-4 py-2.5 bg-skill-raised/60">
-              <p className="text-xs font-semibold text-skill-muted/60 uppercase tracking-wider">Shipped</p>
+          <div className="bg-site-surface border border-site-border rounded-xl overflow-hidden mb-6">
+            <div className="px-4 py-2.5 bg-site-tint">
+              <p className="text-xs font-semibold text-site-muted uppercase tracking-wider">Shipped</p>
             </div>
-            <div className="divide-y divide-skill-raised/20">
+            <div className="divide-y divide-site-border">
               {[
                 ["Routine builder",               "Per-entry metric config and optional day scheduling. The same exercise tracks differently across routines — config on the entry keeps the library reusable."],
                 ["Session execution",             "Counter UI for reps/sets, countdown and countup timer, success tracking. Status required per exercise, no default — an honest log requires a deliberate choice."],
@@ -551,10 +543,10 @@ export default function SkillTrainerCaseStudy() {
                 ["localStorage persistence",      "All data on device. No account, no backend, no setup friction — removes the barrier between installing and using."],
               ].map(([feature, reason]) => (
                 <div key={feature} className="px-4 py-3 flex gap-4 items-start">
-                  <div className="w-1.5 h-1.5 rounded-full bg-skill-brand mt-2 shrink-0" />
+                  <div className="w-1.5 h-1.5 rounded-full bg-site-action mt-2 shrink-0" />
                   <div>
-                    <p className="text-sm font-medium text-skill-muted/80">{feature}</p>
-                    <p className="text-xs text-skill-muted/40 mt-0.5">{reason}</p>
+                    <p className="text-sm font-medium text-site-secondary">{feature}</p>
+                    <p className="text-xs text-site-muted mt-0.5">{reason}</p>
                   </div>
                 </div>
               ))}
@@ -563,12 +555,12 @@ export default function SkillTrainerCaseStudy() {
 
           {/* What I chose not to build yet */}
           <div className="mb-10">
-            <p className="text-xs text-skill-muted/40 uppercase tracking-wider font-medium mb-3">What I chose not to build yet</p>
-            <p className="text-sm text-skill-muted/50 leading-relaxed mb-3 max-w-2xl">
+            <p className="text-xs text-site-muted uppercase tracking-wider font-medium mb-3">What I chose not to build yet</p>
+            <p className="text-sm text-site-muted leading-relaxed mb-3 max-w-2xl">
               The first version needed to prove the core loop: build a routine, run it, capture the result, and return. Anything outside that loop was delayed.
             </p>
-            <div className="bg-skill-surface border border-skill-raised/40 rounded-xl overflow-hidden">
-              <div className="divide-y divide-skill-raised/20">
+            <div className="bg-site-surface border border-site-border rounded-xl overflow-hidden">
+              <div className="divide-y divide-site-border">
                 {[
                   ["Push notifications",        "Useful later, once scheduling behavior is validated."],
                   ["Account and sync",          "Deferred to keep first use frictionless. Sync becomes valuable once users have history worth protecting."],
@@ -577,20 +569,20 @@ export default function SkillTrainerCaseStudy() {
                   ["Settings screen",           "Low impact until there's a concrete reason users need data reset or preference management."],
                 ].map(([item, reason]) => (
                   <div key={item} className="px-4 py-3 flex gap-4 items-start">
-                    <div className="w-1.5 h-1.5 rounded-full bg-skill-raised/80 mt-2 shrink-0" />
+                    <div className="w-1.5 h-1.5 rounded-full bg-site-strong mt-2 shrink-0" />
                     <div>
-                      <p className="text-sm font-medium text-skill-muted/60">{item}</p>
-                      <p className="text-xs text-skill-muted/40 mt-0.5">{reason}</p>
+                      <p className="text-sm font-medium text-site-muted">{item}</p>
+                      <p className="text-xs text-site-muted mt-0.5">{reason}</p>
                     </div>
                   </div>
                 ))}
               </div>
             </div>
-            <p className="text-xs text-skill-muted/40 mt-3 italic">The best early version was the one users would actually return to.</p>
+            <p className="text-xs text-site-muted mt-3 italic">The best early version was the one users would actually return to.</p>
           </div>
 
           {/* What changed */}
-          <p className="text-xs text-skill-brand font-semibold uppercase tracking-widest mb-4">What changed during build</p>
+          <p className="text-xs text-site-accent font-semibold uppercase tracking-widest mb-4">What changed during build</p>
           <div className="space-y-2">
             {[
               {
@@ -606,15 +598,15 @@ export default function SkillTrainerCaseStudy() {
                 detail: "Assumed category-specific metrics might be useful later. Reframed them as a threat to the product's universal value.",
               },
             ].map((item) => (
-              <details key={item.shift} className="group bg-skill-surface border border-skill-raised/40 rounded-xl overflow-hidden">
+              <details key={item.shift} className="group bg-site-surface border border-site-border rounded-xl overflow-hidden">
                 <summary className="flex gap-3 items-center px-4 py-3.5 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-                  <h4 className="text-sm font-semibold text-skill-text flex-1">{item.shift}</h4>
-                  <svg className="w-4 h-4 text-skill-muted/30 group-open:rotate-180 transition-transform shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <h4 className="text-sm font-semibold text-site-ink flex-1">{item.shift}</h4>
+                  <svg className="w-4 h-4 text-site-muted group-open:rotate-180 transition-transform shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
                   </svg>
                 </summary>
                 <div className="px-4 pb-4 pt-1">
-                  <p className="text-sm text-skill-muted/60 leading-relaxed">{item.detail}</p>
+                  <p className="text-sm text-site-muted leading-relaxed">{item.detail}</p>
                 </div>
               </details>
             ))}
@@ -628,10 +620,10 @@ export default function SkillTrainerCaseStudy() {
           <Label>Measuring Success</Label>
           <SectionHeading>What I&apos;d measure and why it matters.</SectionHeading>
 
-          <p className="text-skill-muted/60 leading-relaxed mb-4 max-w-2xl">
+          <p className="text-site-muted leading-relaxed mb-4 max-w-2xl">
             Education apps retain only 3% of users by Day 30 — the lowest of any major app category (AppsFlyer, 2022). The product has a narrow window to prove its value before most users are gone. The metrics below track whether MakePerfect is winning that window.
           </p>
-          <p className="text-skill-muted/60 leading-relaxed mb-8 max-w-2xl">
+          <p className="text-site-muted leading-relaxed mb-8 max-w-2xl">
             The hypothesis: structured routines and visible progress drive the repeat behavior that retention requires — not just a cleaner interface.
           </p>
 
@@ -667,12 +659,12 @@ export default function SkillTrainerCaseStudy() {
               },
             ].map(group => (
               <Card key={group.category}>
-                <p className="text-xs text-skill-brand font-semibold uppercase tracking-wider mb-3">{group.category}</p>
+                <p className="text-xs text-site-accent font-semibold uppercase tracking-wider mb-3">{group.category}</p>
                 <div className="space-y-2.5">
                   {group.metrics.map(m => (
                     <div key={m.name}>
-                      <p className="text-sm font-medium text-skill-muted/80">{m.name}</p>
-                      <p className="text-xs text-skill-muted/40 leading-relaxed">{m.why}</p>
+                      <p className="text-sm font-medium text-site-secondary">{m.name}</p>
+                      <p className="text-xs text-site-muted leading-relaxed">{m.why}</p>
                     </div>
                   ))}
                 </div>
@@ -681,21 +673,21 @@ export default function SkillTrainerCaseStudy() {
           </div>
 
           {/* Revenue */}
-          <div className="bg-skill-surface border border-skill-raised/40 rounded-xl overflow-hidden">
-            <div className="px-4 py-2.5 bg-skill-raised/60">
-              <p className="text-xs font-semibold text-skill-muted/60 uppercase tracking-wider">Potential revenue paths</p>
+          <div className="bg-site-surface border border-site-border rounded-xl overflow-hidden">
+            <div className="px-4 py-2.5 bg-site-tint">
+              <p className="text-xs font-semibold text-site-muted uppercase tracking-wider">Potential revenue paths</p>
             </div>
-            <div className="divide-y divide-skill-raised/20">
+            <div className="divide-y divide-site-border">
               {[
                 ["Freemium tier",           "One subject, two routines free. Upgrade trigger: adding a second subject — exactly when value is established."],
                 ["Cloud sync subscription", "Data stays on-device in MVP. Sync is the obvious paid tier once the habit forms and data has real value."],
                 ["Premium analytics",       "Completion trends, rescheduling patterns, velocity over time. Meaningful once users have weeks of history."],
               ].map(([model, note]) => (
                 <div key={model} className="px-4 py-3 flex gap-4 items-start">
-                  <div className="w-1.5 h-1.5 rounded-full bg-skill-brand/60 mt-2 shrink-0" />
+                  <div className="w-1.5 h-1.5 rounded-full bg-site-accent/60 mt-2 shrink-0" />
                   <div>
-                    <p className="text-sm font-medium text-skill-muted/80">{model}</p>
-                    <p className="text-xs text-skill-muted/40 mt-0.5">{note}</p>
+                    <p className="text-sm font-medium text-site-secondary">{model}</p>
+                    <p className="text-xs text-site-muted mt-0.5">{note}</p>
                   </div>
                 </div>
               ))}
@@ -730,21 +722,21 @@ export default function SkillTrainerCaseStudy() {
             ].map(item => (
               <Card key={item.title}>
                 <div className="flex items-center justify-between mb-2">
-                  <h4 className="text-sm font-semibold text-skill-text">{item.title}</h4>
+                  <h4 className="text-sm font-semibold text-site-ink">{item.title}</h4>
                   <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${
                     item.priority === "High"
-                      ? "bg-skill-brand/20 text-skill-brand"
-                      : "bg-skill-raised/60 text-skill-muted/50"
+                      ? "bg-site-tint text-site-tintink"
+                      : "bg-site-slot text-site-muted"
                   }`}>
                     {item.priority}
                   </span>
                 </div>
-                <p className="text-sm text-skill-muted/60 leading-relaxed">{item.body}</p>
+                <p className="text-sm text-site-muted leading-relaxed">{item.body}</p>
               </Card>
             ))}
           </div>
 
-          <p className="text-xs text-skill-brand font-semibold uppercase tracking-widest mb-5">What building this taught me</p>
+          <p className="text-xs text-site-accent font-semibold uppercase tracking-widest mb-5">What building this taught me</p>
           <div className="space-y-4 max-w-2xl">
             {[
               {
@@ -760,9 +752,9 @@ export default function SkillTrainerCaseStudy() {
                 body: "The original concept auto-generated sessions. Building showed users wanted ownership. The routine model came from running the product, not protecting the first idea.",
               },
             ].map(item => (
-              <div key={item.title} className="border-l-2 border-skill-raised/80 pl-5">
-                <h4 className="text-sm font-semibold text-skill-text mb-1">{item.title}</h4>
-                <p className="text-sm text-skill-muted/60 leading-relaxed">{item.body}</p>
+              <div key={item.title} className="border-l-2 border-site-border pl-5">
+                <h4 className="text-sm font-semibold text-site-ink mb-1">{item.title}</h4>
+                <p className="text-sm text-site-muted leading-relaxed">{item.body}</p>
               </div>
             ))}
           </div>
@@ -771,18 +763,18 @@ export default function SkillTrainerCaseStudy() {
         <Divider />
 
         {/* ── CTA ── */}
-        <div className="bg-skill-raised/60 border border-skill-brand/20 rounded-2xl px-8 py-10 text-center">
-          <p className="text-sm text-skill-muted/50 mb-2">This project reflects how I approach product problems: identify where structure breaks down, design the system that replaces it, and connect improvements to retention and long-term value.</p>
-          <h3 className="text-xl font-bold text-skill-text mb-5">If that&apos;s relevant to what you&apos;re building, I&apos;d welcome the conversation.</h3>
+        <div className="bg-site-tint border border-site-accent/20 rounded-2xl px-8 py-10 text-center">
+          <p className="text-sm text-site-muted mb-2">This project reflects how I approach product problems: identify where structure breaks down, design the system that replaces it, and connect improvements to retention and long-term value.</p>
+          <h3 className="text-xl font-bold text-site-ink mb-5">If that&apos;s relevant to what you&apos;re building, I&apos;d welcome the conversation.</h3>
           <a
             href="https://linkedin.com/in/garrett-young-274179245"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block px-6 py-2.5 bg-skill-brand text-white text-sm font-semibold rounded-full hover:bg-skill-brand/85 transition-colors mb-3"
+            className="inline-block px-6 py-3 rounded-md bg-site-action text-site-onaction text-[19px] font-bold hover:brightness-110 transition mb-3"
           >
             Connect on LinkedIn
           </a>
-          <p className="text-xs text-skill-muted/40">garrett.bryce.young@gmail.com</p>
+          <p className="text-xs text-site-muted">garrett.bryce.young@gmail.com</p>
         </div>
 
       </article>

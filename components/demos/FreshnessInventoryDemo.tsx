@@ -172,7 +172,7 @@ export default function FreshnessInventoryDemo() {
                   disabled={unassigned <= 0}
                   className={`flex-1 text-xs py-1.5 rounded-lg font-medium transition-colors ${
                     unassigned > 0
-                      ? "bg-brand-accent text-brand-muted hover:bg-brand-accent/80"
+                      ? "bg-brand-accent text-white hover:bg-brand-accent/80"
                       : "bg-brand-surface border border-brand-raised/30 text-brand-muted/25 cursor-not-allowed"
                   }`}
                 >

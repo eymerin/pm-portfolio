@@ -6,10 +6,10 @@ const surface = "#171717";
 const raised  = "#202020";
 const border  = "#262626";
 const borderLt= "#303030";
-const accent  = "#4f9eff";
+const accent  = "#e5484d";
 const text    = "#f0f0f0";
 const sec     = "#888";
-const danger  = "#e05555";
+const danger  = "#ff9592";
 
 interface Metrics { duration?: number; reps?: number; sets?: number; }
 interface Entry   { id: string; name: string; skill: string; metrics: Metrics; }
@@ -152,7 +152,7 @@ export default function SkillRoutineDemo() {
       <div style={{ flex: 1, overflowY: "auto", padding: "14px 14px 0" }}>
 
         {/* Routine info card */}
-        <div style={{ background: "rgba(79,158,255,0.04)", border: `1px solid ${editingRoutine ? "rgba(79,158,255,0.45)" : "rgba(79,158,255,0.18)"}`, borderRadius: 12, marginBottom: 14, overflow: "hidden", transition: "border-color 0.15s" }}>
+        <div style={{ background: "rgba(229,72,77,0.04)", border: `1px solid ${editingRoutine ? "rgba(229,72,77,0.45)" : "rgba(229,72,77,0.18)"}`, borderRadius: 12, marginBottom: 14, overflow: "hidden", transition: "border-color 0.15s" }}>
           <div style={{ padding: "12px 14px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
             <div>
               <div style={{ fontSize: 15, fontWeight: 700 }}>{routineName}</div>
@@ -168,7 +168,7 @@ export default function SkillRoutineDemo() {
 
           {/* Inline edit form */}
           {editingRoutine && (
-            <div style={{ borderTop: `1px solid rgba(79,158,255,0.2)`, padding: "12px 14px", background: "rgba(0,0,0,0.2)" }}>
+            <div style={{ borderTop: `1px solid rgba(229,72,77,0.2)`, padding: "12px 14px", background: "rgba(0,0,0,0.2)" }}>
               {/* Name input */}
               <div style={{ fontSize: 11, fontWeight: 600, color: sec, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 5 }}>Name</div>
               <input
@@ -268,7 +268,7 @@ export default function SkillRoutineDemo() {
                   {/* Edit button */}
                   <button
                     onClick={() => editingId === entry.id ? setEditingId(null) : openEdit(entry)}
-                    style={{ background: editingId === entry.id ? "rgba(79,158,255,0.12)" : "none", border: "none", color: editingId === entry.id ? accent : sec, cursor: "pointer", padding: "6px 8px", fontSize: 15, borderRadius: 8, lineHeight: 1 }}
+                    style={{ background: editingId === entry.id ? "rgba(229,72,77,0.12)" : "none", border: "none", color: editingId === entry.id ? accent : sec, cursor: "pointer", padding: "6px 8px", fontSize: 15, borderRadius: 8, lineHeight: 1 }}
                   >
                     ✎
                   </button>
@@ -334,7 +334,7 @@ export default function SkillRoutineDemo() {
         {/* Add Exercise */}
         <button
           onClick={() => { setPickerOpen(o => !o); setEditingId(null); }}
-          style={{ display: "block", width: "100%", background: accent, color: "#fff", fontSize: 14, fontWeight: 600, padding: "13px 14px", borderRadius: 12, border: "none", cursor: "pointer", boxShadow: "0 2px 12px rgba(79,158,255,0.28)", marginBottom: 8 }}
+          style={{ display: "block", width: "100%", background: accent, color: "#fff", fontSize: 14, fontWeight: 600, padding: "13px 14px", borderRadius: 12, border: "none", cursor: "pointer", boxShadow: "0 2px 12px rgba(229,72,77,0.28)", marginBottom: 8 }}
         >
           + Add Exercise
         </button>
@@ -349,7 +349,7 @@ export default function SkillRoutineDemo() {
                   key={opt.id}
                   onClick={() => addEntry(opt)}
                   style={{ padding: "9px 10px", borderRadius: 8, cursor: "pointer" }}
-                  onMouseEnter={e => (e.currentTarget.style.background = "rgba(79,158,255,0.1)")}
+                  onMouseEnter={e => (e.currentTarget.style.background = "rgba(229,72,77,0.1)")}
                   onMouseLeave={e => (e.currentTarget.style.background = "transparent")}
                 >
                   <div style={{ fontSize: 14, fontWeight: 500 }}>{opt.name}</div>

@@ -5,12 +5,12 @@ const bg      = "#0b0b0b";
 const surface = "#171717";
 const border  = "#262626";
 const borderLt= "#303030";
-const accent  = "#4f9eff";
+const accent  = "#e5484d";
 const success = "#3ecf8e";
 const warning = "#f59e0b";
 const text    = "#f0f0f0";
 const sec     = "#888";
-const danger  = "#e05555";
+const danger  = "#ff9592";
 
 const EXERCISES = [
   { name: "Travis Picking Pattern", skill: "Fingerpicking", repsTarget: 40 },
@@ -168,7 +168,7 @@ export default function SkillSessionDemo() {
         </div>
 
         {/* Next / Finish */}
-        <button onClick={next} style={{ width: "100%", background: accent, color: "#fff", fontSize: 16, fontWeight: 700, padding: 15, borderRadius: 12, border: "none", cursor: "pointer", fontFamily: "system-ui, sans-serif", marginBottom: 14, boxShadow: "0 2px 14px rgba(79,158,255,0.3)" }}>
+        <button onClick={next} style={{ width: "100%", background: accent, color: "#fff", fontSize: 16, fontWeight: 700, padding: 15, borderRadius: 12, border: "none", cursor: "pointer", fontFamily: "system-ui, sans-serif", marginBottom: 14, boxShadow: "0 2px 14px rgba(229,72,77,0.3)" }}>
           {isLast ? "Finish" : "Next"}
         </button>
       </div>
