@@ -47,15 +47,17 @@ export default function PhoneCarousel({
           </div>
         ))}
       </div>
-      <div className="mt-6 flex justify-center gap-2" role="group" aria-label="Choose a screen">
+      <div className="mt-4 flex justify-center" role="group" aria-label="Choose a screen">
         {screens.map((s, n) => (
           <button
             key={s.src}
             onClick={() => setI(n)}
             aria-label={`Show screen ${n + 1}: ${labels[n]}`}
             aria-pressed={n === i}
-            className={`h-2.5 rounded-full transition-all duration-300 ${n === i ? `w-8 ${dotClass}` : `w-2.5 ${restClass}`}`}
-          />
+            className="flex h-7 min-w-7 items-center justify-center px-1"
+          >
+            <span className={`block h-2.5 rounded-full transition-all duration-300 ${n === i ? `w-8 ${dotClass}` : `w-2.5 ${restClass}`}`} />
+          </button>
         ))}
       </div>
     </div>
