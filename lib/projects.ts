@@ -35,9 +35,9 @@ const shot = (file: string, alt: string, hasDark = false): Screen => ({
 });
 
 const FP = {
-  ready: shot("freshprep-ready-v2", "FreshPrep's Ready screen: meal, serving and unscheduled counts above meals sorted by urgency, with an expiring Protein Hummus Plate first", true),
-  today: shot("freshprep-today-v2", "FreshPrep's Schedule: an expiring-meal alert, lunch marked eaten, and dinner ready to mark", true),
-  done: shot("freshprep-prep-done-v2", "FreshPrep after logging prep: meals ready, how far they cover the week, and a prompt to schedule them", true),
+  ready: shot("freshprep-ready-v3", "FreshPrep's Ready screen: meal, serving and unscheduled counts above meals sorted by urgency, with an expiring Protein Hummus Plate first", true),
+  today: shot("freshprep-today-v3", "FreshPrep's Schedule: an expiring-meal alert, lunch marked eaten, and dinner ready to mark", true),
+  done: shot("freshprep-prep-done-v3", "FreshPrep after logging prep: meals ready, how far they cover the week, and a prompt to schedule them", true),
 };
 const MP = {
   home: shot("makeperfect-home-v2", "MakePerfect home: a Strong Week banner, one session to Bronze in Guitar, the week strip, and today's routines"),
@@ -47,7 +47,7 @@ const MP = {
 const BB = {
   chat: shot("brobot-chat", "Brobot chat: he cheers a tired user on and talks them from 30 minutes down to 15"),
   writes: shot("brobot-writes", "Brobot writes an Upper body blast routine on request, with home and gym versions ready to save"),
-  reminders: shot("brobot-reminders", "Brobot's evening reminders: vitamins marked done at 8:03 PM, then a 10:30 PM bedtime nudge"),
+  reminders: shot("brobot-reminders-v2", "Brobot's evening reminders: supplements marked done at 8:03 PM, then a 10:30 PM bedtime nudge"),
 };
 
 export const PROJECTS: Project[] = [
@@ -211,7 +211,7 @@ export const PROJECTS: Project[] = [
       },
       {
         title: "He celebrates, then tucks you in",
-        body: "Every finished workout keeps the streak alive. At night he's back to remind you about your vitamins and bedtime, because recovery counts too.",
+        body: "Every finished workout keeps the streak alive. At night he's back to remind you about your supplements and bedtime, because recovery counts too.",
         screen: BB.reminders,
       },
     ],

@@ -35,10 +35,10 @@ export default function ProjectSnapshot({ params }: { params: { slug: string } }
           </Link>
           <div className="grid lg:grid-cols-[1fr_320px] gap-14 items-center">
             <div>
-              <div className="flex items-center gap-4 mb-6">
+              <div className="flex items-center gap-3 sm:gap-4 mb-6">
                 <AppMark slug={p.slug} size={64} />
                 <div>
-                  <h1 className="font-display font-bold text-5xl sm:text-6xl tracking-[-0.025em]">{p.name}</h1>
+                  <h1 className="font-display font-bold text-[clamp(2.25rem,11vw,3rem)] sm:text-6xl tracking-[-0.025em]">{p.name}</h1>
                 </div>
               </div>
               <p className={`font-display font-semibold text-2xl sm:text-[28px] leading-snug mb-4 text-site-deepaccent`}>{p.tagline}</p>

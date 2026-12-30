@@ -55,10 +55,10 @@ export default function Home() {
 
       {/* ── PROOF: big numbers (light) ── */}
       <section aria-label="Track record" className="border-b border-site-border">
-        <div className="max-w-6xl mx-auto px-6 sm:px-8 py-12 grid gap-10 grid-cols-2 lg:grid-cols-4">
+        <div className="max-w-6xl mx-auto px-6 sm:px-8 py-12 grid gap-x-6 gap-y-10 sm:gap-10 grid-cols-2 lg:grid-cols-4">
           {TRACK.map(({ value, label }, i) => (
             <Reveal key={label} delay={i * 80}>
-              <p className="font-display font-bold text-4xl lg:text-[40px] leading-none tracking-[-0.03em] whitespace-nowrap text-site-accent mb-2">{value}</p>
+              <p className="font-display font-bold text-[clamp(1.25rem,6.5vw,2.25rem)] lg:text-[40px] leading-none tracking-[-0.03em] whitespace-nowrap text-site-accent mb-2">{value}</p>
               <p className="text-[15px] leading-snug text-site-secondary">{label}</p>
             </Reveal>
           ))}
