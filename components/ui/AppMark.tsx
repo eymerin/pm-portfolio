@@ -1,6 +1,6 @@
 import type { ProjectSlug } from "@/lib/projects";
 
-/** Each app's own logo mark on a tile in its color. */
+/** Each app's own logo mark on a tile in its color. UserBase and Hub have no logo yet, so theirs are drawn here. */
 export default function AppMark({ slug, size = 48 }: { slug: ProjectSlug; size?: number }) {
   const icon = size * 0.62;
   if (slug === "freshprep") {
@@ -22,6 +22,29 @@ export default function AppMark({ slug, size = 48 }: { slug: ProjectSlug; size?:
           <circle cx="20" cy="20" r="16" stroke="#E5484D" strokeOpacity="0.45" strokeWidth="2.5" />
           <circle cx="20" cy="20" r="9.5" stroke="#E5484D" strokeOpacity="0.8" strokeWidth="2.5" />
           <circle cx="20" cy="20" r="3.5" fill="#E5484D" />
+        </svg>
+      </span>
+    );
+  }
+  if (slug === "userbase") {
+    return (
+      <span className="inline-flex items-center justify-center rounded-[28%] bg-[#1B64BE] text-white shrink-0" style={{ width: size, height: size }} aria-hidden="true">
+        <svg width={icon} height={icon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
+          <circle cx="12" cy="8" r="3" />
+          <path d="M6.5 19 C6.5 15.5 9 14 12 14 C15 14 17.5 15.5 17.5 19" />
+          <path d="M5.5 11.5 A2.3 2.3 0 0 1 5.5 7 M2.5 17 C2.5 15.6 3.2 14.6 4.4 14.1" strokeDasharray="1.2 2.2" />
+          <path d="M18.5 11.5 A2.3 2.3 0 0 0 18.5 7 M21.5 17 C21.5 15.6 20.8 14.6 19.6 14.1" strokeDasharray="1.2 2.2" />
+        </svg>
+      </span>
+    );
+  }
+  if (slug === "hub") {
+    return (
+      <span className="inline-flex items-center justify-center rounded-[28%] bg-[#18191B] ring-2 ring-[#29A383] ring-inset shrink-0" style={{ width: size, height: size }} aria-hidden="true">
+        <svg width={icon} height={icon} viewBox="0 0 24 24" fill="none" stroke="#1FD8A4" strokeWidth="1.6" strokeLinecap="round">
+          <path d="M12 12 L5.5 5.5 M12 12 L18.5 5.5 M12 12 L5.5 18.5 M12 12 L18.5 18.5" strokeOpacity="0.6" />
+          <circle cx="12" cy="12" r="3.4" fill="#1FD8A4" stroke="none" />
+          <g fill="#EDEEF0" stroke="none"><circle cx="5" cy="5" r="2" /><circle cx="19" cy="5" r="2" /><circle cx="5" cy="19" r="2" /><circle cx="19" cy="19" r="2" /></g>
         </svg>
       </span>
     );

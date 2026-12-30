@@ -51,6 +51,8 @@
   --c-mp-tint: 254 235 236;   /* red 3     #FEEBEC */
   --c-bb: 101 80 185;         /* Brobot: Radix violet 11  #6550B9 (the app is dark-only) */
   --c-bb-tint: 244 240 254;   /* violet 3  #F4F0FE */
+  --c-hb: 29 122 97;          /* Hub: Radix jade 11 darkened, as in .theme-hb (the app is dark-only) */
+  --c-hb-tint: 230 247 237;   /* jade 3    #E6F7ED */
 
   /* FreshPrep app palette, for the case study's demos (brand-* in Tailwind). The demos imitate
      the app, so these copy the app's own tokens (FreshPrep src/index.css) for each mode. */
@@ -94,6 +96,8 @@
     --c-mp-tint: 59 18 25;     /* red dark 3     #3B1219 */
     --c-bb: 186 167 255;       /* Brobot app accent       #BAA7FF */
     --c-bb-tint: 41 31 67;     /* Brobot app tertiary tint #291F43 */
+    --c-hb: 31 216 164;        /* Hub app accent          #1FD8A4 */
+    --c-hb-tint: 15 46 34;     /* jade dark 3             #0F2E22 */
 
     --c-fpa-bg: 16 18 17;        /* #101211 sage dark 1 */
     --c-fpa-surface: 32 34 33;   /* #202221 sage dark 3 */
@@ -257,5 +261,38 @@ body {
     --c-deepaccent: 186 167 255;
     --c-deepline: 71 56 118;    /* violet dark 6 #473876 */
     --c-deepbtn: 110 86 207;
+  }
+}
+
+/* UserBase has no overrides: its workspace is blue like the site, so theme-ub keeps the site's own roles. */
+
+/* Hub. The app's accent is Radix jade dark 11 #1FD8A4 and its solid is jade 9;
+   the rest are their Radix jade siblings. */
+.theme-hb {
+  --c-accent: 29 122 97;      /* #1D7A61  jade 11 #208368 darkened to pass AA: 4.7:1 on the tint */
+  --c-action: 41 163 131;     /* jade 9  #29A383  app solid */
+  --c-onaction: 255 255 255;
+  --c-tint: 230 247 237;      /* jade 3  #E6F7ED */
+  --c-tintink: 29 59 49;      /* jade 12 */
+  --c-deep: 29 59 49;         /* jade 12 #1D3B31 */
+  --c-ondeep: 252 252 253;
+  --c-deepsub: 195 233 215;   /* jade 5  #C3E9D7 */
+  --c-deepaccent: 139 206 182;/* jade 7  #8BCEB6 */
+  --c-deepline: 32 131 104;   /* jade 11 */
+  --c-deepbtn: 41 163 131;
+  --c-ondeepbtn: 255 255 255;
+}
+@media (prefers-color-scheme: dark) {
+  .theme-hb {
+    --c-accent: 31 216 164;     /* jade dark 11 #1FD8A4  app accent */
+    --c-action: 41 163 131;     /* jade dark 9 */
+    --c-tint: 11 59 44;         /* jade dark 4 #0B3B2C */
+    --c-tintink: 31 216 164;
+    --c-deep: 11 59 44;         /* jade dark 4 */
+    --c-ondeep: 237 238 240;
+    --c-deepsub: 31 216 164;
+    --c-deepaccent: 31 216 164;
+    --c-deepline: 27 87 69;     /* jade dark 6 #1B5745 */
+    --c-deepbtn: 41 163 131;
   }
 }

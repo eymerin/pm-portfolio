@@ -5,6 +5,7 @@ import { PROJECTS, getProject } from "@/lib/projects";
 import { CONTACT } from "@/lib/contact";
 import AppMark from "@/components/ui/AppMark";
 import PhoneShot from "@/components/ui/PhoneShot";
+import DesktopShot from "@/components/ui/DesktopShot";
 import PhoneCarousel from "@/components/work/PhoneCarousel";
 import Reveal from "@/components/ui/Reveal";
 import { IconArrowLeft, IconArrowRight, IconCheck, IconMail } from "@/components/ui/Icons";
@@ -24,6 +25,8 @@ export default function ProjectSnapshot({ params }: { params: { slug: string } }
   if (!p) notFound();
   const idx = PROJECTS.findIndex((x) => x.slug === p.slug);
   const next = PROJECTS[(idx + 1) % PROJECTS.length];
+  const desktop = p.device === "desktop";
+  const caseStudy = p.caseStudy === "soon" ? null : p.caseStudy;
 
   return (
     <div data-theme={p.color} className={`theme-${p.color}`}>
@@ -33,7 +36,7 @@ export default function ProjectSnapshot({ params }: { params: { slug: string } }
           <Link href="/#work" className="inline-flex items-center gap-2 text-sm text-site-deepsub hover:text-site-ondeep transition-colors mb-10">
             <IconArrowLeft size={16} /> All work
           </Link>
-          <div className="grid lg:grid-cols-[1fr_320px] gap-14 items-center">
+          <div className={`grid grid-cols-[minmax(0,1fr)] ${desktop ? "lg:grid-cols-2" : "lg:grid-cols-[minmax(0,1fr)_320px]"} gap-14 items-center`}>
             <div>
               <div className="flex items-center gap-3 sm:gap-4 mb-6">
                 <AppMark slug={p.slug} size={64} />
@@ -54,11 +57,12 @@ export default function ProjectSnapshot({ params }: { params: { slug: string } }
               </dl>
 
               <div className="flex flex-wrap items-center gap-3.5">
-                {p.caseStudy ? (
-                  <Link href={p.caseStudy} className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-site-deepbtn text-site-ondeepbtn text-[19px] font-bold hover:brightness-110 transition">
+                {caseStudy && (
+                  <Link href={caseStudy} className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-site-deepbtn text-site-ondeepbtn text-[19px] font-bold hover:brightness-110 transition">
                     Read the full case study <IconArrowRight />
                   </Link>
-                ) : (
+                )}
+                {p.caseStudy === "soon" && (
                   <span className="text-[16px] italic text-site-deepsub">
                     Full case study coming soon
                   </span>
@@ -68,7 +72,10 @@ export default function ProjectSnapshot({ params }: { params: { slug: string } }
                 </a>
               </div>
             </div>
-            <PhoneCarousel screens={p.screens} labels={p.steps.map((s) => s.title)} dotClass="bg-site-ondeep" restClass="bg-site-deepline" />
+            <div>
+              <PhoneCarousel screens={p.screens} labels={p.screens.map((x) => p.steps.find((s) => s.screen === x)?.title ?? p.name)} dotClass="bg-site-ondeep" restClass="bg-site-deepline" device={p.device} />
+              {p.screenNote && <p className="mt-3 text-center text-sm text-site-deepsub">{p.screenNote}</p>}
+            </div>
           </div>
         </div>
       </section>
@@ -93,14 +100,19 @@ export default function ProjectSnapshot({ params }: { params: { slug: string } }
         <div className="max-w-6xl mx-auto px-6 sm:px-8 py-20 sm:py-24">
           <Reveal>
             <p className={`text-sm font-semibold tracking-[0.08em] uppercase mb-4 text-site-accent`}>How it works</p>
-            <h2 className="font-display font-semibold text-3xl sm:text-4xl tracking-tight text-site-ink mb-14">Three steps, three screens.</h2>
+            <h2 className={`font-display font-semibold text-3xl sm:text-4xl tracking-tight text-site-ink ${p.screenNote ? "mb-4" : "mb-14"}`}>Three steps, three screens.</h2>
+            {p.screenNote && <p className="text-base text-site-secondary mb-14">{p.screenNote}</p>}
           </Reveal>
-          <ol className="grid md:grid-cols-3 gap-12 md:gap-8">
+          <ol className={desktop ? "grid gap-16" : "grid md:grid-cols-3 gap-12 md:gap-8"}>
             {p.steps.map((s, i) => (
-              <Reveal as="li" key={s.title} delay={i * 120} className="flex flex-col">
-                <div className={`rounded-[20px] bg-site-tint pt-8 px-8 overflow-hidden mb-7 h-[340px]`}>
-                  <PhoneShot screen={s.screen} sizes="240px" className="max-w-[230px] mx-auto transition-transform duration-500 hover:-translate-y-2" />
-                </div>
+              <Reveal as="li" key={s.title} delay={i * 120} className={desktop ? "grid grid-cols-[minmax(0,1fr)] md:grid-cols-[1.5fr_1fr] gap-7 md:gap-12 items-center" : "flex flex-col"}>
+                {desktop ? (
+                  <DesktopShot screen={s.screen} />
+                ) : (
+                  <div className={`rounded-[20px] bg-site-tint pt-8 px-8 overflow-hidden mb-7 h-[340px]`}>
+                    <PhoneShot screen={s.screen} sizes="240px" className="max-w-[230px] mx-auto transition-transform duration-500 hover:-translate-y-2" />
+                  </div>
+                )}
                 <div className="flex gap-4">
                   <span className={`w-9 h-9 shrink-0 rounded-full bg-site-action text-site-onaction text-[19px] font-display font-bold flex items-center justify-center`}>{i + 1}</span>
                   <div>
@@ -137,13 +149,12 @@ export default function ProjectSnapshot({ params }: { params: { slug: string } }
           <div>
             <p className={`text-sm font-semibold tracking-[0.08em] uppercase mb-4 text-site-accent`}>Where it stands</p>
             <h2 className="font-display font-semibold text-3xl tracking-tight leading-tight text-site-ink mb-6">{p.status.headline}</h2>
-            {p.caseStudy ? (
-              <Link href={p.caseStudy} className={`inline-flex items-center gap-2 font-semibold text-site-accent group`}>
+            {caseStudy && (
+              <Link href={caseStudy} className={`inline-flex items-center gap-2 font-semibold text-site-accent group`}>
                 Read the full case study <IconArrowRight className="transition-transform group-hover:translate-x-1" />
               </Link>
-            ) : (
-              <p className="text-site-secondary">The full write-up is on its way.</p>
             )}
+            {p.caseStudy === "soon" && <p className="text-site-secondary">The full write-up is on its way.</p>}
           </div>
           <ul className="flex flex-col gap-4">
             {p.status.points.map((pt) => (

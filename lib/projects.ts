@@ -1,7 +1,8 @@
 // One source of truth for the Home cards and the /work/[slug] snapshot pages.
-// Screenshots live in public/work/ (mock-ups designed from each app's real UI).
+// Screenshots live in public/work/ (mock-ups designed from each app's real UI). UserBase and Hub
+// screens were captured from the apps running locally, on simulated and made-up data.
 
-export type ProjectSlug = "freshprep" | "makeperfect" | "brobot";
+export type ProjectSlug = "freshprep" | "makeperfect" | "brobot" | "userbase" | "hub";
 
 /** srcDark: optional capture of the app in dark mode, shown when the visitor uses dark mode. */
 export type Screen = { src: string; alt: string; srcDark?: string };
@@ -13,8 +14,8 @@ export type Decision = { title: string; body: string; tradeoff: string };
 export type Project = {
   slug: ProjectSlug;
   name: string;
-  /** Tailwind color key: fp, mp or bb */
-  color: "fp" | "mp" | "bb";
+  /** Tailwind color key and page theme (see app/globals.css) */
+  color: "fp" | "mp" | "bb" | "ub" | "hb";
   tagline: string;
   summary: string;
   tags: string[];
@@ -24,7 +25,12 @@ export type Project = {
   steps: Step[];
   decisions: Decision[];
   status: { headline: string; points: string[] };
-  caseStudy: string | null;
+  /** A link, "soon" while one is being written, or null when none is planned. */
+  caseStudy: string | "soon" | null;
+  /** Frame for the screenshots. Desktop ones are 960 x 660. Default: phone. */
+  device?: "phone" | "desktop";
+  /** Shown beside the screenshots, for screens holding simulated or sample data. */
+  screenNote?: string;
   screens: Screen[];
 };
 
@@ -49,7 +55,6 @@ const BB = {
   writes: shot("brobot-writes", "Brobot writes an Upper body blast routine on request, with home and gym versions ready to save"),
   reminders: shot("brobot-reminders-v2", "Brobot's evening reminders: supplements marked done at 8:03 PM, then a 10:30 PM bedtime nudge"),
 };
-
 export const PROJECTS: Project[] = [
   {
     slug: "freshprep",
@@ -240,7 +245,7 @@ export const PROJECTS: Project[] = [
         "Skipped days never lose a routine: the next one moves up only when you finish",
       ],
     },
-    caseStudy: null,
+    caseStudy: "soon",
     screens: [BB.chat, BB.writes, BB.reminders],
   },
 ];

@@ -61,6 +61,7 @@ module.exports = {
         fp: { DEFAULT: v('fp'), tint: v('fp-tint') },
         mp: { DEFAULT: v('mp'), tint: v('mp-tint') },
         bb: { DEFAULT: v('bb'), tint: v('bb-tint') },
+        hb: { DEFAULT: v('hb'), tint: v('hb-tint') },
       },
       keyframes: {
         "float-y": {
