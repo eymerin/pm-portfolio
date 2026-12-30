@@ -379,11 +379,11 @@ export const PROJECTS: Project[] = [
       },
     ],
     status: {
-      headline: "Built. My own data comes next.",
+      headline: "Built. My own data is just starting.",
       points: [
         "Goals, habits, the weekly review and data export are built",
         "The code that connects all four apps is in place",
-        "It's a personal tool with one user, me. My own data hasn't synced yet, so there are no results to share",
+        "It's a personal tool with one user, me. It has my first weigh-ins but no history from the other apps yet, so there are no results to share",
       ],
     },
     caseStudy: null,
