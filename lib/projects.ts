@@ -1,7 +1,8 @@
 // One source of truth for the Home cards and the /work/[slug] snapshot pages.
-// Screenshots live in public/work/ (mock-ups designed from each app's real UI).
+// Screenshots live in public/work/ (mock-ups designed from each app's real UI). UserBase and Hub
+// screens were captured from the apps running locally, on simulated and made-up data.
 
-export type ProjectSlug = "freshprep" | "makeperfect" | "brobot";
+export type ProjectSlug = "freshprep" | "makeperfect" | "brobot" | "userbase" | "hub";
 
 /** srcDark: optional capture of the app in dark mode, shown when the visitor uses dark mode. */
 export type Screen = { src: string; alt: string; srcDark?: string };
@@ -13,8 +14,8 @@ export type Decision = { title: string; body: string; tradeoff: string };
 export type Project = {
   slug: ProjectSlug;
   name: string;
-  /** Tailwind color key: fp, mp or bb */
-  color: "fp" | "mp" | "bb";
+  /** Tailwind color key and page theme (see app/globals.css) */
+  color: "fp" | "mp" | "bb" | "ub" | "hb";
   tagline: string;
   summary: string;
   tags: string[];
@@ -24,7 +25,12 @@ export type Project = {
   steps: Step[];
   decisions: Decision[];
   status: { headline: string; points: string[] };
-  caseStudy: string | null;
+  /** A link, "soon" while one is being written, or null when none is planned. */
+  caseStudy: string | "soon" | null;
+  /** Frame for the screenshots. Desktop ones are 960 x 660. Default: phone. */
+  device?: "phone" | "desktop";
+  /** Shown beside the screenshots, for screens holding simulated or sample data. */
+  screenNote?: string;
   screens: Screen[];
 };
 
@@ -48,6 +54,16 @@ const BB = {
   chat: shot("brobot-chat", "Brobot chat: he cheers a tired user on and talks them from 30 minutes down to 15"),
   writes: shot("brobot-writes", "Brobot writes an Upper body blast routine on request, with home and gym versions ready to save"),
   reminders: shot("brobot-reminders-v2", "Brobot's evening reminders: supplements marked done at 8:03 PM, then a 10:30 PM bedtime nudge"),
+};
+const UB = {
+  funnels: shot("userbase-funnels", "UserBase's Funnels view for a simulated FreshPrep run: the steps of marking a meal eaten and scheduling a meal, under a banner that says the data is simulated", true),
+  decide: shot("userbase-decide", "UserBase's Decide view: a box for describing a change to the app, a button to simulate 4 weeks, and the decisions already tried on FreshPrep", true),
+  overview: shot("userbase-overview", "UserBase's Overview: simulated users, return rates and daily active users for a FreshPrep run, under a banner that says the data is simulated", true),
+};
+const HB = {
+  today: shot("hub-today", "The Hub's Today screen with sample data: a weigh-in, habits due, and the day's workout, practice and meals from the other apps"),
+  habits: shot("hub-habits", "The Hub's Habits screen with sample data: a week grid for two habits added in the Hub and one reminder from Brobot"),
+  review: shot("hub-review", "The Hub's Weekly review with sample data: workouts, practice and prepped meals against their targets, then habits and the weight trend"),
 };
 
 export const PROJECTS: Project[] = [
@@ -240,8 +256,139 @@ export const PROJECTS: Project[] = [
         "Skipped days never lose a routine: the next one moves up only when you finish",
       ],
     },
-    caseStudy: null,
+    caseStudy: "soon",
     screens: [BB.chat, BB.writes, BB.reminders],
+  },
+  {
+    slug: "userbase",
+    name: "UserBase",
+    color: "ub",
+    tagline: "A practice ground for product decisions.",
+    summary:
+      "UserBase learns an app, simulates thousands of people using it for weeks, and hands me the data a PM works from. Every number it produces is simulated and labeled that way.",
+    tags: ["Personal tool", "AI product", "Simulation"],
+    meta: [
+      { label: "Role", value: "Solo: product, design, build" },
+      { label: "Platform", value: "Python engine, web workspace" },
+      { label: "Focus", value: "Practicing product decisions" },
+    ],
+    problem: {
+      headline: "Real data never comes with the answers.",
+      body:
+        "You read the funnel, pick a cause and ship a fix, and you rarely find out whether you read it right. UserBase plants a cause in the simulated data and keeps it hidden, so I can check my conclusion against it.",
+    },
+    insight: "Practice only works if you can find out you were wrong.",
+    steps: [
+      {
+        title: "It learns the app itself",
+        body: "UserBase reads the code, then opens the app in a sealed test mode and tries each task as a new user would. FreshPrep was the second app it learned, after Brobot. It finished 11 of 12 tasks there.",
+        screen: UB.funnels,
+      },
+      {
+        title: "It compares two versions",
+        body: "I give it two versions of an app, or describe a change in a sentence. The same simulated people live through both, and the report shows who does better, who does worse and what it couldn't simulate.",
+        screen: UB.decide,
+      },
+      {
+        title: "I work the data in one place",
+        body: "The workspace has funnels, retention, feedback, A/B reports and interviews with simulated users. On a challenge run I write up my findings and get them scored before I see the hidden answer.",
+        screen: UB.overview,
+      },
+    ],
+    decisions: [
+      {
+        title: "Always labeled as simulated",
+        body: "Every page of the workspace carries a banner saying the data isn't real usage. UserBase is for practice. It doesn't replace research with real users.",
+        tradeoff: "Speed vs. real evidence",
+      },
+      {
+        title: "Learn only what changed",
+        body: "Version B is version A plus its changes, never learned again from scratch. Everything else stays identical, so a difference in the results comes from the feature.",
+        tradeoff: "Isolation vs. a fresh look",
+      },
+      {
+        title: "List what it can't see",
+        body: "Some changes, like a new screen layout, don't fit the simulation. Each report lists what was left out, so a flat result isn't mistaken for proof that a change does nothing.",
+        tradeoff: "Clean answers vs. honest ones",
+      },
+    ],
+    status: {
+      headline: "Working, with two of my apps learned.",
+      points: [
+        "Brobot and FreshPrep are learned, and the workspace runs on my own computer",
+        "Simulated result: two FreshPrep ideas, each tried on 5,000 simulated users, showed no clear difference. The simulation couldn't model the part of either change that mattered, so I don't read that as an answer",
+        "I fixed a bug that hid part of the screen from the simulated users in Brobot, so I'm not quoting those results here",
+      ],
+    },
+    caseStudy: null,
+    device: "desktop",
+    screenNote: "Simulated data. These screens show 5,000 simulated FreshPrep users, not real usage.",
+    screens: [UB.overview, UB.funnels, UB.decide],
+  },
+  {
+    slug: "hub",
+    name: "Hub",
+    color: "hb",
+    tagline: "One place for what my other apps already know.",
+    summary:
+      "A personal app that connects FreshPrep, MakePerfect, Brobot and Recipe Swipe, my recipe app. It adds what none of them track: weight, habits and goals that cross apps.",
+    tags: ["Personal tool", "Working build", "Integrations"],
+    meta: [
+      { label: "Role", value: "Solo: product, design, build" },
+      { label: "Platform", value: "Mobile-first web, Supabase backend" },
+      { label: "Focus", value: "Connecting apps that still work alone" },
+    ],
+    problem: {
+      headline: "Each app knows one part of the week.",
+      body:
+        "Workouts are in Brobot, practice is in MakePerfect and meals are in FreshPrep. Each one does its own job, but none of them can show the week as a whole.",
+    },
+    insight: "The Hub tracks. The apps act.",
+    steps: [
+      {
+        title: "Each app sends what it already records",
+        body: "Workouts, practice and meals reach the Hub in one shared format, and Today puts them side by side. Each app keeps its own data and still works offline.",
+        screen: HB.today,
+      },
+      {
+        title: "Habits from two places, one list",
+        body: "Brobot's reminders show up as habits next to the ones added in the Hub. A single missed day shows as a miss and doesn't end the run.",
+        screen: HB.habits,
+      },
+      {
+        title: "Look back once a week",
+        body: "The weekly review sets workouts, practice and meals against targets copied from each app, then adds habits and the weight trend.",
+        screen: HB.review,
+      },
+    ],
+    decisions: [
+      {
+        title: "Apps connect to the Hub, never to each other",
+        body: "Send a recipe from Recipe Swipe and the Hub passes it to FreshPrep. Each app has one connection to look after.",
+        tradeoff: "One hub vs. direct links",
+      },
+      {
+        title: "Sending twice is safe",
+        body: "An event gets the same ID every time it's sent. A retry or a reinstall can't count the same workout twice.",
+        tradeoff: "Rules up front vs. cleanup later",
+      },
+      {
+        title: "No early patterns",
+        body: "Mood comparisons wait for three weeks of data. Even then, the screen says they describe the days and don't show that one thing caused the other.",
+        tradeoff: "Early insight vs. false signals",
+      },
+    ],
+    status: {
+      headline: "Built. My own data is just starting.",
+      points: [
+        "Goals, habits, the weekly review and data export are built",
+        "The code that connects all four apps is in place",
+        "It's a personal tool with one user, me. It has my first weigh-ins but no history from the other apps yet, so there are no results to share",
+      ],
+    },
+    caseStudy: null,
+    screenNote: "Sample data. The names and numbers on these screens are made up.",
+    screens: [HB.today, HB.habits, HB.review],
   },
 ];
 

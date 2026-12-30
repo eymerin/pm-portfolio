@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import type { Screen } from "@/lib/projects";
 import PhoneShot from "@/components/ui/PhoneShot";
+import DesktopShot from "@/components/ui/DesktopShot";
 
 /** Cycles through screens every few seconds. Pauses on hover or focus,
  *  and stays still for visitors who prefer reduced motion. */
@@ -10,12 +11,14 @@ export default function PhoneCarousel({
   labels,
   dotClass,
   restClass = "bg-site-strong hover:bg-site-muted",
+  device = "phone",
 }: {
   screens: Screen[];
   labels: string[];
   dotClass: string;
   /** Classes for the dots that are not selected. */
   restClass?: string;
+  device?: "phone" | "desktop";
 }) {
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -28,7 +31,7 @@ export default function PhoneCarousel({
 
   return (
     <div
-      className="w-full max-w-[300px] mx-auto"
+      className={`w-full mx-auto ${device === "desktop" ? "max-w-[620px]" : "max-w-[300px]"}`}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -43,7 +46,11 @@ export default function PhoneCarousel({
             }`}
             aria-hidden={n !== i}
           >
-            <PhoneShot screen={s} priority={n === 0} sizes="300px" />
+            {device === "desktop" ? (
+              <DesktopShot screen={s} priority={n === 0} sizes="(min-width: 1024px) 540px, 90vw" />
+            ) : (
+              <PhoneShot screen={s} priority={n === 0} sizes="300px" />
+            )}
           </div>
         ))}
       </div>
