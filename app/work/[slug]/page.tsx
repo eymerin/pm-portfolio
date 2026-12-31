@@ -14,14 +14,14 @@ export function generateStaticParams() {
   return PROJECTS.map((p) => ({ slug: p.slug }));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const p = getProject(params.slug);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const p = getProject((await params).slug);
   if (!p) return {};
   return { title: `${p.name} | Garrett Young`, description: p.summary };
 }
 
-export default function ProjectSnapshot({ params }: { params: { slug: string } }) {
-  const p = getProject(params.slug);
+export default async function ProjectSnapshot({ params }: { params: Promise<{ slug: string }> }) {
+  const p = getProject((await params).slug);
   if (!p) notFound();
   const idx = PROJECTS.findIndex((x) => x.slug === p.slug);
   const next = PROJECTS[(idx + 1) % PROJECTS.length];
