@@ -4,8 +4,8 @@ import PhoneShot from "@/components/ui/PhoneShot";
 import AppMark from "@/components/ui/AppMark";
 import { IconArrowRight } from "@/components/ui/Icons";
 
-const TINT = { fp: "bg-fp-tint", mp: "bg-mp-tint", bb: "bg-bb-tint", ub: "bg-site-tint", hb: "bg-hb-tint" } as const;
-const TEXT = { fp: "text-fp", mp: "text-mp", bb: "text-bb", ub: "text-site-accent", hb: "text-hb" } as const;
+const TINT = { fp: "bg-fp-tint", mp: "bg-mp-tint", bb: "bg-bb-tint", ub: "bg-site-tint", hb: "bg-hb-tint", nt: "bg-nt-tint" } as const;
+const TEXT = { fp: "text-fp", mp: "text-mp", bb: "text-bb", ub: "text-site-accent", hb: "text-hb", nt: "text-nt" } as const;
 
 function Tags({ tags }: { tags: string[] }) {
   return (

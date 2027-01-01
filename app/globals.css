@@ -53,6 +53,8 @@
   --c-bb-tint: 244 240 254;   /* violet 3  #F4F0FE */
   --c-hb: 29 122 97;          /* Hub: Radix jade 11 darkened, as in .theme-hb (the app is dark-only) */
   --c-hb-tint: 230 247 237;   /* jade 3    #E6F7ED */
+  --c-nt: 87 83 198;          /* No Trouble: Radix iris 11 #5753C6 (the app is dark-only; its indigo is #4F46E5) */
+  --c-nt-tint: 240 241 254;   /* iris 3    #F0F1FE */
 
   /* FreshPrep app palette, for the case study's demos (brand-* in Tailwind). The demos imitate
      the app, so these copy the app's own tokens (FreshPrep src/index.css) for each mode. */
@@ -98,6 +100,8 @@
     --c-bb-tint: 41 31 67;     /* Brobot app tertiary tint #291F43 */
     --c-hb: 31 216 164;        /* Hub app accent          #1FD8A4 */
     --c-hb-tint: 15 46 34;     /* jade dark 3             #0F2E22 */
+    --c-nt: 177 169 255;       /* iris dark 11            #B1A9FF */
+    --c-nt-tint: 32 34 72;     /* iris dark 3             #202248 */
 
     --c-fpa-bg: 16 18 17;        /* #101211 sage dark 1 */
     --c-fpa-surface: 32 34 33;   /* #202221 sage dark 3 */
@@ -294,5 +298,35 @@ body {
     --c-deepaccent: 31 216 164;
     --c-deepline: 27 87 69;     /* jade dark 6 #1B5745 */
     --c-deepbtn: 41 163 131;
+  }
+}
+
+/* No Trouble. The app's buttons are indigo #4F46E5; these are the nearest Radix scale, iris. */
+.theme-nt {
+  --c-accent: 87 83 198;      /* iris 11 #5753C6 */
+  --c-action: 91 91 214;      /* iris 9  #5B5BD6 */
+  --c-onaction: 255 255 255;
+  --c-tint: 240 241 254;      /* iris 3  #F0F1FE */
+  --c-tintink: 39 41 98;      /* iris 12 #272962 */
+  --c-deep: 39 41 98;         /* iris 12 */
+  --c-ondeep: 252 252 253;
+  --c-deepsub: 218 220 255;   /* iris 5  #DADCFF */
+  --c-deepaccent: 184 186 248;/* iris 7  #B8BAF8 */
+  --c-deepline: 87 83 198;    /* iris 11 */
+  --c-deepbtn: 91 91 214;
+  --c-ondeepbtn: 255 255 255;
+}
+@media (prefers-color-scheme: dark) {
+  .theme-nt {
+    --c-accent: 177 169 255;    /* iris dark 11 #B1A9FF */
+    --c-action: 91 91 214;      /* iris dark 9 */
+    --c-tint: 38 42 101;        /* iris dark 4  #262A65 */
+    --c-tintink: 224 223 254;   /* iris dark 12 #E0DFFE */
+    --c-deep: 38 42 101;        /* iris dark 4 */
+    --c-ondeep: 237 238 240;
+    --c-deepsub: 224 223 254;
+    --c-deepaccent: 177 169 255;
+    --c-deepline: 61 62 130;    /* iris dark 6  #3D3E82 */
+    --c-deepbtn: 91 91 214;
   }
 }

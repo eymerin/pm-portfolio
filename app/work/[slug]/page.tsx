@@ -67,6 +67,11 @@ export default async function ProjectSnapshot({ params }: { params: Promise<{ sl
                     Full case study coming soon
                   </span>
                 )}
+                {p.live && (
+                  <a href={p.live} target="_blank" rel="noopener noreferrer" className="px-6 py-[11px] rounded-md border border-site-deepsub text-site-ondeep text-[19px] font-medium hover:bg-site-ondeep/10 transition-colors">
+                    Try it live
+                  </a>
+                )}
                 <a href="#how-it-works" className="px-6 py-[11px] rounded-md border border-site-deepsub text-site-ondeep text-[19px] font-medium hover:bg-site-ondeep/10 transition-colors">
                   How it works
                 </a>

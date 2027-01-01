@@ -12,7 +12,7 @@ const TRACK = [
   { value: "System-wide", label: "Records policy adopted at U of U Health" },
 ];
 
-const NUMERALS = ["i.", "ii.", "iii.", "iv.", "v."];
+const NUMERALS = ["i.", "ii.", "iii.", "iv.", "v.", "vi."];
 
 const BELIEFS = [
   {

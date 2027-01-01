@@ -2,7 +2,7 @@
 // Screenshots live in public/work/ (mock-ups designed from each app's real UI). UserBase and Hub
 // screens were captured from the apps running locally, on simulated and made-up data.
 
-export type ProjectSlug = "freshprep" | "makeperfect" | "brobot" | "userbase" | "hub";
+export type ProjectSlug = "freshprep" | "makeperfect" | "brobot" | "userbase" | "hub" | "no-trouble";
 
 /** srcDark: optional capture of the app in dark mode, shown when the visitor uses dark mode. */
 export type Screen = { src: string; alt: string; srcDark?: string };
@@ -15,7 +15,7 @@ export type Project = {
   slug: ProjectSlug;
   name: string;
   /** Tailwind color key and page theme (see app/globals.css) */
-  color: "fp" | "mp" | "bb" | "ub" | "hb";
+  color: "fp" | "mp" | "bb" | "ub" | "hb" | "nt";
   tagline: string;
   summary: string;
   tags: string[];
@@ -27,6 +27,8 @@ export type Project = {
   status: { headline: string; points: string[] };
   /** A link, "soon" while one is being written, or null when none is planned. */
   caseStudy: string | "soon" | null;
+  /** The app's own address, when anyone can open it. */
+  live?: string;
   /** Frame for the screenshots. Desktop ones are 960 x 660. Default: phone. */
   device?: "phone" | "desktop";
   /** Shown beside the screenshots, for screens holding simulated or sample data. */
@@ -64,6 +66,11 @@ const HB = {
   today: shot("hub-today", "The Hub's Today screen with sample data: a weigh-in, habits due, and the day's workout, practice and meals from the other apps"),
   habits: shot("hub-habits", "The Hub's Habits screen with sample data: a week grid for two habits added in the Hub and one reminder from Brobot"),
   review: shot("hub-review", "The Hub's Weekly review with sample data: workouts, practice and prepped meals against their targets, then habits and the weight trend"),
+};
+const NT = {
+  message: shot("no-trouble-message", "No Trouble with a made-up customer email pasted in: it suggests the Emails going to spam workflow and quotes the sentence about junk folders"),
+  session: shot("no-trouble-session", "A No Trouble session on ticket #20417: two of four domain checks ticked, beside a ranked list of likely causes"),
+  report: shot("no-trouble-report", "No Trouble's escalation report, ready to copy as plain text, Markdown or JSON, beside the questions already answered"),
 };
 
 export const PROJECTS: Project[] = [
@@ -389,6 +396,73 @@ export const PROJECTS: Project[] = [
     caseStudy: "/projects/hub",
     screenNote: "Sample data. The names and numbers on these screens are made up.",
     screens: [HB.today, HB.habits, HB.review],
+  },
+  {
+    slug: "no-trouble",
+    name: "No Trouble",
+    color: "nt",
+    tagline: "The hard part of a ticket is knowing what to ask.",
+    summary:
+      "Guided troubleshooting for support agents. Paste what the customer wrote, answer one question at a time, and finish with a fix or a report engineering can use.",
+    tags: ["Web", "Live", "Support tools"],
+    meta: [
+      { label: "Role", value: "Solo: product, design, build" },
+      { label: "Platform", value: "Web, runs in the browser" },
+      { label: "Focus", value: "Asking the right question first" },
+    ],
+    problem: {
+      headline: "The best agents carry the checklist in their heads.",
+      body:
+        "Support teams cover many products that can fail in many ways. What to ask and what to rule out lives with senior agents, or in long wiki pages nobody opens mid-call. New agents guess, and customers get asked the same thing twice.",
+    },
+    insight: "An escalation is a handoff. It should arrive complete.",
+    steps: [
+      {
+        title: "Start from the customer's words",
+        body: "Paste the message and it suggests the workflows that fit, quoting the sentence that points to each. This runs in the browser, so the message is never sent anywhere.",
+        screen: NT.message,
+      },
+      {
+        title: "Ask one thing at a time",
+        body: "Each step is a question or a short checklist. Every answer re-ranks the likely causes, and going back undoes its effect.",
+        screen: NT.session,
+      },
+      {
+        title: "Hand over everything",
+        body: "If it can't be fixed, the report asks for what engineering needs and adds the questions, checks and notes so far.",
+        screen: NT.report,
+      },
+    ],
+    decisions: [
+      {
+        title: "A small model, not an AI service",
+        body: "Customer messages are private. A model small enough to run on the page costs nothing to use and keeps the message there. It can only suggest workflows it was taught.",
+        tradeoff: "Privacy vs. range",
+      },
+      {
+        title: "Say nothing when unsure",
+        body: "If no workflow clearly fits, it says so and offers a few general questions. A confident wrong answer costs an agent more time than no answer.",
+        tradeoff: "Coverage vs. trust",
+      },
+      {
+        title: "No rankings before ten sessions",
+        body: "The Insights page waits until there's enough to compare. One bad afternoon shouldn't make a workflow look broken.",
+        tradeoff: "Early answers vs. noise",
+      },
+    ],
+    status: {
+      headline: "Live, and free to try.",
+      points: [
+        "30 workflows across 14 areas, and 65 common errors explained",
+        "On 87 test problems it hadn't seen, the right workflow came first 82 times. I had AI write the test messages, so real ones will be harder",
+        "No accounts yet: workflows and sessions stay in one browser, so teams can't share them",
+      ],
+    },
+    caseStudy: "/projects/no-trouble",
+    live: "https://no-trouble.vercel.app",
+    device: "desktop",
+    screenNote: "The customer, ticket and domain are made up.",
+    screens: [NT.message, NT.session, NT.report],
   },
 ];
 

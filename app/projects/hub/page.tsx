@@ -29,7 +29,7 @@ const SHARED = [
 const CODE = [
   { title: "You sign in to the Hub", body: "It gets a single-use code for each of the other apps and keeps them on the phone." },
   { title: "You open another app", body: "It asks the Hub for its code. Android confirms which app is asking, and the Hub checks that app’s signature." },
-  { title: "The app trades its code in", body: "It gets a Hub sign-in of its own. The code stops working, so a copied one is useless." },
+  { title: "The app trades its code in", body: "It gets a Hub sign-in of its own, limited to what that app sends. The code stops working, so a copied one is useless." },
 ];
 
 const DECISIONS = [
@@ -74,9 +74,9 @@ const FOUND = [
 ];
 
 const OPEN = [
-  "Each connected app still gets a full Hub sign-in. Next, each should get only the access it needs, with its own off switch.",
+  "Each app’s sign-in now covers only what that app sends, and has its own off switch. An older sign-in keeps its wider access until that app next syncs.",
   "Deleting a whole Hub account is built and tested on a copy of the database. It isn’t switched on yet.",
-  "The Android apps are test builds. They need private signing keys before any store release.",
+  "The Android apps are signed with my own private key, but they aren’t in any store. I install them by hand.",
   "The lock hides the Hub. It doesn’t encrypt what’s on the phone.",
   "I’m the only user so far, so I have no results from other people to share.",
 ];

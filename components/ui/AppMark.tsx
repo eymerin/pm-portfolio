@@ -49,6 +49,15 @@ export default function AppMark({ slug, size = 48 }: { slug: ProjectSlug; size?:
       </span>
     );
   }
+  if (slug === "no-trouble") {
+    return (
+      <span className="inline-flex items-center justify-center rounded-[28%] bg-[#4F46E5] text-white shrink-0" style={{ width: size, height: size }} aria-hidden="true">
+        <svg width={icon} height={icon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+          <path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18" />
+        </svg>
+      </span>
+    );
+  }
   return (
     <span className="inline-flex items-center justify-center rounded-[28%] bg-[#201F29] ring-2 ring-[#BAA7FF] ring-inset shrink-0" style={{ width: size, height: size }} aria-hidden="true">
       <svg width={icon} height={icon} viewBox="0 0 48 48">
