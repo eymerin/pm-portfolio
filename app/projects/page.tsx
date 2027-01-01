@@ -57,10 +57,10 @@ export default function Projects() {
               <div className="flex-1 min-w-60">
                 <h2 className="text-xl font-bold text-site-ink mb-2">Brobot</h2>
                 <p className="text-sm text-site-secondary leading-relaxed max-w-md mb-3">
-                  An AI workout buddy, and what I changed after he told me something that wasn’t true.
+                  A workout buddy who texts you at gym time, answers your excuses and talks you into it.
                 </p>
                 <p className="text-xs text-site-muted max-w-md">
-                  <span className="text-site-emerald font-semibold">PM Signal:</span> Trust in AI products, motivation, notifications.
+                  <span className="text-site-emerald font-semibold">PM Signal:</span> Retention, motivation design, AI product judgment.
                 </p>
               </div>
               <span className="text-sm text-site-muted group-hover:text-site-emerald transition-colors font-medium self-center shrink-0">
