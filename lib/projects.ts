@@ -246,7 +246,7 @@ export const PROJECTS: Project[] = [
       },
       {
         title: "A floor of 10 minutes",
-        body: "He'll happily come down, but never to zero. The habit matters more than the length of any one workout.",
+        body: "He'll happily come down to 10, and he'll take 5 if you say that's all you have. The habit matters more than the length of any one workout.",
         tradeoff: "Flexibility vs. consistency",
       },
       {
@@ -256,14 +256,14 @@ export const PROJECTS: Project[] = [
       },
     ],
     status: {
-      headline: "Working Android build. Case study in progress.",
+      headline: "Built solo and working on Android.",
       points: [
         "Brobot's replies come from Claude, shaped by a wholesome gym-bro personality prompt",
         "Check-ins and reminders are scheduled two weeks ahead, even while the app is closed",
         "Skipped days never lose a routine: the next one moves up only when you finish",
       ],
     },
-    caseStudy: "soon",
+    caseStudy: "/projects/brobot",
     screens: [BB.chat, BB.writes, BB.reminders],
   },
   {
