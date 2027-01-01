@@ -475,7 +475,7 @@ export default function NoTroubleCaseStudy() {
             {[
               {
                 title: "It works on day one",
-                body: "30 workflows and 65 explained errors come built in. An empty builder would have asked a busy team to do the hard part before seeing any value.",
+                body: "31 workflows and 65 explained errors come built in. An empty builder would have asked a busy team to do the hard part before seeing any value.",
                 tradeoff: "Ready now vs. tailored",
               },
               {
@@ -539,7 +539,7 @@ export default function NoTroubleCaseStudy() {
             </div>
             <div className="divide-y divide-site-border">
               {[
-                ["30 guided workflows",              "Across 14 areas, from sign-in and email to slow databases, plus a triage flow for when you don't know where to start."],
+                ["31 guided workflows",              "Across 14 areas, from sign-in and email to slow databases, plus a triage flow for when you don't know where to start."],
                 ["Suggestions from a message",       "Paste what the customer wrote and get the workflows that fit. It runs in the browser."],
                 ["Error library",                    "65 common errors with causes, checks and fixes, each linked to its workflow."],
                 ["Escalation reports",               "Plain text, Markdown or JSON, with the path, checks and notes filled in."],
@@ -603,7 +603,7 @@ export default function NoTroubleCaseStudy() {
               },
               {
                 shift: "The message reader was rebuilt after a fairer test",
-                detail: "The first version used phrases I wrote by hand. It did well on the messages I'd tuned it with and got only 32 of 58 new ones right. Its replacement learned from example messages and put the right workflow first for 82 of 87 it had never seen. AI wrote those messages, so real ones will be harder.",
+                detail: "The first version used phrases I wrote by hand. It did well on the messages I'd tuned it with and got only 32 of 58 new ones right. Its replacement learned from example messages, and now puts the right workflow first for 80 of 87 it has never seen. AI wrote those messages, so real ones will be harder.",
               },
             ].map((item) => (
               <details key={item.shift} className="group bg-site-surface border border-site-border rounded-xl overflow-hidden">

@@ -30,12 +30,13 @@ const MESSAGES: Message[] = [
     id: "slow",
     label: "Slow, then blank",
     text: "Morning! The app is really slow today. The reports page takes about a minute to load and then sometimes it just goes blank.",
-    heading: "Best match",
+    heading: "Could be one of these",
     matches: [
       { area: "Network & Connectivity", name: "Requests timing out or very slow", because: "The reports page takes about a minute to load and then sometimes it just goes blank." },
+      { area: "Performance", name: "App is slow", because: "The app is really slow today." },
       { area: "Browser & Caching", name: "Page blank or not loading", because: "The reports page takes about a minute to load and then sometimes it just goes blank." },
     ],
-    note: "Two things could be true, so it offers both, best first.",
+    note: "More than one thing could be true, so it offers all three, best first.",
   },
   {
     id: "refund",
