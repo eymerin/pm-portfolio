@@ -58,8 +58,8 @@ Accountability buddy, an Android app. Page: `/projects/brobot`. Facts come from 
 ### No Trouble
 Guided troubleshooting for support agents, a live web app. Page: `/projects/no-trouble`. Facts come from the No Trouble repo.
 
-### Not in this format yet
-`/projects/hub`.
+### Hub
+One list of the day from four other apps, an Android and web app. Page: `/projects/hub`. Facts come from the Hub repo.
 
 ## Usage
 
