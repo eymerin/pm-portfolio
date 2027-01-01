@@ -39,7 +39,7 @@ export default function Home() {
           <h1 className="font-display font-bold text-[42px] sm:text-6xl lg:text-[68px] leading-[1.04] tracking-[-0.035em] max-w-[880px]">
             I turn user problems into <span className="text-site-deepaccent">shipped products.</span>
           </h1>
-          <p className="mt-6 text-lg sm:text-xl leading-relaxed text-site-deepsub max-w-[600px]">
+          <p className="mt-6 text-lg sm:text-xl leading-relaxed text-site-ondeep max-w-[600px]">
             Support and ops taught me where users get stuck. Now I find the gap, scope the fix, and build it.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
