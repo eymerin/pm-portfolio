@@ -54,8 +54,8 @@ const MP = {
 };
 const BB = {
   chat: shot("brobot-chat", "Brobot chat: he cheers a tired user on and talks them from 30 minutes down to 15"),
-  writes: shot("brobot-writes", "Brobot writes an Upper body blast routine on request, with home and gym versions ready to save"),
-  reminders: shot("brobot-reminders-v2", "Brobot's evening reminders: supplements marked done at 8:03 PM, then a 10:30 PM bedtime nudge"),
+  writes: shot("brobot-writes-v2", "Brobot writes an Upper body blast routine on request, with home and gym versions ready to save"),
+  reminders: shot("brobot-reminders-v3", "Brobot's evening reminders: supplements marked done at 8:03 PM, then a 10:30 PM bedtime nudge"),
 };
 const UB = {
   funnels: shot("userbase-funnels", "UserBase's Funnels view for a simulated FreshPrep run: the steps of marking a meal eaten and scheduling a meal, under a banner that says the data is simulated", true),

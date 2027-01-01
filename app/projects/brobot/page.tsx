@@ -398,7 +398,7 @@ export default function BrobotCaseStudy() {
               {[
                 { decision: "Bargaining hard, then settling",  metric: "Minutes agreed per check-in",     value: "Gets the most out of a hard day, and keeps the day when the full workout is off the table." },
                 { decision: "Totals that never reset",         metric: "Comeback rate",                   value: "Someone returning after a bad week still has something to add to."               },
-                { decision: "Fact cards locked to a task",     metric: "Notification open rate",          value: "Gives a reason to open the tenth reminder, not just the first."                  },
+                { decision: "One secret trading card a day",   metric: "Tasks finished per day",          value: "Any task could be the one that opens it, so there's a reason to do the next one." },
                 { decision: "Workouts built in chat",          metric: "Time to first workout",           value: "Describe what you want and get a routine, with no setup screen in between."      },
               ].map(row => (
                 <div key={row.decision} className="grid grid-cols-3 gap-3 sm:gap-4 px-4 py-3.5">
@@ -434,9 +434,9 @@ export default function BrobotCaseStudy() {
 
             <DemoSection
               subtitle="Motivation Design"
-              title="Half a fact now, the rest when you're done"
+              title="One card a day. Any task could open it."
               problem="Reminders get ignored because they all say the same thing. Handing out something new with each one would only teach people to wait for the next."
-              insight="The first text starts a strange, true fact, and finishing the workout unlocks the rest. Ignore him and you get the same card again. Acting sooner improves the odds of a rare one, and even a bad week has a chance."
+              insight="Each day has one trading card: a strange, true fact with its own picture of Brobot. One thing on your list opens it, and which one is a secret. Finish everything and it always opens. Miss it and the same card comes back tomorrow."
             >
               <BrobotCardDemo />
             </DemoSection>
@@ -477,7 +477,7 @@ export default function BrobotCaseStudy() {
               },
               {
                 title: "The app decides, the AI talks",
-                body: "The app limits him to one step down per excuse, whatever Claude writes. So a clever argument can't talk him from 30 minutes to 10 in one go. Streaks, card odds and what's up next are fixed the same way.",
+                body: "The app limits him to one step down per excuse, whatever Claude writes. So a clever argument can't talk him from 30 minutes to 10 in one go. Streaks, cards and what's up next are fixed the same way.",
                 tradeoff: "Reliability vs. spontaneity",
               },
               {
@@ -492,7 +492,7 @@ export default function BrobotCaseStudy() {
               },
               {
                 title: "Cards are written ahead of time",
-                body: "All 370 fact cards ship with the app, each with its source. Opening one is instant, works offline and costs nothing. New ones arrive with updates.",
+                body: "All 370 trading cards ship with the app, each with its source and its own picture. Opening one is instant, works offline and costs nothing. New ones arrive with updates.",
                 tradeoff: "Cost vs. endless novelty",
               },
               {
@@ -540,7 +540,7 @@ export default function BrobotCaseStudy() {
                 ["Bargaining and trimmed workouts",       "He opens at 30 and gives up a step at a time, never below ten. The exercises are cut to match."],
                 ["Workout builder, by hand or in chat",   "Home and gym versions, repeat turns, add-ons and backups. Ask Brobot for a routine and he writes one you can save or change."],
                 ["Reminders for anything",                "Set from a screen or by asking him, and checked off in the app or on the widget."],
-                ["Fact cards and achievements",           "370 cards in four rarities, plus achievements with very silly names."],
+                ["Trading cards and achievements",        "370 true facts in four rarities, one a day, plus achievements with very silly names."],
                 ["Home screen widget",                    "Today's workout and reminders, without opening the app."],
                 ["Optional link to my Hub app",           "Shows finished workouts and reminders beside my other apps, if you connect it."],
               ].map(([feature, reason]) => (
@@ -594,6 +594,14 @@ export default function BrobotCaseStudy() {
               {
                 shift: "The routine list became a flexible rotation",
                 detail: "Workouts began as a simple list that took turns. Using it showed that cardio belongs between lifting days, some workouts are extras, and a bad day needs a backup that never joins the order.",
+              },
+              {
+                shift: "The reward became a daily surprise",
+                detail: "At first, each card named the one task that opened it. Once you'd done that task, the rest of the list had nothing riding on it. Now the task is a secret, so every one is worth finishing.",
+              },
+              {
+                shift: "Brobot got a body to match his personality",
+                detail: "He began as a friendly face on a small grey body. Now he's built like a gym machine, and the screen on his chest shows what he's up to: a racing heartbeat when he lifts, a low battery when he's tired.",
               },
               {
                 shift: "Chat changes now come with a receipt",
@@ -751,7 +759,7 @@ export default function BrobotCaseStudy() {
               },
               {
                 title: "A reward can train the wrong habit",
-                body: "A new fact in every reminder would have paid people to ignore him. Tying one card to one task, however many nudges it takes, points the reward at the workout.",
+                body: "A new fact in every reminder would have paid people to ignore him. One card a day, however many nudges go out, and only finishing something opens it.",
               },
               {
                 title: "Use AI where the answer changes, and rules where it can't",

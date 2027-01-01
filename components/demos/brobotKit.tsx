@@ -29,31 +29,60 @@ export const C = {
 
 export const heavy = { fontWeight: 800, letterSpacing: "-0.02em" } as const;
 
-export type Pose = "idle" | "think" | "cheer" | "lift" | "sleepy";
+export type Pose = "idle" | "think" | "cheer" | "lift";
 
-const ARMS: Record<Pose, string> = {
-  idle: "M14 45 L7 50 L7.5 56 M34 45 L41 50 L40.5 56",
-  think: "M14 45 L5 50 L13 54 M34 45 L44 51 L34 42",
-  cheer: "M14 45 L2 34 L-5 12 M34 45 L46 34 L54 11",
-  lift: "M14 45 L4 50 L12 54 M34 45 L43 53 L52 43",
-  sleepy: "M14 45 L9 51 L17 48 M34 45 L39 51 L31 48",
-};
-const HANDS: Record<Pose, [number, number][]> = {
-  idle: [[7.5, 56], [40.5, 56]],
-  think: [[13, 54], [34, 42]],
-  cheer: [[-5, 12], [54, 11]],
-  lift: [[12, 54], [52, 43]],
-  sleepy: [[17, 48], [31, 48]],
+type Pt = [number, number];
+const EDGE = "#5E6675", JOINT = "#474354", JOINT_EDGE = "#24212E", DEEP = "#53487B";
+const casing = { fill: C.steel, stroke: EDGE, strokeWidth: 1.3, strokeLinejoin: "round" } as const;
+const painted = { fill: C.accent, stroke: DEEP, strokeWidth: 1.3, strokeLinejoin: "round" } as const;
+const joint = { fill: JOINT, stroke: JOINT_EDGE, strokeWidth: 1.2, strokeLinejoin: "round" } as const;
+const arc = { stroke: C.accent, strokeWidth: 2, fill: "none", strokeLinecap: "round", strokeLinejoin: "round" } as const;
+
+/** Elbow, then hand. */
+const ARMS: Record<Pose, { l: [Pt, Pt]; r: [Pt, Pt] }> = {
+  idle: { l: [[-5, 59], [-4, 73]], r: [[53, 59], [52, 73]] },
+  think: { l: [[-9, 58], [6, 69]], r: [[53, 61], [33, 43]] },
+  cheer: { l: [[-10, 34], [-8, 11]], r: [[58, 34], [56, 11]] },
+  lift: { l: [[-9, 33], [-6, 8]], r: [[57, 33], [54, 8]] },
 };
 
-export function Robot({ pose = "idle", size = 56 }: { pose?: Pose; size?: number }) {
-  const arc = { stroke: C.accent, strokeWidth: 2, fill: "none", strokeLinecap: "round", strokeLinejoin: "round" } as const;
+/** A casing around a limb, from t0 to t1 of the way along it. */
+function shell([ax, ay]: Pt, [bx, by]: Pt, t0: number, t1: number, w0: number, w1: number) {
+  const long = Math.hypot(bx - ax, by - ay);
+  const ux = (bx - ax) / long, uy = (by - ay) / long;
+  const p = (t: number, w: number) => `${(ax + (bx - ax) * t - uy * w).toFixed(2)} ${(ay + (by - ay) * t + ux * w).toFixed(2)}`;
+  return `M${p(t0, w0)} L${p(t1, w1)} L${p(t1, -w1)} L${p(t0, -w0)} Z`;
+}
+
+function Arm({ s, e, h }: { s: Pt; e: Pt; h: Pt }) {
   return (
-    <svg width={size} height={size * 0.92} viewBox="-14 -8 76 70" aria-hidden="true" style={{ flexShrink: 0, overflow: "visible" }}>
-      <rect x="18" y="55" width="5" height="7" rx="2.5" fill="#8E95A1" />
-      <rect x="25" y="55" width="5" height="7" rx="2.5" fill="#8E95A1" />
-      <rect x="14" y="39" width="20" height="18" rx="6" fill="#B9C0C9" />
-      <path d={ARMS[pose]} fill="none" stroke={C.steel} strokeWidth="4.7" strokeLinecap="round" strokeLinejoin="round" />
+    <>
+      <path d={`M${s} L${e}`} stroke={JOINT_EDGE} strokeWidth="5.6" />
+      <path d={shell(s, e, 0.3, 0.84, 4.6, 4.1)} {...casing} />
+      <circle cx={s[0]} cy={s[1]} r="6.2" {...casing} />
+      <circle cx={s[0]} cy={s[1]} r="2.5" {...joint} />
+      <path d={`M${e} L${h}`} stroke={JOINT_EDGE} strokeWidth="5.6" />
+      <path d={shell(e, h, 0.22, 0.72, 3.9, 5.2)} {...casing} />
+      <path d={shell(e, h, 0.5, 0.6, 4.1, 4.3)} fill={C.accent} />
+      <circle cx={e[0]} cy={e[1]} r="3.5" {...joint} />
+      <circle cx={e[0]} cy={e[1]} r="1.2" fill="#AEB6C1" />
+      <rect x={h[0] - 5} y={h[1] - 4.8} width="10" height="9.6" rx="3.4" {...painted} />
+      <path d={`M${h[0] - 1.7} ${h[1] + 0.6} v3M${h[0] + 1.7} ${h[1] + 0.6} v3`} stroke={DEEP} strokeWidth="1.2" strokeLinecap="round" />
+    </>
+  );
+}
+
+/** His chest screen goes with what he's doing. */
+function ChestScreen({ pose }: { pose: Pose }) {
+  if (pose === "think") return <>{[17.5, 24, 30.5].map((x) => <circle key={x} cx={x} cy="52" r="1.9" fill={C.accent} />)}</>;
+  if (pose === "cheer") return <path d="M24 57.5 C15 51.5 17.5 46 21 46.5 Q23 47 24 49 Q25 47 27 46.5 C30.5 46 33 51.5 24 57.5 Z" fill={C.accent} />;
+  if (pose === "lift") return <path d="M13.5 52 L16 47.5 L19 56.5 L22 47.5 L25 56.5 L28 47.5 L31 56.5 L34.5 50" {...arc} />;
+  return <path d="M13.5 52.5 H19 L21.5 48 L25 56.5 L27.5 52.5 H34.5" {...arc} strokeWidth="1.9" />;
+}
+
+function Head({ pose }: { pose: Pose }) {
+  return (
+    <g transform={pose === "think" ? "rotate(-5 24 40)" : undefined}>
       <line x1="24" y1="4" x2="24" y2="10" stroke="#A19DB0" strokeWidth="2.5" strokeLinecap="round" />
       <circle cx="24" cy="4" r="3" fill="#E2DDFE" />
       <path d="M40 17 L46 13 L45 20 Z M40 19 L47 22 L42 24 Z" fill={C.accent} />
@@ -62,8 +91,6 @@ export function Robot({ pose = "idle", size = 56 }: { pose?: Pose; size?: number
       <rect x="11" y="24" width="26" height="13" rx="6" fill={C.chip} />
       {pose === "cheer" ? (
         <path d="M15.5 30 Q18 27 20.5 30M27.5 30 Q30 27 32.5 30" {...arc} />
-      ) : pose === "sleepy" ? (
-        <path d="M15.3 29 Q18 32 20.7 29M27.3 29 Q30 32 32.7 29" {...arc} />
       ) : pose === "lift" ? (
         <path d="M15.8 27.3 L20.2 29.5 L15.8 31.7M32.2 27.3 L27.8 29.5 L32.2 31.7" {...arc} />
       ) : (
@@ -72,13 +99,64 @@ export function Robot({ pose = "idle", size = 56 }: { pose?: Pose; size?: number
           <circle cx={pose === "think" ? 31.6 : 30} cy={pose === "think" ? 27.8 : 29.5} r="2.6" fill={C.accent} />
         </>
       )}
-      <path d={pose === "cheer" ? "M19 33 Q24 38.5 29 33 Z" : pose === "think" ? "M21.5 34.7 h4" : "M19 34 Q24 37 29 34"} {...arc} strokeWidth="1.8" fill={pose === "cheer" ? C.accent : "none"} />
-      {HANDS[pose].map(([x, y]) => (
-        <circle key={x} cx={x} cy={y} r="4.5" fill={C.accent} />
+      <path
+        d={pose === "cheer" ? "M19 33 Q24 38.5 29 33 Z" : pose === "think" ? "M21.5 34.7 h4" : pose === "lift" ? "M20.5 34.5 h7" : "M19 34 Q24 37 29 34"}
+        {...arc}
+        strokeWidth="1.8"
+        fill={pose === "cheer" ? C.accent : "none"}
+      />
+      <circle cx="11" cy="32" r="2" fill="#E2DDFE" opacity=".7" />
+      <circle cx="37" cy="32" r="2" fill="#E2DDFE" opacity=".7" />
+    </g>
+  );
+}
+
+/** All of him. `size` is his width. */
+export function Robot({ pose = "idle", size = 56 }: { pose?: Pose; size?: number }) {
+  const { l, r } = ARMS[pose];
+  const left = <Arm s={[4, 47]} e={l[0]} h={l[1]} />;
+  const right = <Arm s={[44, 47]} e={r[0]} h={r[1]} />;
+  const front = pose === "lift" || pose === "think";
+  return (
+    <svg width={size} height={size * 1.06} viewBox="-23 -9 94 100" aria-hidden="true" style={{ flexShrink: 0, overflow: "visible" }}>
+      {pose === "lift" && (
+        <>
+          <path d="M-20 7.5 H68" stroke="#9AA1AD" strokeWidth="2.8" strokeLinecap="round" />
+          <rect x="-18.5" y="-4" width="5.5" height="23" rx="2.3" {...painted} />
+          <rect x="61" y="-4" width="5.5" height="23" rx="2.3" {...painted} />
+        </>
+      )}
+      {[16, 32].map((x) => (
+        <g key={x}>
+          <path d={`M${x} 73 V86`} stroke={JOINT_EDGE} strokeWidth="6.5" />
+          <rect x={x - 4.8} y="76.5" width="9.6" height="7" rx="2.4" {...casing} />
+          <path d={`M${x - 6.5} 89 v-2.5 q0 -4 4 -4 h5 q4 0 4 4 v2.5 Z`} {...painted} />
+          <path d={`M${x - 6.3} 88.7 h12.6`} stroke="#F4F2FB" strokeWidth="1.8" />
+        </g>
       ))}
+      <rect x="21.5" y="36" width="5" height="8" {...joint} />
+      <rect x="14.5" y="62.5" width="19" height="3.6" rx="1.8" {...joint} />
+      <rect x="15.5" y="65.5" width="17" height="3.6" rx="1.8" {...joint} />
+      <path d="M12 69 H36 L37 75.5 Q31 79 27 75.5 H21 Q17 79 11 75.5 Z" {...joint} />
+      <rect x="5" y="40" width="38" height="24" rx="8" {...casing} />
+      <rect x="11" y="45" width="26" height="14" rx="4.5" fill={C.chip} stroke={DEEP} strokeWidth="1.3" />
+      <ChestScreen pose={pose} />
+      <path d="M8 60.5 v0M40 60.5 v0" stroke={EDGE} strokeWidth="2.2" strokeLinecap="round" />
+      {!front && left}
+      {!front && right}
+      <Head pose={pose} />
+      {front && left}
+      {front && right}
     </svg>
   );
 }
+
+/** Just his face, for small boxes and the back of a card. */
+export const RobotFace = ({ pose = "idle", size = 40 }: { pose?: Pose; size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true" style={{ flexShrink: 0 }}>
+    <Head pose={pose} />
+  </svg>
+);
 
 function Flame() {
   return (
@@ -117,17 +195,7 @@ export function BrobotHeader({ streak, status }: { streak: number; status: strin
   return (
     <div style={{ flexShrink: 0, display: "flex", alignItems: "center", gap: 11, padding: "12px 16px", background: C.bar, borderBottom: `1px solid ${C.line}` }}>
       <span style={{ width: 46, height: 46, borderRadius: 15, border: `2px solid ${C.accent}`, background: C.chip, display: "flex", alignItems: "center", justifyContent: "center" }}>
-        <svg width="32" height="32" viewBox="4 0 42 42" aria-hidden="true">
-          <line x1="24" y1="4" x2="24" y2="10" stroke="#A19DB0" strokeWidth="2.5" />
-          <circle cx="24" cy="4" r="3" fill="#E2DDFE" />
-          <path d="M40 17 L46 13 L45 20 Z" fill={C.accent} />
-          <rect x="8" y="10" width="32" height="30" rx="10" fill={C.steel} />
-          <rect x="7" y="15" width="34" height="7" rx="3" fill={C.accent} />
-          <rect x="11" y="24" width="26" height="13" rx="6" fill={C.chip} />
-          <circle cx="18" cy="29.5" r="2.6" fill={C.accent} />
-          <circle cx="30" cy="29.5" r="2.6" fill={C.accent} />
-          <path d="M19 34 Q24 37 29 34" stroke={C.accent} strokeWidth="1.8" fill="none" strokeLinecap="round" />
-        </svg>
+        <RobotFace size={36} />
       </span>
       <span style={{ flex: 1, minWidth: 0 }}>
         <span style={{ display: "block", fontSize: 20, lineHeight: 1.15, ...heavy }}>Brobot</span>
