@@ -16,6 +16,9 @@ module.exports = {
       fontFamily: {
         sans: ["var(--font-inter-tight)", "system-ui", "sans-serif"],
         display: ["var(--font-inter-tight)", "system-ui", "sans-serif"],
+        // The Brobot app's fonts, loaded by its demos (components/demos/brobotKit.tsx)
+        bro: ["var(--font-bro)", "system-ui", "sans-serif"],
+        "bro-display": ["var(--font-bro-display)", "var(--font-bro)", "sans-serif"],
       },
       colors: {
         // FreshPrep app palette for the case study demos: the app's own colors, light and dark
@@ -26,6 +29,14 @@ module.exports = {
           raised:  v('fpa-raised'),
           accent:  v('fpa-accent'),
           muted:   v('fpa-muted'),
+        },
+        // Brobot app palette for the case study demos (brobot: tailwind.config.js and src/index.css, violet). The app is dark-only.
+        bro: {
+          ink: "#100F16", bar: "#16151D", line: "#25232F", bubble: "#25232F", chip: "#1B1A23", "chip-line": "#3A3747", field: "#2E2C3A",
+          muted: "#918DA0", soft: "#A19DB0", text: "#F2F4F5", "on-accent": "#10120E", danger: "#F87171", secondary: "#B5B2BC",
+          accent: "#BAA7FF", "accent-tint": "#1B1525", "accent-border": "#3C2E69", "accent-container": "#33255B", "on-accent-container": "#E2DDFE",
+          tertiary: "#E2DDFE", "tertiary-tint": "#291F43", "tertiary-border": "#473876",
+          flame: "#FFB020", "flame-core": "#FFE08A", "flame-text": "#FFCB66", "flame-bg": "#2A2110", "flame-border": "#5A4214",
         },
         // Site palette: light by default, dark when the visitor prefers it
         site: {

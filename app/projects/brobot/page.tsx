@@ -418,8 +418,8 @@ export default function BrobotCaseStudy() {
           <Label>Interactive Demos</Label>
           <SectionHeading>Interactive demos of the highest-leverage product decisions behind Brobot.</SectionHeading>
           <div className="space-y-1 text-sm text-site-muted mb-12 max-w-xl">
-            <p>Each one follows the real app&apos;s rules, on sample data.</p>
-            <p>The replies here are scripted, so nothing you tap goes to an AI. In the app, Claude writes them.</p>
+            <p>Each one is the real app&apos;s screen and rules, on sample data.</p>
+            <p>The replies here are scripted, so nothing you tap or type goes to an AI. In the app, Claude writes them.</p>
           </div>
 
           <div className="space-y-24">

@@ -1,109 +1,96 @@
 "use client";
 import { useState } from "react";
-import { Big, BrobotHeader, C, Feed, heavy, Mine, Phone, Reply, Robot, Say, Typing, useLater } from "./brobotKit";
+import { ChatHeader, Composer, Feed, Outside, Phone, RoutineTicket, ROUTINES, Starter, Starters, useLater, type Line } from "./brobotKit";
 
 // How he treats missed days (brobot: stageFor in src/lib/trends.ts and the check-in lines in notifications.ts):
 // two misses in a row changes his tone, four changes it again, and once you answer he stops counting.
 // The total of finished workouts never goes down.
 
 const WINS = 23;
+const START = 16 * 60 + 45;
 const CASES = [
   { missed: 0, label: "None", streak: 4, hello: "Yo, it's 4:45. **Leg day today, bro.** Home or gym?" },
   { missed: 2, label: "2 in a row", streak: 0, hello: "2 days off, dude, no guilt. What matters is the next one. Every day is a new shot. **Leg day today,** let's go." },
   { missed: 5, label: "5 in a row", streak: 0, hello: "Hey dude, 5 days. Don't beat yourself up. Your wins never reset, so let's add one. New week, clean slate. **Leg day today?**" },
 ];
-
-type Line = { mine?: boolean; text: string };
+const hello = (i: number): Line[] => [{ from: "him", at: START, text: CASES[i].hello }];
 
 export default function BrobotComebackDemo() {
   const [pick, setPick] = useState(2);
-  const [lines, setLines] = useState<Line[]>([{ text: CASES[2].hello }]);
+  const [lines, setLines] = useState<Line[]>(hello(2));
   const [step, setStep] = useState<"hello" | "back" | "done">("hello");
+  const [minutes, setMinutes] = useState(30);
   const [typing, setTyping] = useState(false);
   const later = useLater();
   const c = CASES[pick];
+  const streak = c.streak + (step === "done" ? 1 : 0);
 
   function choose(i: number) {
-    setPick(i);
-    setLines([{ text: CASES[i].hello }]);
-    setStep("hello");
-    setTyping(false);
     later(() => {}, 0);
+    setPick(i);
+    setLines(hello(i));
+    setStep("hello");
+    setMinutes(30);
+    setTyping(false);
   }
 
-  function say(mine: string, text: string, then: "back" | "done") {
-    setLines((l) => [...l, { mine: true, text: mine }]);
+  function say(mine: string, text: string, mins: number) {
+    setLines((l) => [...l, { from: "me", text: mine }]);
     setTyping(true);
     later(() => {
       setTyping(false);
-      setLines((l) => [...l, { text }]);
-      setStep(then);
+      setLines((l) => [...l, { from: "him", at: START + l.filter((x) => x.from === "me").length, text }, { from: "card", id: `${mins}` }]);
+      setMinutes(mins);
+      setStep("back");
     });
   }
 
-  const wins = WINS + (step === "done" ? 1 : 0);
-  const streak = c.streak + (step === "done" ? 1 : 0);
-  const squares = [...Array<boolean>(5 - c.missed).fill(true), ...Array<boolean>(c.missed).fill(false)];
+  const here = (mine: string) => say(mine, c.missed > 2 ? `**THERE you are.** ${WINS} workouts in the bank and room for one more. Legs, thirty minutes.` : "**LET'S GO.** Legs, thirty minutes. Here's your ticket.", 30);
+  const ten = (mine: string) => say(mine, "**Ten it is.** Ten minutes still goes on the board, my guy.", 10);
+
+  function finish(mine = "Done!") {
+    setStep("done");
+    setLines((l) => [...l, { from: "me", text: mine }, { from: "sticker", ...(c.missed ? { pose: "wave" as const, words: "YOU'RE BACK!" } : { pose: "streak" as const, words: "5 IN A ROW" }) }, { from: "streak", count: c.streak + 1 }]);
+    setTyping(true);
+    later(() => {
+      setTyping(false);
+      setLines((l) => [...l, { from: "him", at: START + 2 + minutes, text: `That's **${WINS + 1} in the bank,** bro. ${minutes === 30 ? "The full thirty, too." : "Ten minutes, and it's on the board."} Same time tomorrow.` }]);
+    }, 1100);
+  }
+
+  function send(text: string) {
+    const t = text.toLowerCase();
+    if (step === "hello") return here(text);
+    if (/\b(done|did|finished|crushed)\b/.test(t)) return finish(text);
+    ten(text);
+  }
+
+  const lastTicket = lines.findLastIndex((l) => l.from === "card");
 
   return (
     <Phone
       label="Demo: come back after missed days"
-      header={<BrobotHeader streak={streak} status="Ready to get after it" />}
-      footer={
-        step === "hello" ? (
-          <div role="group" aria-label="Your reply" style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-            <Reply
-              disabled={typing}
-              onClick={() => say("Hey. I'm here.", c.missed > 2 ? `**THERE you are.** ${WINS} workouts in the bank and room for one more. Legs, thirty minutes. You in?` : "**Let's go.** Legs, thirty minutes. You in?", "back")}
-            >
-              Hey. I&apos;m here.
-            </Reply>
+      before={
+        <>
+          <p id="bbd-missed" className="mb-2 text-sm font-semibold text-site-ink">Workouts missed before today</p>
+          <div role="group" aria-labelledby="bbd-missed" className="flex gap-2">
+            {CASES.map((x, i) => <Outside key={x.label} pressed={pick === i} onClick={() => choose(i)}>{x.label}</Outside>)}
           </div>
-        ) : step === "back" ? (
-          <div style={{ display: "grid", gap: 8 }}>
-            <Big disabled={typing} onClick={() => say("Did ten minutes.", "Ten minutes, and it's on the board. **That's the one that counts,** bro. Same time tomorrow.", "done")}>Do ten minutes</Big>
-            <Big quiet disabled={typing} onClick={() => say("Did all thirty!", "**ALL THIRTY.** I'm telling everyone. Same time tomorrow, my guy.", "done")}>Do all thirty</Big>
-          </div>
-        ) : (
-          <Big quiet onClick={() => choose((pick + 1) % CASES.length)}>Try a different week</Big>
-        )
+        </>
       }
     >
-      <div style={{ flexShrink: 0, padding: "12px 14px", borderBottom: `1px solid ${C.line}` }}>
-        <p id="bbd-missed" style={{ fontSize: 13, fontWeight: 700, color: C.soft, marginBottom: 8 }}>Workouts missed before today</p>
-        <div role="group" aria-labelledby="bbd-missed" style={{ display: "flex", gap: 8 }}>
-          {CASES.map((x, i) => (
-            <button
-              key={x.label}
-              type="button"
-              className="bbd-btn"
-              aria-pressed={pick === i}
-              onClick={() => choose(i)}
-              style={{ flex: 1, minHeight: 44, borderRadius: 13, fontSize: 14, fontWeight: 700, cursor: "pointer", border: `1.5px solid ${pick === i ? C.accent : C.field}`, background: pick === i ? C.mine : "transparent", color: pick === i ? C.onMine : C.soft }}
-            >
-              {x.label}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <Feed count={lines.length + (typing ? 1 : 0)}>
-        <div style={{ flexShrink: 0, border: `1.5px solid ${C.field}`, background: C.chip, borderRadius: 22, padding: 16, display: "flex", alignItems: "center", gap: 14 }}>
-          <div style={{ flex: 1 }}>
-            <p aria-live="polite" style={{ fontSize: 34, lineHeight: 1, color: C.accent, ...heavy }}>{wins}</p>
-            <p style={{ fontSize: 13, color: C.soft, marginTop: 4 }}>workouts finished. This never resets.</p>
-            <div role="img" aria-label={`Last five check-ins: ${5 - c.missed} done, ${c.missed} missed. Today: ${step === "done" ? "done" : "open"}`} style={{ display: "flex", gap: 6, marginTop: 12 }}>
-              {squares.map((done, i) => (
-                <span key={i} style={{ width: 22, height: 22, borderRadius: 7, background: done ? C.accent : "transparent", border: `1.5px solid ${done ? C.accent : "#4A4659"}` }} />
-              ))}
-              <span style={{ width: 22, height: 22, borderRadius: 7, background: step === "done" ? C.flame : "transparent", border: `2px ${step === "done" ? "solid" : "dashed"} ${C.flame}`, transition: "background .3s" }} />
-            </div>
-          </div>
-          <Robot pose={step === "done" ? "cheer" : step === "back" ? "lift" : "idle"} size={74} />
-        </div>
-        {lines.map((l, i) => (l.mine ? <Mine key={i}>{l.text}</Mine> : <Say key={`${pick}-${i}`}>{l.text}</Say>))}
-        {typing && <Typing />}
+      <ChatHeader streak={streak} typing={typing} celebrating={step === "done" && !typing} />
+      <Feed
+        key={pick}
+        start={START}
+        lines={lines}
+        typing={typing}
+        card={(id, i) => <RoutineTicket routine={ROUTINES[2]} minutes={Number(id)} spot="3 of 4 in your rotation" state={i !== lastTicket ? "closed" : step === "done" ? "done" : "open"} onDone={() => !typing && finish()} />}
+      >
+        {step === "hello" && <Starters><Starter onClick={() => here("Hey. I'm here.")}>Hey. I&apos;m here.</Starter></Starters>}
+        {step === "back" && minutes === 30 && <Starters><Starter onClick={() => ten("I've only got ten in me.")}>I&apos;ve only got ten in me</Starter></Starters>}
       </Feed>
+      <Composer onSend={step === "done" ? undefined : send} busy={typing} />
     </Phone>
   );
 }
