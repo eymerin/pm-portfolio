@@ -63,9 +63,9 @@ const UB = {
   overview: shot("userbase-overview", "UserBase's Overview: simulated users, return rates and daily active users for a FreshPrep run, under a banner that says the data is simulated", true),
 };
 const HB = {
-  today: shot("hub-today-v2", "The Hub's Today screen with sample data: Push day from Brobot is next, above calories left, a FreshPrep dinner, a habit and MakePerfect practice in one list"),
-  habits: shot("hub-habits-v2", "The Hub's Habits screen with sample data: two habits with their last 7 days as dots, and a Brobot reminder below them"),
-  progress: shot("hub-progress-v2", "The Hub's Progress screen with sample data: workouts, practice sessions and meals eaten this week against each app's own targets"),
+  today: shot("hub-today-v3", "The Hub's Today screen with sample data: Push day from Brobot is next, above calories left, a FreshPrep dinner, a habit and MakePerfect practice in one list"),
+  habits: shot("hub-habits-v3", "The Hub's Habits screen with sample data: two habits with their last 7 days as dots, and a Brobot reminder below them"),
+  progress: shot("hub-progress-v3", "The Hub's Progress screen with sample data: workouts, practice sessions and meals eaten this week against each app's own targets"),
 };
 const NT = {
   message: shot("no-trouble-message", "No Trouble with a made-up customer email pasted in: it suggests the Emails going to spam workflow and quotes the sentence about junk folders"),

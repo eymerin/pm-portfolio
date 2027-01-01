@@ -59,15 +59,12 @@ const MARKS: Record<ProjectSlug, { viewBox: string; art: ReactNode }> = {
     art: (
       <>
         <rect x="18" y="18" width="72" height="72" fill="#0F1E30" />
-        {/* The app's own header outlines the mark too, so it shows on navy. */}
-        <rect x="19" y="19" width="70" height="70" rx="19.2" fill="none" stroke="#70B8FF" strokeWidth="2" />
         <path d="M54 54L38 38M54 54L70 38M54 54L38 70M54 54L70 70" stroke="#70B8FF" strokeWidth="3.5" strokeLinecap="round" />
-        <g fill="#EDEEF0">
-          <circle cx="38" cy="38" r="6" />
-          <circle cx="70" cy="38" r="6" />
-          <circle cx="38" cy="70" r="6" />
-          <circle cx="70" cy="70" r="6" />
-        </g>
+        {/* One dot for each app: Brobot, FreshPrep, Recipe Swipe and MakePerfect. */}
+        <circle cx="38" cy="38" r="6" fill="#BAA7FF" />
+        <circle cx="70" cy="38" r="6" fill="#3DD68C" />
+        <circle cx="38" cy="70" r="6" fill="#FFA057" />
+        <circle cx="70" cy="70" r="6" fill="#EE2E24" />
         <circle cx="54" cy="54" r="10" fill="#70B8FF" />
       </>
     ),
