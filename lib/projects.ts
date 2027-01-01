@@ -206,9 +206,9 @@ export const PROJECTS: Project[] = [
     slug: "brobot",
     name: "Brobot",
     color: "bb",
-    tagline: "Your endlessly optimistic accountability buddy.",
+    tagline: "Always in your corner. Hard to talk down.",
     summary:
-      "Brobot texts you at gym time, cheers you past every excuse, and writes your workouts for you. He'll also remind you to take your supplements and get to bed on time, because Brobot cares about your self-care.",
+      "Brobot texts you at gym time, cheers for your best, and bargains hard to help you reach it. He's happy to help any time: he writes your workouts, and reminds you to take your supplements and get to bed on time.",
     tags: ["Android", "AI product", "Accountability"],
     meta: [
       { label: "Role", value: "Solo: product, personality design, build" },
@@ -220,11 +220,11 @@ export const PROJECTS: Project[] = [
       body:
         "Reminders are easy to swipe away, and \"I'm tired\" ends the day. Workouts, sleep and supplements all slip the same way: nobody's in your corner when it counts.",
     },
-    insight: "People show up for a friend who believes in them, so Brobot cheers instead of nags.",
+    insight: "People do more for a friend who believes they can, so Brobot always asks for your best and is always glad to help.",
     steps: [
       {
-        title: "He checks in and hypes you up",
-        body: "A text lands at gym time. Every excuse gets a cheerful answer and a smaller offer: 30, 20, 15, then 10 minutes. Never zero.",
+        title: "He checks in and drives a hard bargain",
+        body: "A text lands at gym time, and he opens at the full 30 minutes. When you waver, he makes a real case for you before each step down: 20, 15, then 10.",
         screen: BB.chat,
       },
       {
@@ -240,13 +240,13 @@ export const PROJECTS: Project[] = [
     ],
     decisions: [
       {
-        title: "A buddy, not a drill sergeant",
-        body: "Brobot is relentlessly wholesome. Encouragement keeps people coming back. Guilt gets the notifications muted.",
+        title: "Tough, but on your side",
+        body: "Brobot pushes because he thinks you can do it. He argues with the excuse and never insults the person. Guilt gets the notifications muted.",
         tradeoff: "Warmth vs. pressure",
       },
       {
         title: "A floor of 10 minutes",
-        body: "He'll happily come down to 10, and he'll take 5 if you say that's all you have. The habit matters more than the length of any one workout.",
+        body: "Ten is the lowest he'll offer, because he thinks you have at least that in you. If 5 is truly all you have, he's all in on 5. Showing up counts.",
         tradeoff: "Flexibility vs. consistency",
       },
       {

@@ -4,6 +4,7 @@ import { BrobotHeader, Big, C, Feed, heavy, Mine, Phone, Pill, Reply, Robot, Say
 
 // Follows the app's own rules (brobot: src/lib/effort.ts and trimExercises in routines.ts): a complaint gets one
 // real push, then drops one step; asking for a length gets a yes straight away; ten minutes is his lowest offer.
+// Once you're in on a shorter one, he tries once to win the next step back up.
 // The replies are written for this demo. The app's come from Claude.
 
 const LADDER = [30, 20, 15, 10];
@@ -39,14 +40,14 @@ type Stage = "talking" | "ticket" | "done" | "rest";
 
 const OPEN: Line = { from: "him", text: "Yo, it's 4:45. **Push day, bro.** Thirty minutes. You in?" };
 const PUSHBACK: Record<number, string> = {
-  30: "Long day, I hear you. But you always walk out of there feeling better than you walked in. Thirty?",
-  20: "Twenty's just a warm-up with ambition, my guy. Shoes on, decide after the first set?",
-  15: "You've got four in a row going. Fifteen keeps it alive. What do you say?",
+  30: "Long day, I hear you. But **I know what you've got in there,** and it's more than you think. You always walk out feeling better. Thirty?",
+  20: "I hear you, and I still think you've got twenty, my guy. Shoes on, one set, and I'm right here with you. Twenty?",
+  15: "Four in a row, bro. **You** did that, on days that felt just like this one. Don't sell yourself short now. Fifteen.",
 };
 const OFFER: Record<number, string> = {
-  20: "All right, **twenty.** Same workout, fewer sets. Deal?",
-  15: "Okay, fifteen. That's two songs and a snack break. In?",
-  10: "**Ten.** Ten minutes and today's a win. That's all I'm asking, dude.",
+  20: "You drive a hard bargain. **Twenty.** I'll trim it so every set counts. Deal?",
+  15: "Okay, **fifteen.** I've got you. That's two songs and a snack break. In?",
+  10: "**Ten.** Ten good minutes and today's a win, dude. I'll make it easy to start.",
 };
 
 export default function BrobotBargainDemo() {
@@ -54,6 +55,7 @@ export default function BrobotBargainDemo() {
   const [stage, setStage] = useState<Stage>("talking");
   const [offer, setOffer] = useState(30);
   const [pushed, setPushed] = useState(false);
+  const [raised, setRaised] = useState(false);
   const [typing, setTyping] = useState(false);
   const later = useLater();
 
@@ -68,7 +70,7 @@ export default function BrobotBargainDemo() {
   }
 
   function balk() {
-    if (offer === 10) return answer("I really don't feel like it.", [{ from: "him", text: "I know. And ten's still the number, homie, because ten still counts. First set's the worst one." }]);
+    if (offer === 10) return answer("I really don't feel like it.", [{ from: "him", text: "I know. And ten's still the number, homie. I've seen you do way more, and I'm with you the whole way." }]);
     if (!pushed) return answer("Ugh, I'm wiped.", [{ from: "him", text: PUSHBACK[offer] }], () => setPushed(true));
     const next = LADDER[LADDER.indexOf(offer) + 1];
     answer(next === 10 ? "Still not feeling it." : "That's too much today.", [{ from: "him", text: OFFER[next] }], () => {
@@ -83,8 +85,15 @@ export default function BrobotBargainDemo() {
       setStage("ticket");
     });
 
+  /** The next step back up, offered once. */
+  const up = stage === "ticket" && !raised && offer < 30 ? (offer === 5 ? 10 : LADDER[LADDER.indexOf(offer) - 1]) : null;
+  function raise(minutes: number) {
+    setRaised(true);
+    commit(`Okay, let's do ${minutes}.`, minutes, `**THERE it is.** I knew you had ${minutes} in you. New ticket, let's go.`);
+  }
+
   function finish() {
-    answer("Done!", [{ from: "him", text: "**CRUSHED.** You said you were tired and then you did it anyway, bro." }, { from: "win", minutes: offer }], () => setStage("done"));
+    answer("Done!", [{ from: "him", text: "**CRUSHED.** I knew you had it in you, bro. Tomorrow-you says thanks." }, { from: "win", minutes: offer }], () => setStage("done"));
   }
 
   function reset() {
@@ -92,6 +101,7 @@ export default function BrobotBargainDemo() {
     setStage("talking");
     setOffer(30);
     setPushed(false);
+    setRaised(false);
   }
 
   return (
@@ -101,14 +111,17 @@ export default function BrobotBargainDemo() {
       footer={
         stage === "talking" ? (
           <div role="group" aria-label="Your reply" style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-            <Reply disabled={typing} onClick={() => commit("Okay, I'm in.", offer, offer === 30 ? "**LET'S GO.** The full thirty. Here's your ticket." : `**LET'S GO.** ${offer} it is. I trimmed it so it fits.`)}>I&apos;m in</Reply>
+            <Reply disabled={typing} onClick={() => commit("Okay, I'm in.", offer, offer === 30 ? "**LET'S GO.** The full thirty. Here's your ticket." : `**LET'S GO.** ${offer} it is. And if that first set feels good, I'm asking for ${LADDER[LADDER.indexOf(offer) - 1]}.`)}>I&apos;m in</Reply>
             <Reply disabled={typing} onClick={balk}>{offer === 30 && !pushed ? "Ugh, I'm wiped" : "Not feeling it"}</Reply>
-            {offer > 15 && <Reply disabled={typing} onClick={() => commit("Can we do 15?", 15, "Fifteen? **Done.** Counts the same as thirty.")}>Can we do 15?</Reply>}
-            <Reply disabled={typing} onClick={() => commit("I've only got 5 minutes.", 5, "Five minutes on a day like this? **That's a win,** my guy.")}>I only have 5 minutes</Reply>
+            {offer > 15 && <Reply disabled={typing} onClick={() => commit("Can we do 15?", 15, "Fifteen? **Done.** You showed up with a plan. Start there, and if it feels good, give me twenty.")}>Can we do 15?</Reply>}
+            <Reply disabled={typing} onClick={() => commit("I've only got 5 minutes.", 5, "Five minutes on a day like this? **That's a win,** my guy. Go get it. Ten if you catch fire.")}>I only have 5 minutes</Reply>
             <Reply disabled={typing} onClick={() => answer("I'm sick today.", [{ from: "him", text: "Then rest, for real. Rest is part of the grind, my guy. Your streak's safe." }], () => setStage("rest"))}>I&apos;m sick</Reply>
           </div>
         ) : stage === "ticket" ? (
-          <Big disabled={typing} onClick={finish}>Done!</Big>
+          <div style={{ display: "grid", gap: 8 }}>
+            <Big disabled={typing} onClick={finish}>Done!</Big>
+            {up && <Reply disabled={typing} onClick={() => raise(up)}>{`Okay, let's do ${up}`}</Reply>}
+          </div>
         ) : (
           <Big quiet onClick={reset}>Try another answer</Big>
         )

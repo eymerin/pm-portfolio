@@ -9,7 +9,7 @@ import BrobotRotationDemo from "@/components/demos/BrobotRotationDemo";
 
 export const metadata: Metadata = {
   title: "Brobot Case Study | Garrett Young",
-  description: "A PM case study: Brobot, an accountability buddy that texts you at workout time and talks you into it.",
+  description: "A PM case study: Brobot, a workout buddy who believes you can do more than you think, and bargains hard to prove it.",
 };
 
 // Same sections, in the same order, as FreshPrep and MakePerfect. See docs/case-studies/README.md.
@@ -103,10 +103,10 @@ export default function BrobotCaseStudy() {
           </div>
 
           <p className="text-lg sm:text-xl leading-relaxed max-w-2xl mb-3">
-            A relentlessly optimistic workout buddy for people who already have a plan and don&apos;t feel like doing it. He texts you at gym time and talks you into it.
+            The friend who&apos;s always in your corner and always happy to help. Brobot texts you at gym time, cheers for your best, and bargains hard to help you get there.
           </p>
           <p className="font-display font-semibold text-lg sm:text-xl leading-snug text-site-deepaccent max-w-2xl mb-2">
-            Showing up today helps you tomorrow. Brobot is built for the moment you&apos;re about to skip.
+            He&apos;s tough to talk down because he believes in you. Showing up today helps you tomorrow.
           </p>
           <p className="text-[15px] text-site-deepsub max-w-xl">
             Built solo. Working Android app, with replies written by Claude.
@@ -210,7 +210,7 @@ export default function BrobotCaseStudy() {
               ))}
               <div className="px-4 py-3 flex flex-col sm:flex-row sm:gap-4 bg-site-accent/5">
                 <p className="text-sm font-semibold text-site-accent sm:w-56 sm:shrink-0 mb-0.5 sm:mb-0">Brobot</p>
-                <p className="text-sm text-site-secondary">Texts first, answers your excuse, and bargains down to something you&apos;ll do. Then he hands you that workout, already cut to fit.</p>
+                <p className="text-sm text-site-secondary">Texts first and is glad to help any time you text him. He goes to bat for your best effort, then hands you a workout that fits the day, ready to start.</p>
               </div>
             </div>
           </div>
@@ -306,10 +306,10 @@ export default function BrobotCaseStudy() {
           <div className="bg-site-tint rounded-2xl px-5 sm:px-7 py-9 mb-8 border border-site-accent/20">
             <p className="text-xs text-site-muted uppercase tracking-widest font-medium mb-4">The realization that shaped every design decision</p>
             <h2 className="text-2xl font-bold text-site-ink leading-snug mb-4">
-              &ldquo;Ten minutes beats zero, and zero is the real competitor.&rdquo;
+              &ldquo;You usually have more in you than you think at 4:45.&rdquo;
             </h2>
             <p className="text-sm text-site-secondary max-w-xl leading-relaxed">
-              Brobot isn&apos;t up against a better workout app. He&apos;s up against the couch. Once that was clear, the job changed from delivering the best session to finding the one you&apos;ll agree to today. That&apos;s why he bargains, and why ten minutes counts the same as thirty.
+              A tired person makes a low first offer. A good friend knows you can do more, and says so. So Brobot speaks up for the version of you who wanted this: he starts with the full workout, gives ground slowly, and helps you do the most you can today. If that&apos;s ten minutes, he&apos;s thrilled with ten.
             </p>
           </div>
 
@@ -331,8 +331,8 @@ export default function BrobotCaseStudy() {
                 body: "The app opens with a text from Brobot at your check-in time. You only have to reply, and even an excuse is a reply.",
               },
               {
-                title: "The plan bends, the day counts",
-                body: "Thirty minutes becomes 20, 15 or 10, and the workout is cut to match. The streak treats them all the same.",
+                title: "He goes to bat for your best",
+                body: "Every day opens at the full 30, even after a bad week. When you waver, he reminds you what you can do before he offers a step down.",
               },
               {
                 title: "Every nudge points at one thing",
@@ -359,7 +359,7 @@ export default function BrobotCaseStudy() {
           </p>
 
           <p className="text-site-muted leading-relaxed mb-8 max-w-2xl">
-            That makes the comeback rate the number to design for: of the people who miss a check-in, how many finish a workout within the next seven days? Brobot aims his kindest words, his shortest workouts and his best surprises at that week.
+            That makes the comeback rate the number to design for: of the people who miss a check-in, how many finish a workout within the next seven days? Brobot aims his kindest words and his best surprises at that week, and still asks for the full workout, because he thinks you can do it.
           </p>
 
           {/* Visual 1 — Modeled Impact */}
@@ -396,7 +396,7 @@ export default function BrobotCaseStudy() {
             </div>
             <div className="divide-y divide-site-border">
               {[
-                { decision: "Bargaining down to ten minutes",  metric: "Check-ins that end in a workout", value: "Turns a skipped day into a kept one, and a kept day is what brings people back." },
+                { decision: "Bargaining hard, then settling",  metric: "Minutes agreed per check-in",     value: "Gets the most out of a hard day, and keeps the day when the full workout is off the table." },
                 { decision: "Totals that never reset",         metric: "Comeback rate",                   value: "Someone returning after a bad week still has something to add to."               },
                 { decision: "Fact cards locked to a task",     metric: "Notification open rate",          value: "Gives a reason to open the tenth reminder, not just the first."                  },
                 { decision: "Workouts built in chat",          metric: "Time to first workout",           value: "Describe what you want and get a routine, with no setup screen in between."      },
@@ -427,7 +427,7 @@ export default function BrobotCaseStudy() {
               subtitle="Conversation Design"
               title="Talk your way out of it. Try."
               problem="When someone says they're too tired, most apps have two answers: do the whole workout or skip it. So people skip it."
-              insight="One excuse gets one real push. After that he comes down a step at a time, from 30 minutes to 10, and the workout is cut to match. Ask for less and he says yes right away. Say you're sick and he tells you to rest."
+              insight="He opens at 30 and makes the case for you before every step down: 20, then 15, then 10. Whatever you land on, he's glad to help, builds the workout to fit, and cheers you on to a little more. If you're sick, he tells you to rest."
             >
               <BrobotBargainDemo />
             </DemoSection>
@@ -471,13 +471,13 @@ export default function BrobotCaseStudy() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
             {[
               {
-                title: "He never offers less than ten",
-                body: "Ten minutes is short enough to say yes to and long enough to feel like a workout. If five is truly all you have, you can ask for it and the day counts. He just won't suggest it.",
-                tradeoff: "Consistency vs. intensity",
+                title: "He doesn't give up on you easily",
+                body: "He makes a real case for you before each step down, and ten minutes is his lowest offer. Giving in faster would get more yeses and less effort. If five is truly all you have, just say so and he's all in on five.",
+                tradeoff: "Effort vs. an easy yes",
               },
               {
                 title: "The app decides, the AI talks",
-                body: "How far he can come down, what's up next, streaks and card odds are all set by rules in the app. Claude writes the words around them, so a good argument can't talk him into bending the rules.",
+                body: "The app limits him to one step down per excuse, whatever Claude writes. So a clever argument can't talk him from 30 minutes to 10 in one go. Streaks, card odds and what's up next are fixed the same way.",
                 tradeoff: "Reliability vs. spontaneity",
               },
               {
@@ -486,8 +486,8 @@ export default function BrobotCaseStudy() {
                 tradeoff: "Character vs. customization",
               },
               {
-                title: "Kindness is a rule, not a mood",
-                body: "No guilt, no sarcasm, no lectures about missed days. A real reason, like being sick, ends the conversation and keeps the streak.",
+                title: "Tough on the excuse, kind to the person",
+                body: "He takes on “I'm tired,” never you, and he's happy to help whatever you bring him. No guilt, no sarcasm, no lectures. He pushes because he thinks you can do it, and a real reason, like being sick, ends the bargaining and keeps the streak.",
                 tradeoff: "Warmth vs. pressure",
               },
               {
@@ -537,7 +537,7 @@ export default function BrobotCaseStudy() {
             <div className="divide-y divide-site-border">
               {[
                 ["Check-ins that start the conversation", "A time for each day of the week, up to two follow-ups and a last call. They're set ahead on the phone, so they arrive with the app closed."],
-                ["Bargaining and trimmed workouts",       "Thirty minutes down to ten, with the exercises cut to fit the time and place."],
+                ["Bargaining and trimmed workouts",       "He opens at 30 and gives up a step at a time, never below ten. The exercises are cut to match."],
                 ["Workout builder, by hand or in chat",   "Home and gym versions, repeat turns, add-ons and backups. Ask Brobot for a routine and he writes one you can save or change."],
                 ["Reminders for anything",                "Set from a screen or by asking him, and checked off in the app or on the widget."],
                 ["Fact cards and achievements",           "370 cards in four rarities, plus achievements with very silly names."],
@@ -588,8 +588,8 @@ export default function BrobotCaseStudy() {
           <div className="space-y-2">
             {[
               {
-                shift: "Asking for a shorter workout became an instant yes",
-                detail: "At first he bargained with everyone the same way, even someone who asked for 15 minutes outright. That person had already decided to show up. Now he only bargains with excuses.",
+                shift: "He learned who to bargain with",
+                detail: "At first he argued with everyone, even someone who came with a plan: “I have 15 minutes, let's go.” That person had already decided to show up. Now he takes the 15 and pushes them to finish the rest, and saves the hard bargaining for excuses.",
               },
               {
                 shift: "The routine list became a flexible rotation",
@@ -630,7 +630,7 @@ export default function BrobotCaseStudy() {
             I&apos;m the main user so far, so there are no results to report yet. These are the numbers that would tell me whether Brobot works for anyone else.
           </p>
           <p className="text-site-muted leading-relaxed mb-8 max-w-2xl">
-            The hypothesis: people who can bargain their way to a shorter workout will skip fewer days, and will come back sooner after the ones they do skip.
+            The hypothesis: people with someone arguing for their best effort will do more on hard days, skip fewer of them, and come back sooner after the ones they miss.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
@@ -645,7 +645,7 @@ export default function BrobotCaseStudy() {
               {
                 category: "Engagement",
                 metrics: [
-                  { name: "Check-ins that end in a workout",   why: "The core behavior. Splitting it by length shows whether ten minutes rescues days that would have been zero." },
+                  { name: "Check-ins that end in a workout",   why: "The core behavior. Splitting it by length shows how much he wins on a hard day, and how often ten minutes saves one." },
                   { name: "Nudges needed per workout",         why: "Should fall over time. If it climbs, the reminders are turning into noise." },
                 ],
               },
@@ -747,7 +747,7 @@ export default function BrobotCaseStudy() {
             {[
               {
                 title: "Personality is product design",
-                body: "How he talks decides whether people answer him. Rules like “never guilt” and “push once, then offer less” did more for the product than any screen.",
+                body: "How he talks decides whether people answer him. Rules like “always open with the full workout” and “never guilt” did more for the product than any screen.",
               },
               {
                 title: "A reward can train the wrong habit",

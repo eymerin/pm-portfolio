@@ -57,7 +57,7 @@ export default function Projects() {
               <div className="flex-1 min-w-60">
                 <h2 className="text-xl font-bold text-site-ink mb-2">Brobot</h2>
                 <p className="text-sm text-site-secondary leading-relaxed max-w-md mb-3">
-                  A workout buddy who texts you at gym time, answers your excuses and talks you into it.
+                  A workout buddy who&apos;s always happy to help, believes in your best, and bargains hard to get you there.
                 </p>
                 <p className="text-xs text-site-muted max-w-md">
                   <span className="text-site-emerald font-semibold">PM Signal:</span> Retention, motivation design, AI product judgment.
