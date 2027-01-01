@@ -1,15 +1,16 @@
 "use client";
 import { useState } from "react";
 
-const bg      = "#0b0b0b";
-const surface = "#171717";
-const raised  = "#202020";
-const border  = "#262626";
-const borderLt= "#303030";
-const accent  = "#e5484d";
-const text    = "#f0f0f0";
-const sec     = "#888";
-const danger  = "#ff9592";
+const bg      = "#111113";
+const surface = "#18191b";
+const raised  = "#212225";
+const border  = "#2e3135";
+const borderLt= "#43484e";
+const accent  = "#c4161c"; // crimson, for fills and lines
+const accentText = "#edeef0"; // crimson is too dark to read as small text here, and a lighter red turns salmon
+const text    = "#edeef0";
+const sec     = "#b0b4ba";
+const danger  = "#ff9a4d";
 
 interface Metrics { duration?: number; reps?: number; sets?: number; }
 interface Entry   { id: string; name: string; skill: string; metrics: Metrics; }
@@ -143,8 +144,8 @@ export default function SkillRoutineDemo() {
     }}>
 
       {/* Top bar */}
-      <div style={{ flexShrink: 0, height: 56, display: "flex", alignItems: "center", justifyContent: "center", borderBottom: `1px solid ${border}`, background: "rgba(11,11,11,0.92)", position: "relative" }}>
-        <span style={{ color: accent, position: "absolute", left: 14, fontSize: 14 }}>← Back</span>
+      <div style={{ flexShrink: 0, height: 56, display: "flex", alignItems: "center", justifyContent: "center", borderBottom: `1px solid ${border}`, background: "rgba(17,17,19,0.92)", position: "relative" }}>
+        <span style={{ color: accentText, position: "absolute", left: 14, fontSize: 14 }}>← Back</span>
         <span style={{ fontSize: 18, fontWeight: 700, letterSpacing: -0.4 }}>{routineName}</span>
       </div>
 
@@ -152,7 +153,7 @@ export default function SkillRoutineDemo() {
       <div style={{ flex: 1, overflowY: "auto", padding: "14px 14px 0" }}>
 
         {/* Routine info card */}
-        <div style={{ background: "rgba(229,72,77,0.04)", border: `1px solid ${editingRoutine ? "rgba(229,72,77,0.45)" : "rgba(229,72,77,0.18)"}`, borderRadius: 12, marginBottom: 14, overflow: "hidden", transition: "border-color 0.15s" }}>
+        <div style={{ background: "rgba(196,22,28,0.04)", border: `1px solid ${editingRoutine ? "rgba(196,22,28,0.45)" : "rgba(196,22,28,0.18)"}`, borderRadius: 12, marginBottom: 14, overflow: "hidden", transition: "border-color 0.15s" }}>
           <div style={{ padding: "12px 14px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
             <div>
               <div style={{ fontSize: 15, fontWeight: 700 }}>{routineName}</div>
@@ -160,7 +161,7 @@ export default function SkillRoutineDemo() {
             </div>
             <button
               onClick={() => editingRoutine ? setEditingRoutine(false) : openRoutineEdit()}
-              style={{ background: "none", border: "none", color: editingRoutine ? sec : accent, fontSize: 13, cursor: "pointer" }}
+              style={{ background: "none", border: "none", color: editingRoutine ? sec : accentText, fontSize: 13, cursor: "pointer" }}
             >
               {editingRoutine ? "Cancel" : "Edit"}
             </button>
@@ -168,7 +169,7 @@ export default function SkillRoutineDemo() {
 
           {/* Inline edit form */}
           {editingRoutine && (
-            <div style={{ borderTop: `1px solid rgba(229,72,77,0.2)`, padding: "12px 14px", background: "rgba(0,0,0,0.2)" }}>
+            <div style={{ borderTop: `1px solid rgba(196,22,28,0.2)`, padding: "12px 14px", background: "rgba(0,0,0,0.2)" }}>
               {/* Name input */}
               <div style={{ fontSize: 11, fontWeight: 600, color: sec, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 5 }}>Name</div>
               <input
@@ -268,7 +269,7 @@ export default function SkillRoutineDemo() {
                   {/* Edit button */}
                   <button
                     onClick={() => editingId === entry.id ? setEditingId(null) : openEdit(entry)}
-                    style={{ background: editingId === entry.id ? "rgba(229,72,77,0.12)" : "none", border: "none", color: editingId === entry.id ? accent : sec, cursor: "pointer", padding: "6px 8px", fontSize: 15, borderRadius: 8, lineHeight: 1 }}
+                    style={{ background: editingId === entry.id ? "rgba(196,22,28,0.12)" : "none", border: "none", color: editingId === entry.id ? accentText : sec, cursor: "pointer", padding: "6px 8px", fontSize: 15, borderRadius: 8, lineHeight: 1 }}
                   >
                     ✎
                   </button>
@@ -334,7 +335,7 @@ export default function SkillRoutineDemo() {
         {/* Add Exercise */}
         <button
           onClick={() => { setPickerOpen(o => !o); setEditingId(null); }}
-          style={{ display: "block", width: "100%", background: accent, color: "#fff", fontSize: 14, fontWeight: 600, padding: "13px 14px", borderRadius: 12, border: "none", cursor: "pointer", boxShadow: "0 2px 12px rgba(229,72,77,0.28)", marginBottom: 8 }}
+          style={{ display: "block", width: "100%", background: accent, color: "#fff", fontSize: 14, fontWeight: 600, padding: "13px 14px", borderRadius: 12, border: "none", cursor: "pointer", boxShadow: "0 2px 12px rgba(196,22,28,0.28)", marginBottom: 8 }}
         >
           + Add Exercise
         </button>
@@ -349,7 +350,7 @@ export default function SkillRoutineDemo() {
                   key={opt.id}
                   onClick={() => addEntry(opt)}
                   style={{ padding: "9px 10px", borderRadius: 8, cursor: "pointer" }}
-                  onMouseEnter={e => (e.currentTarget.style.background = "rgba(229,72,77,0.1)")}
+                  onMouseEnter={e => (e.currentTarget.style.background = "rgba(196,22,28,0.1)")}
                   onMouseLeave={e => (e.currentTarget.style.background = "transparent")}
                 >
                   <div style={{ fontSize: 14, fontWeight: 500 }}>{opt.name}</div>
@@ -364,14 +365,14 @@ export default function SkillRoutineDemo() {
       </div>
 
       {/* Bottom nav — static */}
-      <div style={{ flexShrink: 0, display: "flex", background: "rgba(23,23,23,0.95)", borderTop: `1px solid ${border}` }}>
+      <div style={{ flexShrink: 0, display: "flex", background: "rgba(24,25,27,0.95)", borderTop: `1px solid ${border}` }}>
         {[
           { icon: "⌂", label: "Home",     active: false },
           { icon: "◈", label: "Skills",   active: false },
           { icon: "≡", label: "Sessions", active: true  },
           { icon: "▲", label: "Progress", active: false },
         ].map(n => (
-          <div key={n.label} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "8px 0", minHeight: 56, color: n.active ? accent : sec, fontSize: 10, gap: 2 }}>
+          <div key={n.label} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "8px 0", minHeight: 56, color: n.active ? accentText : sec, fontSize: 10, gap: 2 }}>
             <span style={{ fontSize: 18, lineHeight: 1 }}>{n.icon}</span>
             <span>{n.label}</span>
           </div>

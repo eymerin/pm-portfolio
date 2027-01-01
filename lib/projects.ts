@@ -43,14 +43,14 @@ const shot = (file: string, alt: string, hasDark = false): Screen => ({
 });
 
 const FP = {
-  ready: shot("freshprep-ready-v3", "FreshPrep's Ready screen: meal, serving and unscheduled counts above meals sorted by urgency, with an expiring Protein Hummus Plate first", true),
-  today: shot("freshprep-today-v3", "FreshPrep's Schedule: an expiring-meal alert, lunch marked eaten, and dinner ready to mark", true),
-  done: shot("freshprep-prep-done-v3", "FreshPrep after logging prep: meals ready, how far they cover the week, and a prompt to schedule them", true),
+  ready: shot("freshprep-ready-v4", "FreshPrep's Ready screen: meal, serving and unscheduled counts above meals sorted by urgency, with an expiring Protein Hummus Plate first", true),
+  today: shot("freshprep-today-v4", "FreshPrep's Schedule: an expiring-meal alert, lunch marked eaten, and dinner ready to mark", true),
+  done: shot("freshprep-prep-done-v4", "FreshPrep after logging prep: meals ready, how far they cover the week, and a prompt to schedule them", true),
 };
 const MP = {
-  home: shot("makeperfect-home-v2", "MakePerfect home: a Strong Week banner, one session to Bronze in Guitar, the week strip, and today's routines"),
-  session: shot("makeperfect-session-v2", "MakePerfect during a session: an exercise timer running, the status marked Complete, and a practice note"),
-  rank: shot("makeperfect-rank-v2", "MakePerfect after a session: Bronze rank in Guitar with a summary of each exercise"),
+  home: shot("makeperfect-home-v3", "MakePerfect home: a half-finished Weekend Songs session to resume, 7 of 10 planned sessions done this week, and today's routine marked done"),
+  session: shot("makeperfect-session-v3", "MakePerfect during a session: big rep and set counters beside a target that fills as exercises finish, the exercise marked Done, and a practice note"),
+  rank: shot("makeperfect-rank-v3", "MakePerfect Progress: sessions per week, then ranks for Basketball, Spanish and Guitar with the sessions left to the next one"),
 };
 const BB = {
   chat: shot("brobot-chat", "Brobot chat: he cheers a tired user on and talks them from 30 minutes down to 15"),
@@ -63,9 +63,9 @@ const UB = {
   overview: shot("userbase-overview", "UserBase's Overview: simulated users, return rates and daily active users for a FreshPrep run, under a banner that says the data is simulated", true),
 };
 const HB = {
-  today: shot("hub-today", "The Hub's Today screen with sample data: a weigh-in, habits due, and the day's workout, practice and meals from the other apps"),
-  habits: shot("hub-habits", "The Hub's Habits screen with sample data: a week grid for two habits added in the Hub and one reminder from Brobot"),
-  review: shot("hub-review", "The Hub's Weekly review with sample data: workouts, practice and prepped meals against their targets, then habits and the weight trend"),
+  today: shot("hub-today-v2", "The Hub's Today screen with sample data: Push day from Brobot is next, above calories left, a FreshPrep dinner, a habit and MakePerfect practice in one list"),
+  habits: shot("hub-habits-v2", "The Hub's Habits screen with sample data: two habits with their last 7 days as dots, and a Brobot reminder below them"),
+  progress: shot("hub-progress-v2", "The Hub's Progress screen with sample data: workouts, practice sessions and meals eaten this week against each app's own targets"),
 };
 const NT = {
   message: shot("no-trouble-message", "No Trouble with a made-up customer email pasted in: it suggests the Emails going to spam workflow and quotes the sentence about junk folders"),
@@ -336,36 +336,36 @@ export const PROJECTS: Project[] = [
     slug: "hub",
     name: "Hub",
     color: "hb",
-    tagline: "One place for what my other apps already know.",
+    tagline: "Your whole day, from every app, in one list.",
     summary:
-      "A personal app that connects FreshPrep, MakePerfect, Brobot and Recipe Swipe, my recipe app. It adds what none of them track: weight, habits and goals that cross apps.",
+      "One screen for the workouts, meals, practice and habits that live in four other apps. It shows what's next, then opens the right app to do it.",
     tags: ["Personal tool", "Working build", "Integrations"],
     meta: [
       { label: "Role", value: "Solo: product, design, build" },
-      { label: "Platform", value: "Mobile-first web, Supabase backend" },
+      { label: "Platform", value: "Android and web, Supabase backend" },
       { label: "Focus", value: "Connecting apps that still work alone" },
     ],
     problem: {
-      headline: "Each app knows one part of the week.",
+      headline: "Each app knows one part of the day.",
       body:
-        "Workouts are in Brobot, practice is in MakePerfect and meals are in FreshPrep. Each one does its own job, but none of them can show the week as a whole.",
+        "Workouts are in Brobot, practice is in MakePerfect and meals are in FreshPrep. Each does its own job well, but finding out what's left today means opening all three.",
     },
     insight: "The Hub tracks. The apps act.",
     steps: [
       {
-        title: "Each app sends what it already records",
-        body: "Workouts, practice and meals reach the Hub in one shared format, and Today puts them side by side. Each app keeps its own data and still works offline.",
+        title: "See what's next",
+        body: "Today puts every app's plan in one list, in time order, with each thing shown once. Tap a row and the app it belongs to opens.",
         screen: HB.today,
       },
       {
-        title: "Habits from two places, one list",
-        body: "Brobot's reminders show up as habits next to the ones added in the Hub. A single missed day shows as a miss and doesn't end the run.",
+        title: "Keep habits that survive a bad day",
+        body: "Habits and Brobot's reminders sit together. One missed day shows as a miss and doesn't end the run. Two in a row do.",
         screen: HB.habits,
       },
       {
         title: "Look back once a week",
-        body: "The weekly review sets workouts, practice and meals against targets copied from each app, then adds habits and the weight trend.",
-        screen: HB.review,
+        body: "Progress sets workouts, practice and meals against the targets already set in each app, so there's nothing to enter twice.",
+        screen: HB.progress,
       },
     ],
     decisions: [
@@ -388,14 +388,14 @@ export const PROJECTS: Project[] = [
     status: {
       headline: "Built. My own data is just starting.",
       points: [
-        "Goals, habits, the weekly review and data export are built",
-        "The code that connects all four apps is in place",
-        "It's a personal tool with one user, me. It has my first weigh-ins but no history from the other apps yet, so there are no results to share",
+        "Today, habits, weight, weekly progress, rewards and three home screen widgets are built",
+        "All four apps connect with one sign-in. Sending with an app closed is built and being tried on my phone",
+        "It's a personal tool with one user, me. My own history is just starting, so there are no results to share yet",
       ],
     },
     caseStudy: "/projects/hub",
     screenNote: "Sample data. The names and numbers on these screens are made up.",
-    screens: [HB.today, HB.habits, HB.review],
+    screens: [HB.today, HB.habits, HB.progress],
   },
   {
     slug: "no-trouble",

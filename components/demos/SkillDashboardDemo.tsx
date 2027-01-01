@@ -1,17 +1,18 @@
 "use client";
 import { useState } from "react";
 
-const bg        = "#0b0b0b";
-const surface   = "#171717";
-const raised    = "#202020";
-const border    = "#262626";
-const accent    = "#e5484d";
-const accentGlow= "rgba(229,72,77,0.13)";
+const bg        = "#111113";
+const surface   = "#18191b";
+const raised    = "#212225";
+const border    = "#2e3135";
+const accent    = "#c4161c"; // crimson, for fills and lines
+const accentText = "#edeef0"; // crimson is too dark to read as small text here, and a lighter red turns salmon
+const accentGlow= "rgba(196,22,28,0.13)";
 const success   = "#3ecf8e";
 const warning   = "#f59e0b";
-const danger    = "#ff9592";
-const text      = "#f0f0f0";
-const sec       = "#888";
+const danger    = "#ff9a4d";
+const text      = "#edeef0";
+const sec       = "#b0b4ba";
 const bronze    = "#cd7f32";
 
 type Screen = "home" | "session" | "complete";
@@ -39,7 +40,7 @@ function pillStyle(k: Status, active: boolean): React.CSSProperties {
   if (!active) return { ...base, background: surface, color: sec, borderColor: border };
   if (k === "complete")    return { ...base, background: "rgba(62,207,142,0.12)", color: success, borderColor: "rgba(62,207,142,0.35)" };
   if (k === "partial")     return { ...base, background: "rgba(245,158,11,0.12)", color: warning, borderColor: "rgba(245,158,11,0.35)" };
-  return { ...base, background: "rgba(255,255,255,0.06)", color: text, borderColor: "#303030" };
+  return { ...base, background: "rgba(255,255,255,0.06)", color: text, borderColor: "#43484e" };
 }
 
 /* ── Screen 1: Home ─────────────────────────────────────────── */
@@ -58,21 +59,21 @@ function HomeScreen({ done, onStart }: { done: boolean; onStart: () => void }) {
 
   return (
     <>
-      <div style={{ flexShrink: 0, height: 56, display: "flex", alignItems: "center", justifyContent: "center", borderBottom: `1px solid ${border}`, background: "rgba(11,11,11,0.92)" }}>
+      <div style={{ flexShrink: 0, height: 56, display: "flex", alignItems: "center", justifyContent: "center", borderBottom: `1px solid ${border}`, background: "rgba(17,17,19,0.92)" }}>
         <span style={{ fontSize: 18, fontWeight: 700, letterSpacing: -0.4 }}>Home</span>
       </div>
 
       <div style={{ flex: 1, overflowY: "auto", padding: "18px 16px" }}>
 
         {/* Hero */}
-        <div style={{ background: accentGlow, border: `1px solid rgba(229,72,77,0.2)`, borderTop: `2px solid rgba(229,72,77,0.55)`, borderRadius: 12, padding: "20px 20px 18px", marginBottom: 8 }}>
+        <div style={{ background: accentGlow, border: `1px solid rgba(196,22,28,0.2)`, borderTop: `2px solid rgba(196,22,28,0.55)`, borderRadius: 12, padding: "20px 20px 18px", marginBottom: 8 }}>
           <div style={{ fontSize: 26, fontWeight: 800, letterSpacing: -0.7, lineHeight: 1.05, marginBottom: 8 }}>{heroHeadline}</div>
           <div style={{ fontSize: 13, fontWeight: 500, color: "rgba(255,255,255,0.5)" }}>{heroStats}</div>
         </div>
 
         {/* Chips */}
         <div style={{ display: "flex", gap: 6, marginBottom: 16 }}>
-          <span style={{ fontSize: 12, fontWeight: 600, color: accent, background: accentGlow, border: `1px solid rgba(229,72,77,0.28)`, borderRadius: 20, padding: "5px 12px" }}>
+          <span style={{ fontSize: 12, fontWeight: 600, color: accentText, background: accentGlow, border: `1px solid rgba(196,22,28,0.28)`, borderRadius: 20, padding: "5px 12px" }}>
             {done ? "3 to Bronze in Guitar" : "6 to Bronze in Guitar"}
           </span>
           <span style={{ fontSize: 12, fontWeight: 600, color: sec, background: surface, border: `1px solid ${border}`, borderRadius: 20, padding: "5px 12px" }}>
@@ -88,15 +89,15 @@ function HomeScreen({ done, onStart }: { done: boolean; onStart: () => void }) {
             const bg2 =
               isToday        ? accent :
               st === "completed" ? "rgba(76,175,80,0.18)" :
-              st === "missed"    ? "rgba(255,149,146,0.18)"  :
-              st === "upcoming"  ? "rgba(229,72,77,0.15)" : surface;
+              st === "missed"    ? raised  :
+              st === "upcoming"  ? "rgba(196,22,28,0.15)" : surface;
             const lc =
-              isToday        ? "rgba(255,255,255,0.8)" :
+              isToday        ? "#fff" :
               st === "completed" ? "#4caf50" :
-              st === "missed"    ? danger     :
-              st === "upcoming"  ? accent     : sec;
+              st === "missed"    ? sec     :
+              st === "upcoming"  ? accentText     : sec;
             return (
-              <div key={i} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 2, padding: "6px 0", borderRadius: 8, background: bg2, boxShadow: isToday ? "0 0 0 1px rgba(229,72,77,0.4), 0 4px 14px rgba(229,72,77,0.25)" : "none", transform: isToday ? "scale(1.07)" : "none", opacity: st === "missed" ? 0.45 : 1, transition: "background 0.25s" }}>
+              <div key={i} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 2, padding: "6px 0", borderRadius: 8, background: bg2, boxShadow: isToday ? "0 0 0 1px rgba(196,22,28,0.4), 0 4px 14px rgba(196,22,28,0.25)" : "none", transform: isToday ? "scale(1.07)" : "none", transition: "background 0.25s" }}>
                 <span style={{ fontSize: 9, color: lc, fontWeight: 700, textTransform: "uppercase" }}>{d.label}</span>
                 <span style={{ fontSize: 14, fontWeight: 700, color: isToday ? "#fff" : text }}>{d.date}</span>
               </div>
@@ -106,7 +107,7 @@ function HomeScreen({ done, onStart }: { done: boolean; onStart: () => void }) {
 
         {/* Today's schedule */}
         <div style={{ fontSize: 11, fontWeight: 700, color: sec, textTransform: "uppercase", letterSpacing: "0.09em", marginBottom: 10 }}>Today&apos;s Schedule</div>
-        <div style={{ background: "#1a1a1a", border: "1px solid #2a2a2a", borderRadius: 11, marginBottom: 20, overflow: "hidden" }}>
+        <div style={{ background: "#18191b", border: "1px solid #2e3135", borderRadius: 11, marginBottom: 20, overflow: "hidden" }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "12px 14px", gap: 10 }}>
             <span style={{ fontSize: 14, fontWeight: 600 }}>Morning Guitar</span>
             <span style={{ fontSize: 12, color: sec }}>22 min · 3 exercises</span>
@@ -115,15 +116,15 @@ function HomeScreen({ done, onStart }: { done: boolean; onStart: () => void }) {
             {done ? (
               <span style={{ fontSize: 12, fontWeight: 500, padding: "6px 14px", border: `1px solid rgba(62,207,142,0.25)`, borderRadius: 7, color: success, opacity: 0.75 }}>Completed</span>
             ) : (
-              <button onClick={onStart} style={{ fontSize: 13, fontWeight: 600, padding: "7px 18px", border: "none", borderRadius: 7, cursor: "pointer", background: accent, color: "#fff", boxShadow: "0 2px 8px rgba(229,72,77,0.4)" }}>Start</button>
+              <button onClick={onStart} style={{ fontSize: 13, fontWeight: 600, padding: "7px 18px", border: "none", borderRadius: 7, cursor: "pointer", background: accent, color: "#fff", boxShadow: "0 2px 8px rgba(196,22,28,0.4)" }}>Start</button>
             )}
           </div>
         </div>
 
         {/* Smart CTA */}
         {!done && (
-          <button onClick={onStart} style={{ width: "100%", background: accentGlow, border: `1px solid rgba(229,72,77,0.22)`, borderRadius: 12, padding: "15px 16px", textAlign: "left", cursor: "pointer", display: "flex", flexDirection: "column", gap: 4, marginBottom: 20 }}>
-            <span style={{ fontSize: 15, fontWeight: 700, color: accent }}>Start a Session →</span>
+          <button onClick={onStart} style={{ width: "100%", background: accentGlow, border: `1px solid rgba(196,22,28,0.22)`, borderRadius: 12, padding: "15px 16px", textAlign: "left", cursor: "pointer", display: "flex", flexDirection: "column", gap: 4, marginBottom: 20 }}>
+            <span style={{ fontSize: 15, fontWeight: 700, color: accentText }}>Start a Session →</span>
             <span style={{ fontSize: 12, color: sec, fontWeight: 500 }}>Morning Guitar</span>
           </button>
         )}
@@ -131,7 +132,7 @@ function HomeScreen({ done, onStart }: { done: boolean; onStart: () => void }) {
         {/* Recent activity */}
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 8 }}>
           <span style={{ fontSize: 11, fontWeight: 700, color: sec, textTransform: "uppercase", letterSpacing: "0.09em" }}>Recent Activity</span>
-          <button style={{ background: "none", border: "none", color: accent, fontSize: 13, cursor: "pointer", padding: 0 }}>View All</button>
+          <button style={{ background: "none", border: "none", color: accentText, fontSize: 13, cursor: "pointer", padding: 0 }}>View All</button>
         </div>
         <div style={{ background: surface, border: `1px solid ${border}`, borderRadius: 12, padding: "0 14px" }}>
           {[
@@ -139,7 +140,7 @@ function HomeScreen({ done, onStart }: { done: boolean; onStart: () => void }) {
             { name: "Technique Builder", time: "1d ago",  done: true  },
             { name: "Morning Guitar",    time: "2d ago",  done: true  },
           ].slice(0, 3).map((s, i, arr) => (
-            <div key={i} style={{ display: "flex", gap: 8, padding: "8px 0", borderBottom: i < arr.length - 1 ? `1px solid #1e1e1e` : "none", fontSize: 13, color: sec, alignItems: "center" }}>
+            <div key={i} style={{ display: "flex", gap: 8, padding: "8px 0", borderBottom: i < arr.length - 1 ? `1px solid #2e3135` : "none", fontSize: 13, color: sec, alignItems: "center" }}>
               <span style={{ color: text, fontWeight: 500, flexShrink: 0 }}>{s.name}</span>
               <span>•</span><span>{s.time}</span><span>•</span>
               <span style={{ color: s.done ? success : warning }}>{s.done ? "Completed" : "In Progress"}</span>
@@ -181,7 +182,7 @@ function SessionScreen({ onFinish }: { onFinish: (results: { name: string; reps:
       </div>
 
       {/* Top bar */}
-      <div style={{ flexShrink: 0, height: 52, display: "flex", alignItems: "center", justifyContent: "center", borderBottom: `1px solid ${border}`, background: "rgba(11,11,11,0.92)" }}>
+      <div style={{ flexShrink: 0, height: 52, display: "flex", alignItems: "center", justifyContent: "center", borderBottom: `1px solid ${border}`, background: "rgba(17,17,19,0.92)" }}>
         <span style={{ fontSize: 14, fontWeight: 600 }}>Morning Guitar — {exIdx + 1} of {EXERCISES.length}</span>
       </div>
 
@@ -190,7 +191,7 @@ function SessionScreen({ onFinish }: { onFinish: (results: { name: string; reps:
         {/* Exercise card */}
         <div style={{ background: surface, border: `1px solid ${border}`, borderRadius: 12, padding: "16px", marginBottom: 18 }}>
           <div style={{ fontSize: 22, fontWeight: 700, marginBottom: 5 }}>{ex.name}</div>
-          <div style={{ fontSize: 13, color: accent }}>{ex.skill}</div>
+          <div style={{ fontSize: 13, color: accentText }}>{ex.skill}</div>
         </div>
 
         {/* Counter */}
@@ -198,7 +199,7 @@ function SessionScreen({ onFinish }: { onFinish: (results: { name: string; reps:
           <div style={{ fontSize: 12, color: sec, marginBottom: 8 }}>Reps</div>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
             <button onClick={() => setCount(c => Math.max(0, c - 1))} style={{ width: 52, height: 52, borderRadius: "50%", border: `2px solid ${border}`, background: surface, color: text, fontSize: 26, fontWeight: 300, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "system-ui, sans-serif" }}>−</button>
-            <div style={{ fontSize: 44, fontWeight: 700, minWidth: 90, textAlign: "center", color: count >= ex.target ? accent : text, transition: "color 0.12s" }}>{count}</div>
+            <div style={{ fontSize: 44, fontWeight: 700, minWidth: 90, textAlign: "center", color: count >= ex.target ? success : text, transition: "color 0.12s" }}>{count}</div>
             <button onClick={() => setCount(c => c + 1)} style={{ width: 52, height: 52, borderRadius: "50%", border: `2px solid ${border}`, background: surface, color: text, fontSize: 26, fontWeight: 300, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "system-ui, sans-serif" }}>+</button>
           </div>
           <div style={{ fontSize: 12, color: sec, marginTop: 6 }}>Target: {ex.target}</div>
@@ -217,7 +218,7 @@ function SessionScreen({ onFinish }: { onFinish: (results: { name: string; reps:
         </div>
 
         {/* Next / Finish */}
-        <button onClick={next} style={{ width: "100%", background: accent, color: "#fff", fontSize: 16, fontWeight: 700, padding: 15, borderRadius: 12, border: "none", cursor: "pointer", fontFamily: "system-ui, sans-serif", boxShadow: "0 2px 14px rgba(229,72,77,0.3)" }}>
+        <button onClick={next} style={{ width: "100%", background: accent, color: "#fff", fontSize: 16, fontWeight: 700, padding: 15, borderRadius: 12, border: "none", cursor: "pointer", fontFamily: "system-ui, sans-serif", boxShadow: "0 2px 14px rgba(196,22,28,0.3)" }}>
           {isLast ? "Finish Session" : "Next Exercise"}
         </button>
       </div>
@@ -235,7 +236,7 @@ function CompleteScreen({ results, onReturn }: { results: { name: string; reps: 
 
   return (
     <>
-      <div style={{ flexShrink: 0, height: 56, display: "flex", alignItems: "center", justifyContent: "center", borderBottom: `1px solid ${border}`, background: "rgba(11,11,11,0.92)" }}>
+      <div style={{ flexShrink: 0, height: 56, display: "flex", alignItems: "center", justifyContent: "center", borderBottom: `1px solid ${border}`, background: "rgba(17,17,19,0.92)" }}>
         <span style={{ fontSize: 18, fontWeight: 700 }}>Session Complete</span>
       </div>
 
@@ -283,7 +284,7 @@ function CompleteScreen({ results, onReturn }: { results: { name: string; reps: 
         ))}
 
         {/* Return */}
-        <button onClick={onReturn} style={{ width: "100%", background: accent, color: "#fff", fontSize: 15, fontWeight: 700, padding: 15, borderRadius: 12, border: "none", cursor: "pointer", fontFamily: "system-ui, sans-serif", marginTop: 8, marginBottom: 4, boxShadow: "0 2px 14px rgba(229,72,77,0.3)" }}>
+        <button onClick={onReturn} style={{ width: "100%", background: accent, color: "#fff", fontSize: 15, fontWeight: 700, padding: 15, borderRadius: 12, border: "none", cursor: "pointer", fontFamily: "system-ui, sans-serif", marginTop: 8, marginBottom: 4, boxShadow: "0 2px 14px rgba(196,22,28,0.3)" }}>
           Back to Home
         </button>
       </div>
@@ -336,14 +337,14 @@ export default function SkillDashboardDemo() {
 
       {/* Bottom nav — hidden during session */}
       {screen !== "session" && (
-        <div style={{ flexShrink: 0, display: "flex", background: "rgba(23,23,23,0.95)", borderTop: `1px solid ${border}` }}>
+        <div style={{ flexShrink: 0, display: "flex", background: "rgba(24,25,27,0.95)", borderTop: `1px solid ${border}` }}>
           {[
             { icon: "⌂", label: "Home",     active: screen === "home"     },
             { icon: "◈", label: "Skills",   active: false                  },
             { icon: "≡", label: "Sessions", active: screen === "complete"  },
             { icon: "▲", label: "Progress", active: false                  },
           ].map(n => (
-            <div key={n.label} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "8px 0", minHeight: 56, color: n.active ? accent : sec, fontSize: 10, gap: 2 }}>
+            <div key={n.label} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "8px 0", minHeight: 56, color: n.active ? accentText : sec, fontSize: 10, gap: 2 }}>
               <span style={{ fontSize: 18, lineHeight: 1 }}>{n.icon}</span>
               <span>{n.label}</span>
             </div>

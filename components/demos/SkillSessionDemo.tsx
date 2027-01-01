@@ -1,16 +1,17 @@
 "use client";
 import { useState } from "react";
 
-const bg      = "#0b0b0b";
-const surface = "#171717";
-const border  = "#262626";
-const borderLt= "#303030";
-const accent  = "#e5484d";
+const bg      = "#111113";
+const surface = "#18191b";
+const border  = "#2e3135";
+const borderLt= "#43484e";
+const accent  = "#c4161c"; // crimson, for fills and lines
+const accentText = "#edeef0"; // crimson is too dark to read as small text here, and a lighter red turns salmon
 const success = "#3ecf8e";
 const warning = "#f59e0b";
-const text    = "#f0f0f0";
-const sec     = "#888";
-const danger  = "#ff9592";
+const text    = "#edeef0";
+const sec     = "#b0b4ba";
+const danger  = "#ff9a4d";
 
 const EXERCISES = [
   { name: "Travis Picking Pattern", skill: "Fingerpicking", repsTarget: 40 },
@@ -82,7 +83,7 @@ export default function SkillSessionDemo() {
   if (finished) {
     return (
       <div style={containerStyle}>
-        <div style={{ flexShrink: 0, height: 56, display: "flex", alignItems: "center", justifyContent: "center", borderBottom: `1px solid ${border}`, background: "rgba(11,11,11,0.92)" }}>
+        <div style={{ flexShrink: 0, height: 56, display: "flex", alignItems: "center", justifyContent: "center", borderBottom: `1px solid ${border}`, background: "rgba(17,17,19,0.92)" }}>
           <span style={{ fontSize: 18, fontWeight: 700 }}>Session Complete</span>
         </div>
         <div style={{ flex: 1, overflowY: "auto", padding: "14px 14px 0" }}>
@@ -101,7 +102,7 @@ export default function SkillSessionDemo() {
               <span style={badgeStyle(rec.status)}>{rec.status.charAt(0).toUpperCase() + rec.status.slice(1)}</span>
             </div>
           ))}
-          <button onClick={restart} style={{ width: "100%", marginTop: 12, padding: 11, borderRadius: 12, border: `1px solid ${border}`, background: "none", color: accent, fontSize: 13, cursor: "pointer", fontFamily: "system-ui, sans-serif", marginBottom: 14 }}>
+          <button onClick={restart} style={{ width: "100%", marginTop: 12, padding: 11, borderRadius: 12, border: `1px solid ${border}`, background: "none", color: accentText, fontSize: 13, cursor: "pointer", fontFamily: "system-ui, sans-serif", marginBottom: 14 }}>
             Run demo again
           </button>
         </div>
@@ -117,7 +118,7 @@ export default function SkillSessionDemo() {
       </div>
 
       {/* Top bar */}
-      <div style={{ flexShrink: 0, height: 52, display: "flex", alignItems: "center", justifyContent: "center", borderBottom: `1px solid ${border}`, background: "rgba(11,11,11,0.92)" }}>
+      <div style={{ flexShrink: 0, height: 52, display: "flex", alignItems: "center", justifyContent: "center", borderBottom: `1px solid ${border}`, background: "rgba(17,17,19,0.92)" }}>
         <span style={{ fontSize: 14, fontWeight: 600 }}>Morning Technique — {index + 1} of {EXERCISES.length}</span>
       </div>
 
@@ -127,7 +128,7 @@ export default function SkillSessionDemo() {
         {/* Exercise card */}
         <div style={{ background: surface, border: `1px solid ${border}`, borderRadius: 12, padding: "13px 14px", marginBottom: 14 }}>
           <div style={{ fontSize: 20, fontWeight: 700, marginBottom: 5 }}>{ex.name}</div>
-          <div style={{ fontSize: 13, color: accent }}>{ex.skill}</div>
+          <div style={{ fontSize: 13, color: accentText }}>{ex.skill}</div>
         </div>
 
         {/* Reps counter */}
@@ -135,7 +136,7 @@ export default function SkillSessionDemo() {
           <div style={{ fontSize: 12, color: sec, marginBottom: 7 }}>Reps</div>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
             <button onClick={() => setCount(c => Math.max(0, c - 1))} style={{ width: 52, height: 52, borderRadius: "50%", border: `2px solid ${border}`, background: surface, color: text, fontSize: 26, fontWeight: 300, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "system-ui, sans-serif" }}>−</button>
-            <div style={{ fontSize: 42, fontWeight: 700, minWidth: 80, textAlign: "center", color: count >= ex.repsTarget ? accent : text, transition: "color 0.12s" }}>{count}</div>
+            <div style={{ fontSize: 42, fontWeight: 700, minWidth: 80, textAlign: "center", color: count >= ex.repsTarget ? success : text, transition: "color 0.12s" }}>{count}</div>
             <button onClick={() => setCount(c => c + 1)} style={{ width: 52, height: 52, borderRadius: "50%", border: `2px solid ${border}`, background: surface, color: text, fontSize: 26, fontWeight: 300, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "system-ui, sans-serif" }}>+</button>
           </div>
           <div style={{ fontSize: 12, color: sec, marginTop: 5 }}>Target: {ex.repsTarget}</div>
@@ -168,7 +169,7 @@ export default function SkillSessionDemo() {
         </div>
 
         {/* Next / Finish */}
-        <button onClick={next} style={{ width: "100%", background: accent, color: "#fff", fontSize: 16, fontWeight: 700, padding: 15, borderRadius: 12, border: "none", cursor: "pointer", fontFamily: "system-ui, sans-serif", marginBottom: 14, boxShadow: "0 2px 14px rgba(229,72,77,0.3)" }}>
+        <button onClick={next} style={{ width: "100%", background: accent, color: "#fff", fontSize: 16, fontWeight: 700, padding: 15, borderRadius: 12, border: "none", cursor: "pointer", fontFamily: "system-ui, sans-serif", marginBottom: 14, boxShadow: "0 2px 14px rgba(196,22,28,0.3)" }}>
           {isLast ? "Finish" : "Next"}
         </button>
       </div>

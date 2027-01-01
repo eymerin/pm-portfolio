@@ -1,14 +1,14 @@
 "use client";
 import { useState } from "react";
 
-const bg      = "#0b0b0b";
-const surface = "#171717";
-const border  = "#262626";
-const accent  = "#e5484d";
+const bg      = "#111113";
+const surface = "#18191b";
+const border  = "#2e3135";
+const accentText = "#edeef0"; // crimson is too dark to read as small text here, and a lighter red turns salmon
 const success = "#3ecf8e";
 const warning = "#f59e0b";
-const text    = "#f0f0f0";
-const sec     = "#888";
+const text    = "#edeef0";
+const sec     = "#b0b4ba";
 const bronze  = "#cd7f32";
 const silver  = "#a8a9ad";
 
@@ -64,7 +64,7 @@ export default function SkillProgressDemo() {
       `}</style>
 
       {/* Top bar */}
-      <div style={{ flexShrink: 0, height: 56, display: "flex", alignItems: "center", justifyContent: "center", borderBottom: `1px solid ${border}`, background: "rgba(11,11,11,0.92)" }}>
+      <div style={{ flexShrink: 0, height: 56, display: "flex", alignItems: "center", justifyContent: "center", borderBottom: `1px solid ${border}`, background: "rgba(17,17,19,0.92)" }}>
         <span style={{ fontSize: 18, fontWeight: 700 }}>Progress</span>
       </div>
 
@@ -147,10 +147,10 @@ export default function SkillProgressDemo() {
         <div style={{ background: surface, border: `1px solid ${border}`, borderRadius: 12, overflow: "hidden", marginBottom: 20 }}>
           {MILESTONES.map((m, i) => (
             <div key={m.id} style={{ display: "flex", alignItems: "center", gap: 12, padding: "12px 14px", borderBottom: i < MILESTONES.length - 1 ? `1px solid ${border}` : "none" }}>
-              <span style={{ fontSize: 15, color: m.done ? warning : "#2a2a2a", flexShrink: 0 }}>{m.done ? "◆" : "◇"}</span>
+              <span style={{ fontSize: 15, color: m.done ? warning : "#2e3135", flexShrink: 0 }}>{m.done ? "◆" : "◇"}</span>
               <div style={{ flex: 1 }}>
                 <div style={{ fontSize: 13, fontWeight: 500, color: m.done ? text : sec }}>{m.label}</div>
-                <div style={{ fontSize: 11, color: "#555", marginTop: 1 }}>{m.desc}</div>
+                <div style={{ fontSize: 11, color: "#9ba1a6", marginTop: 1 }}>{m.desc}</div>
               </div>
               {m.done && <span style={{ fontSize: 10, color: warning, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.4px", flexShrink: 0 }}>Unlocked</span>}
             </div>
@@ -163,11 +163,11 @@ export default function SkillProgressDemo() {
           disabled={guitarSessions >= 22}
           style={{
             width: "100%",
-            background: guitarSessions >= 22 ? "#1a1a1a" : "rgba(229,72,77,0.13)",
-            border: `1px solid ${guitarSessions >= 22 ? border : "rgba(229,72,77,0.28)"}`,
+            background: guitarSessions >= 22 ? "#18191b" : "rgba(196,22,28,0.13)",
+            border: `1px solid ${guitarSessions >= 22 ? border : "rgba(196,22,28,0.28)"}`,
             borderRadius: 12,
             padding: "14px 16px",
-            color: guitarSessions >= 22 ? sec : accent,
+            color: guitarSessions >= 22 ? sec : accentText,
             fontSize: 14,
             fontWeight: 600,
             cursor: guitarSessions >= 22 ? "default" : "pointer",
@@ -194,14 +194,14 @@ export default function SkillProgressDemo() {
       </div>
 
       {/* Bottom nav */}
-      <div style={{ flexShrink: 0, display: "flex", background: "rgba(23,23,23,0.95)", borderTop: `1px solid ${border}` }}>
+      <div style={{ flexShrink: 0, display: "flex", background: "rgba(24,25,27,0.95)", borderTop: `1px solid ${border}` }}>
         {[
           { icon: "⌂", label: "Home",     active: false },
           { icon: "◈", label: "Skills",   active: false },
           { icon: "≡", label: "Sessions", active: false },
           { icon: "▲", label: "Progress", active: true  },
         ].map(n => (
-          <div key={n.label} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "8px 0", minHeight: 56, color: n.active ? accent : sec, fontSize: 10, gap: 2 }}>
+          <div key={n.label} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "8px 0", minHeight: 56, color: n.active ? accentText : sec, fontSize: 10, gap: 2 }}>
             <span style={{ fontSize: 18, lineHeight: 1 }}>{n.icon}</span>
             <span>{n.label}</span>
           </div>

@@ -47,12 +47,12 @@
      (step 11 = main, step 3 = tint). */
   --c-fp: 31 171 55;          /* FreshPrep app light accent  #1FAB37 (3.0:1 on white, as in the app) */
   --c-fp-tint: 218 240 218;   /* FreshPrep app light tint    #DAF0DA */
-  --c-mp: 206 44 49;          /* MakePerfect: Radix red 11  #CE2C31 (the app is dark-only; its accent is Radix red 9 #E5484D) */
-  --c-mp-tint: 254 235 236;   /* red 3     #FEEBEC */
+  --c-mp: 166 16 30;          /* MakePerfect crimson #A6101E, as in .theme-mp */
+  --c-mp-tint: 240 240 243;   /* slate 3   #F0F0F3 */
   --c-bb: 101 80 185;         /* Brobot: Radix violet 11  #6550B9 (the app is dark-only) */
   --c-bb-tint: 244 240 254;   /* violet 3  #F4F0FE */
-  --c-hb: 29 122 97;          /* Hub: Radix jade 11 darkened, as in .theme-hb (the app is dark-only) */
-  --c-hb-tint: 230 247 237;   /* jade 3    #E6F7ED */
+  --c-hb: 11 104 184;         /* Hub blue, as in .theme-hb */
+  --c-hb-tint: 230 244 254;   /* blue 3    #E6F4FE */
   --c-nt: 87 83 198;          /* No Trouble: Radix iris 11 #5753C6 (the app is dark-only; its indigo is #4F46E5) */
   --c-nt-tint: 240 241 254;   /* iris 3    #F0F1FE */
 
@@ -94,12 +94,12 @@
 
     --c-fp: 61 214 140;        /* FreshPrep app dark accent text  #3DD68C */
     --c-fp-tint: 25 59 45;     /* FreshPrep app dark tint         #193B2D */
-    --c-mp: 255 149 146;       /* MakePerfect app highlight, red dark 11 #FF9592 */
-    --c-mp-tint: 59 18 25;     /* red dark 3     #3B1219 */
+    --c-mp: 205 208 213;       /* MakePerfect on dark: grey, as in .theme-mp */
+    --c-mp-tint: 46 49 53;     /* slate dark 5  #2E3135 */
     --c-bb: 186 167 255;       /* Brobot app accent       #BAA7FF */
     --c-bb-tint: 41 31 67;     /* Brobot app tertiary tint #291F43 */
-    --c-hb: 31 216 164;        /* Hub app accent          #1FD8A4 */
-    --c-hb-tint: 15 46 34;     /* jade dark 3             #0F2E22 */
+    --c-hb: 112 184 255;       /* Hub app accent          #70B8FF */
+    --c-hb-tint: 13 40 71;     /* Hub app panel           #0D2847 */
     --c-nt: 177 169 255;       /* iris dark 11            #B1A9FF */
     --c-nt-tint: 32 34 72;     /* iris dark 3             #202248 */
 
@@ -206,34 +206,36 @@ body {
   }
 }
 
-/* MakePerfect. The app's accent is Radix red 9 #E5484D; the rest are its
-   Radix red siblings. */
+/* MakePerfect. Crimson and neutral greys: the app's charcoal (#18191B), its slate
+   greys (Radix slate), and a crimson a step deeper than the icon's #EE2E24.
+   Crimson is only for buttons, lines and text on white. On dark, small text stays
+   grey: a red light enough to read there turns pink. */
 .theme-mp {
-  --c-accent: 206 44 49;      /* red 11 #CE2C31 */
-  --c-action: 229 72 77;      /* red 9  #E5484D  app accent */
+  --c-accent: 166 16 30;      /* #A6101E crimson text, 7.9:1 on white */
+  --c-action: 190 18 32;      /* #BE1220 crimson fill, white text 6.5:1 */
   --c-onaction: 255 255 255;
-  --c-tint: 254 235 236;      /* red 3  #FEEBEC */
-  --c-tintink: 100 23 35;     /* red 12 */
-  --c-deep: 100 23 35;        /* red 12 #641723 */
-  --c-ondeep: 252 252 253;
-  --c-deepsub: 255 205 206;   /* red 5  #FFCDCE */
-  --c-deepaccent: 244 169 170;/* red 7  #F4A9AA */
-  --c-deepline: 206 44 49;
-  --c-deepbtn: 229 72 77;
+  --c-tint: 240 240 243;      /* slate 3  #F0F0F3 */
+  --c-tintink: 28 32 36;      /* slate 12 */
+  --c-deep: 24 25 27;         /* #18191B  app surface */
+  --c-ondeep: 237 238 240;
+  --c-deepsub: 176 180 186;   /* slate dark 11 #B0B4BA */
+  --c-deepaccent: 237 238 240;
+  --c-deepline: 190 18 32;
+  --c-deepbtn: 190 18 32;
   --c-ondeepbtn: 255 255 255;
 }
 @media (prefers-color-scheme: dark) {
   .theme-mp {
-    --c-accent: 255 149 146;    /* red dark 11 #FF9592  app highlight */
-    --c-action: 229 72 77;      /* red dark 9 */
-    --c-tint: 80 15 28;         /* red dark 4 #500F1C */
-    --c-tintink: 255 149 146;
-    --c-deep: 80 15 28;         /* red dark 4 */
+    --c-accent: 205 208 213;    /* light grey */
+    --c-action: 190 18 32;
+    --c-tint: 46 49 53;         /* slate dark 5 #2E3135 */
+    --c-tintink: 237 238 240;
+    --c-deep: 24 25 27;
     --c-ondeep: 237 238 240;
-    --c-deepsub: 255 149 146;
-    --c-deepaccent: 255 149 146;
-    --c-deepline: 114 35 45;    /* red dark 6 #72232D */
-    --c-deepbtn: 229 72 77;
+    --c-deepsub: 176 180 186;
+    --c-deepaccent: 237 238 240;
+    --c-deepline: 190 18 32;
+    --c-deepbtn: 190 18 32;
   }
 }
 
@@ -270,34 +272,35 @@ body {
 
 /* UserBase has no overrides: its workspace is blue like the site, so theme-ub keeps the site's own roles. */
 
-/* Hub. The app's accent is Radix jade dark 11 #1FD8A4 and its solid is jade 9;
-   the rest are their Radix jade siblings. */
+/* Hub. The app's own blues: header #0F1E30, accent #70B8FF (Radix blue dark 11),
+   panel #0D2847 (blue dark 3). Light mode uses the same scale's light steps. */
 .theme-hb {
-  --c-accent: 29 122 97;      /* #1D7A61  jade 11 #208368 darkened to pass AA: 4.7:1 on the tint */
-  --c-action: 41 163 131;     /* jade 9  #29A383  app solid */
+  --c-accent: 11 104 184;     /* blue 11 darkened, 5.7:1 on white */
+  --c-action: 11 104 184;
   --c-onaction: 255 255 255;
-  --c-tint: 230 247 237;      /* jade 3  #E6F7ED */
-  --c-tintink: 29 59 49;      /* jade 12 */
-  --c-deep: 29 59 49;         /* jade 12 #1D3B31 */
-  --c-ondeep: 252 252 253;
-  --c-deepsub: 195 233 215;   /* jade 5  #C3E9D7 */
-  --c-deepaccent: 139 206 182;/* jade 7  #8BCEB6 */
-  --c-deepline: 32 131 104;   /* jade 11 */
-  --c-deepbtn: 41 163 131;
-  --c-ondeepbtn: 255 255 255;
+  --c-tint: 230 244 254;      /* blue 3   #E6F4FE */
+  --c-tintink: 17 50 100;     /* blue 12 */
+  --c-deep: 15 30 48;         /* #0F1E30  app header and icon */
+  --c-ondeep: 237 238 240;
+  --c-deepsub: 194 230 255;   /* blue dark 12 #C2E6FF */
+  --c-deepaccent: 112 184 255;/* #70B8FF  app accent */
+  --c-deepline: 32 93 158;    /* blue dark 7  #205D9E */
+  --c-deepbtn: 112 184 255;
+  --c-ondeepbtn: 16 18 14;    /* #10120E  the app's ink on its accent */
 }
 @media (prefers-color-scheme: dark) {
   .theme-hb {
-    --c-accent: 31 216 164;     /* jade dark 11 #1FD8A4  app accent */
-    --c-action: 41 163 131;     /* jade dark 9 */
-    --c-tint: 11 59 44;         /* jade dark 4 #0B3B2C */
-    --c-tintink: 31 216 164;
-    --c-deep: 11 59 44;         /* jade dark 4 */
+    --c-accent: 112 184 255;
+    --c-action: 112 184 255;
+    --c-onaction: 16 18 14;
+    --c-tint: 13 40 71;         /* #0D2847 */
+    --c-tintink: 194 230 255;
+    --c-deep: 15 30 48;
     --c-ondeep: 237 238 240;
-    --c-deepsub: 31 216 164;
-    --c-deepaccent: 31 216 164;
-    --c-deepline: 27 87 69;     /* jade dark 6 #1B5745 */
-    --c-deepbtn: 41 163 131;
+    --c-deepsub: 194 230 255;
+    --c-deepaccent: 112 184 255;
+    --c-deepline: 32 93 158;
+    --c-deepbtn: 112 184 255;
   }
 }
 
