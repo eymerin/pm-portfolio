@@ -95,10 +95,10 @@ export default function Projects() {
               <div className="flex-1 min-w-60">
                 <h2 className="text-xl font-bold text-site-ink mb-2">No Trouble</h2>
                 <p className="text-sm text-site-secondary leading-relaxed max-w-md mb-3">
-                  Guided troubleshooting for support agents, and why I threw out a matcher that scored 95%.
+                  Guided troubleshooting that gives support agents the next question to ask, and engineering a complete report.
                 </p>
                 <p className="text-xs text-site-muted max-w-md">
-                  <span className="text-site-emerald font-semibold">PM Signal:</span> Measuring quality, support workflows, privacy.
+                  <span className="text-site-emerald font-semibold">PM Signal:</span> Workflow design, support operations, privacy.
                 </p>
               </div>
               <span className="text-sm text-site-muted group-hover:text-site-emerald transition-colors font-medium self-center shrink-0">

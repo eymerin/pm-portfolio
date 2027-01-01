@@ -55,8 +55,11 @@ Documentation: placeholder, to be filled.
 ### Brobot
 Accountability buddy, an Android app. Page: `/projects/brobot`. Facts come from the Brobot repo.
 
+### No Trouble
+Guided troubleshooting for support agents, a live web app. Page: `/projects/no-trouble`. Facts come from the No Trouble repo.
+
 ### Not in this format yet
-`/projects/hub` and `/projects/no-trouble`.
+`/projects/hub`.
 
 ## Usage
 
