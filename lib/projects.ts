@@ -386,7 +386,7 @@ export const PROJECTS: Project[] = [
         "It's a personal tool with one user, me. It has my first weigh-ins but no history from the other apps yet, so there are no results to share",
       ],
     },
-    caseStudy: null,
+    caseStudy: "/projects/hub",
     screenNote: "Sample data. The names and numbers on these screens are made up.",
     screens: [HB.today, HB.habits, HB.review],
   },

@@ -9,7 +9,7 @@ export default function Projects() {
       <p className="text-xs text-site-emerald font-semibold uppercase tracking-widest mb-6">Portfolio</p>
       <h1 className="text-3xl sm:text-4xl font-bold text-site-ink leading-tight mb-4">Projects</h1>
       <p className="text-site-secondary text-base mb-10 sm:mb-14 max-w-xl leading-relaxed">
-        I build products to explore real user problems, sharpen product judgment, and keep improving how I think. Each project explores a different product challenge: consumer retention, behavior systems, and B2B operations.
+        I build products to explore real user problems, sharpen product judgment, and keep improving how I think. Each project explores a different product challenge: consumer retention, behavior systems, B2B operations, and privacy.
       </p>
 
       <div className="space-y-4">
@@ -45,6 +45,25 @@ export default function Projects() {
                 </p>
               </div>
               <span className="text-sm text-site-muted group-hover:text-indigo-400 transition-colors font-medium self-center shrink-0">
+                View case study
+              </span>
+            </div>
+          </div>
+        </Link>
+
+        <Link href="/projects/hub" className="group block">
+          <div className="bg-site-surface rounded-2xl p-8 border border-site-border/25 hover:border-site-accent/50 transition-all duration-300">
+            <div className="flex items-start justify-between gap-6 flex-wrap">
+              <div className="flex-1 min-w-60">
+                <h2 className="text-xl font-bold text-site-ink mb-2">Hub</h2>
+                <p className="text-sm text-site-secondary leading-relaxed max-w-md mb-3">
+                  One screen for five connected apps, and how I decided what each one may share.
+                </p>
+                <p className="text-xs text-site-muted max-w-md">
+                  <span className="text-site-emerald font-semibold">PM Signal:</span> Privacy trade-offs, integrations, honest testing.
+                </p>
+              </div>
+              <span className="text-sm text-site-muted group-hover:text-site-emerald transition-colors font-medium self-center shrink-0">
                 View case study
               </span>
             </div>
