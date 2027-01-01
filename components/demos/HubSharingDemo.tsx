@@ -1,84 +1,152 @@
 "use client";
-import { useState } from "react";
-import { APPS, AppIcon, Caps, H, HubWindow, Panel, type HubApp } from "./hubKit";
+import { useEffect, useRef, useState } from "react";
+import { AppIcon, Button, Card, goTo, Header, muted, NAMES, Opening, Outside, OutsideLabel, Page, Phone, ruled, small, Tabs, type HubApp } from "./hubKit";
 
-// What each app sends and what it keeps, from the Hub's data map (hub: docs/data-map.md).
+// The app's Your apps page (hub: screens/Apps.tsx and lib/apps.ts). What each app sends and what it keeps comes from
+// the Hub's data map (hub: docs/data-map.md).
 
 type Thing = { id: string; app: HubApp; text: string; sent?: string; kept?: string };
 const THINGS: Thing[] = [
-  { id: "push", app: "brobot", text: "You finished Push day", sent: "Workout: Push day, done" },
-  { id: "chat", app: "brobot", text: "You told Brobot about your day", kept: "Chats never go to the Hub. It hears that a workout happened, never what you said." },
-  { id: "chili", app: "freshprep", text: "You ate turkey chili", sent: "Meal: Turkey chili, 420 cal, eaten" },
-  { id: "list", app: "freshprep", text: "You wrote a shopping list", kept: "Your shopping list stays in FreshPrep. Today has no use for it." },
-  { id: "scales", app: "makeperfect", text: "You practiced guitar scales", sent: "Practice: Guitar scales, 25 min" },
-  { id: "note", app: "makeperfect", text: "You noted “slow down at bar 4”", kept: "Practice notes stay in MakePerfect. The session counts without them." },
-  { id: "swipe", app: "recipe-swipe", text: "You passed on 12 recipes", kept: "What you swipe on stays in Recipe Swipe." },
-  { id: "orzo", app: "recipe-swipe", text: "You sent a recipe to FreshPrep", sent: "Recipe for FreshPrep: Lemon chicken orzo" },
+  { id: "push", app: "brobot", text: "Finish Push day", sent: "Workout: Push day, done" },
+  { id: "chat", app: "brobot", text: "Tell Brobot about your day", kept: "Chats never go to the Hub. It hears that a workout happened, never what you said." },
+  { id: "chili", app: "freshprep", text: "Eat turkey chili", sent: "Meal: Turkey chili, 420 cal, eaten" },
+  { id: "list", app: "freshprep", text: "Write a shopping list", kept: "Your shopping list stays in FreshPrep. Today has no use for it." },
+  { id: "scales", app: "makeperfect", text: "Practice guitar scales", sent: "Practice: Guitar scales, 25 min" },
+  { id: "note", app: "makeperfect", text: "Note “slow down at bar 4”", kept: "Practice notes stay in MakePerfect. The session counts without them." },
+  { id: "orzo", app: "recipe-swipe", text: "Send a recipe to FreshPrep", sent: "Recipe for FreshPrep: Lemon chicken orzo" },
+  { id: "swipe", app: "recipe-swipe", text: "Pass on 12 recipes", kept: "What you swipe on stays in Recipe Swipe." },
 ];
-const ORDER: HubApp[] = ["brobot", "freshprep", "makeperfect", "recipe-swipe"];
+const APPS: { id: HubApp; tracks: string; heard: string }[] = [
+  { id: "brobot", tracks: "Workouts and reminders", heard: "10 min ago" },
+  { id: "freshprep", tracks: "Meals prepped and eaten", heard: "35 min ago" },
+  { id: "makeperfect", tracks: "Practice sessions", heard: "2 h ago" },
+  { id: "recipe-swipe", tracks: "Recipes sent to FreshPrep", heard: "yesterday" },
+];
 
 export default function HubSharingDemo() {
   const [picked, setPicked] = useState<{ id: string; off: boolean } | null>(null);
   const [got, setGot] = useState<string[]>([]);
   const [off, setOff] = useState<HubApp[]>([]);
+  const [opened, setOpened] = useState<HubApp | null>(null);
+  const [onWay, setOnWay] = useState(false);
+  const first = useRef<HTMLButtonElement>(null);
+  const phone = useRef<HTMLDivElement>(null);
   const last = picked && THINGS.find((t) => t.id === picked.id)!;
 
+  useEffect(() => {
+    if (opened) goTo(first.current);
+  }, [opened]);
   function pick(t: Thing) {
     const stopped = off.includes(t.app);
     setPicked({ id: t.id, off: stopped });
-    if (t.sent && !stopped && !got.includes(t.id)) setGot([...got, t.id]);
+    if (!t.sent || stopped) return;
+    if (!got.includes(t.id)) setGot([...got, t.id]);
+    if (t.id === "orzo") setOnWay(true);
+  }
+  function open(app: HubApp) {
+    setOpened(app);
+    setPicked(null);
+    if (app === "freshprep" && !off.includes(app)) setOnWay(false); // it picks up what was waiting
+  }
+  function back() {
+    const app = opened;
+    setOpened(null);
+    requestAnimationFrame(() => goTo(phone.current?.querySelector<HTMLElement>(`[data-open="${app}"]`)));
   }
   const crossed = last && !picked.off && last.sent;
+  const shown = opened ? APPS.filter((a) => a.id === opened) : APPS;
 
   return (
-    <HubWindow label="What crosses over to the Hub" title="Sharing" aside={<span style={{ fontSize: 13, color: H.boxText }}>{got.length} received</span>}
-      footer={
-        <div>
-          <div aria-live="polite" style={{ minHeight: 104 }}>
-            <div key={picked ? picked.id + picked.off : "start"} className="hbd-in" style={{ borderRadius: 18, padding: 14, border: `1px solid ${crossed ? H.accent : H.line}`, background: crossed ? H.box : H.raised }}>
-              <p style={{ fontSize: 15, fontWeight: 700 }}>{!last ? "Tap something you did today." : picked.off ? `${APPS[last.app].name} isn't sharing.` : crossed ? "The Hub gets one line." : "This stays where it is."}</p>
-              <p style={{ fontSize: 14, color: crossed ? H.boxText : H.muted, lineHeight: 1.45, marginTop: 3 }}>
-                {!last ? "See what the Hub receives, and what never leaves the app." : picked.off ? "Nothing new crosses over until you turn it back on. The app itself works as usual." : last.sent ?? last.kept}
-              </p>
-            </div>
+    <Phone
+      label="Demo: choose what crosses over"
+      after={
+        <>
+          <div className="mb-3 space-y-3">
+            {shown.map((a) => (
+              <div key={a.id} role="group" aria-label={`In ${NAMES[a.id]}`}>
+                <OutsideLabel>{NAMES[a.id]}{off.includes(a.id) && ", not sharing"}</OutsideLabel>
+                <div className="flex gap-2">
+                  {THINGS.filter((t) => t.app === a.id).map((t, i) => <Outside key={t.id} ref={opened && !i ? first : undefined} pressed={picked?.id === t.id} onClick={() => pick(t)}>{t.text}</Outside>)}
+                </div>
+              </div>
+            ))}
+            {opened && <div className="flex"><Outside main onClick={back}>Back to the Hub</Outside></div>}
           </div>
-          <div style={{ height: 12 }} />
-          <Caps>In the Hub</Caps>
-          <ul aria-label="Received by the Hub" style={{ marginTop: 6, minHeight: 84 }}>
-            {got.length === 0 && <li style={{ fontSize: 14, color: H.muted }}>Nothing yet.</li>}
-            {got.map((id) => <li key={id} className="hbd-in" style={{ fontSize: 14, lineHeight: 1.5 }}>{THINGS.find((t) => t.id === id)!.sent}</li>)}
-          </ul>
-        </div>
+          <p aria-live="polite" className="min-h-[60px] text-sm leading-snug text-site-secondary">
+            <strong className="text-site-ink">{!last ? "Do something in an app." : picked.off ? `${NAMES[last.app]} isn't sharing.` : crossed ? "The Hub gets one line." : "This stays where it is."}</strong>{" "}
+            {!last ? "See what the Hub receives, and what never leaves the app. To stop an app sharing, tap its name in the Hub." : picked.off ? "Nothing new crosses over until you turn it back on. The app itself works as usual." : last.sent ?? last.kept}
+          </p>
+          <div className="mt-3 border-t border-site-border pt-3">
+            <OutsideLabel>Everything the Hub has received</OutsideLabel>
+            <ul aria-label="Everything the Hub has received" className="text-sm leading-relaxed text-site-secondary">
+              {got.length === 0 ? <li>Nothing yet.</li> : got.map((id) => <li key={id}>{THINGS.find((t) => t.id === id)!.sent}</li>)}
+            </ul>
+          </div>
+        </>
       }
     >
-      <div style={{ display: "grid", gap: 10 }}>
-        {ORDER.map((app) => {
-          const stopped = off.includes(app);
-          return (
-            <Panel key={app} style={{ padding: 12 }}>
-              <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8 }}>
-                <AppIcon app={app} size={28} />
-                <span style={{ flex: 1, fontSize: 15, fontWeight: 600 }}>{APPS[app].name}</span>
-                <button type="button" role="switch" aria-checked={!stopped} aria-label={`${APPS[app].name} shares with the Hub`} className="hbd-btn" onClick={() => setOff(stopped ? off.filter((a) => a !== app) : [...off, app])}
-                  style={{ display: "flex", alignItems: "center", gap: 8, minHeight: 32, fontSize: 13, color: H.muted }}>
-                  {stopped ? "Off" : "Sharing"}
-                  <span aria-hidden="true" className="hbd-move" style={{ width: 40, height: 24, borderRadius: 12, padding: 3, display: "flex", justifyContent: stopped ? "flex-start" : "flex-end", background: stopped ? H.line : H.accent }}>
-                    <span style={{ width: 18, height: 18, borderRadius: 9, background: stopped ? H.muted : H.ink }} />
-                  </span>
-                </button>
-              </div>
-              <div style={{ display: "grid", gap: 6 }}>
-                {THINGS.filter((t) => t.app === app).map((t) => (
-                  <button key={t.id} type="button" className="hbd-btn" aria-pressed={picked?.id === t.id} onClick={() => pick(t)}
-                    style={{ minHeight: 40, textAlign: "left", padding: "8px 12px", borderRadius: 12, fontSize: 14, color: H.text, background: H.raised, border: `1px solid ${picked?.id === t.id ? H.accent : H.line}` }}>
-                    {t.text}
-                  </button>
-                ))}
-              </div>
-            </Panel>
-          );
-        })}
+      {opened ? <Opening app={opened} /> : (
+        <div ref={phone} className="contents">
+          <Header title="Your apps" inner />
+          <Page label="Your apps">
+            <div className="space-y-3">
+              <Card className="px-4 py-1">
+                <ul>
+                  {APPS.map((a) => (
+                    <AppLine key={a.id} app={a.id} sharing={!off.includes(a.id)} onOpen={() => open(a.id)}
+                      onShare={(on) => setOff(on ? off.filter((x) => x !== a.id) : [...off, a.id])}
+                      about={`${a.tracks}. ${off.includes(a.id) ? "It can’t send to or read from your Hub." : `Last heard from ${got.some((id) => THINGS.find((t) => t.id === id)!.app === a.id) ? "just now" : a.heard}.`}`} />
+                  ))}
+                </ul>
+              </Card>
+              {onWay && (
+                <Card title="On the way" className="px-4 pb-1 pt-4">
+                  <p className="py-3">Lemon chicken orzo, from Recipe Swipe to FreshPrep<span className={`block ${small} ${muted}`}>Sent just now. It arrives when you open the app</span></p>
+                </Card>
+              )}
+            </div>
+          </Page>
+          <Tabs />
+        </div>
+      )}
+    </Phone>
+  );
+}
+
+function AppLine({ app, about, sharing, onOpen, onShare }: { app: HubApp; about: string; sharing: boolean; onOpen: () => void; onShare: (on: boolean) => void }) {
+  const [open, setOpen] = useState(false);
+  const [asking, setAsking] = useState(false);
+  const name = useRef<HTMLButtonElement>(null);
+  const share = (on: boolean) => {
+    onShare(on);
+    setAsking(false);
+    name.current?.focus({ preventScroll: true }); // the button that was pressed is gone
+  };
+  return (
+    <li className={`py-2 ${ruled}`}>
+      <div className="flex items-center gap-3">
+        <button ref={name} type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="flex min-h-[56px] min-w-0 flex-1 items-center gap-3 text-left">
+          <AppIcon app={app} />
+          <span className="min-w-0 flex-1">{NAMES[app]}<span className={`block ${small} ${muted}`}>{sharing ? "Up to date" : "Not sharing with the Hub"}</span></span>
+        </button>
+        <Button compact kind="plain" data-open={app} onClick={onOpen} aria-label={`Open ${NAMES[app]}`} className="min-w-[88px]">Open</Button>
       </div>
-    </HubWindow>
+      {open && (
+        <div className={`pb-2 pl-[52px] ${small} ${muted}`}>
+          <p>{about}</p>
+          {!sharing && <Button compact kind="plain" className="mt-2" onClick={() => share(true)}>Start sharing</Button>}
+          {sharing && !asking && <Button compact kind="plain" className="mt-2" onClick={() => setAsking(true)}>Stop sharing</Button>}
+          {sharing && asking && (
+            <div role="group" aria-label={`Stop sharing ${NAMES[app]}`}>
+              <p className="mt-2">{NAMES[app]} will be signed out of the Hub. What it already sent stays here, and the app itself keeps working.</p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                <Button compact kind="danger" autoFocus onClick={() => share(false)}>Stop sharing</Button>
+                <Button compact kind="plain" onClick={() => share(true)}>Cancel</Button>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+    </li>
   );
 }

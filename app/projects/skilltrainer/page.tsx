@@ -181,7 +181,7 @@ export default function SkillTrainerCaseStudy() {
               },
             ].map(item => (
               <Card key={item.title}>
-                <h4 className="text-sm font-semibold text-site-ink mb-1.5">{item.title}</h4>
+                <h3 className="text-sm font-semibold text-site-ink mb-1.5">{item.title}</h3>
                 <p className="text-sm text-site-muted leading-relaxed">{item.body}</p>
               </Card>
             ))}
@@ -245,7 +245,7 @@ export default function SkillTrainerCaseStudy() {
               },
             ].map(item => (
               <Card key={item.title}>
-                <h4 className="text-sm font-semibold text-site-ink mb-2">{item.title}</h4>
+                <h3 className="text-sm font-semibold text-site-ink mb-2">{item.title}</h3>
                 <p className="text-sm text-site-muted leading-relaxed">{item.body}</p>
               </Card>
             ))}
@@ -335,7 +335,7 @@ export default function SkillTrainerCaseStudy() {
               },
             ].map(item => (
               <Card key={item.title}>
-                <h4 className="text-sm font-semibold text-site-ink mb-2">{item.title}</h4>
+                <h3 className="text-sm font-semibold text-site-ink mb-2">{item.title}</h3>
                 <p className="text-sm text-site-muted leading-relaxed">{item.body}</p>
               </Card>
             ))}
@@ -435,7 +435,7 @@ export default function SkillTrainerCaseStudy() {
               subtitle="Product Loop"
               title="The complete practice loop"
               problem="Practice tools often log effort without making progress visible. The user finishes a session, but the product does not clearly show what changed."
-              insight="Home recommends the next action. Session mode runs the routine with required status per exercise. Completion shows rank and streak feedback, and Home reflects the new state. The loop closes."
+              insight="Home recommends the next action. Session mode runs the routine and saves each exercise as Done, Partial or Skipped. Completion shows rank and streak feedback, and Home reflects the new state. The loop closes."
             >
               <SkillDashboardDemo />
             </DemoSection>
@@ -490,9 +490,9 @@ export default function SkillTrainerCaseStudy() {
                 tradeoff: "Structure vs. immediacy",
               },
               {
-                title: "Status required, no default",
-                body: "Complete, Partial, and Rescheduled must be selected before advancing. No default. A required choice produces an honest log. An optional field produces a field that gets skipped.",
-                tradeoff: "Friction vs. signal quality",
+                title: "Every exercise gets a status",
+                body: "Each exercise is saved as Done, Partial or Skipped, and the main button says which one it will save. Moving on takes one tap, and the log still shows what really happened.",
+                tradeoff: "Speed vs. signal quality",
               },
               {
                 title: "localStorage only, no account",
@@ -512,7 +512,7 @@ export default function SkillTrainerCaseStudy() {
             ].map(item => (
               <Card key={item.title}>
                 <div className="flex items-start justify-between gap-2 mb-2">
-                  <h4 className="text-sm font-semibold text-site-ink">{item.title}</h4>
+                  <h3 className="text-sm font-semibold text-site-ink">{item.title}</h3>
                   <span className="text-xs text-site-tintink bg-site-tint px-2 py-0.5 rounded-full whitespace-nowrap shrink-0">{item.tradeoff}</span>
                 </div>
                 <p className="text-sm text-site-muted leading-relaxed">{item.body}</p>
@@ -536,7 +536,7 @@ export default function SkillTrainerCaseStudy() {
             <div className="divide-y divide-site-border">
               {[
                 ["Routine builder",               "Per-entry metric config and optional day scheduling. The same exercise tracks differently across routines — config on the entry keeps the library reusable."],
-                ["Session execution",             "Counter UI for reps/sets, countdown and countup timer, success tracking. Status required per exercise, no default — an honest log requires a deliberate choice."],
+                ["Session execution",             "Counter UI for reps/sets, countdown and countup timer, success tracking. Every exercise is saved as Done, Partial or Skipped, and the main button says which."],
                 ["Onboarding with starter packs", "Five domain packs plus a build-from-scratch path. Solves the cold-start problem by giving users a working system before their first session."],
                 ["Home with smart CTA",           "Rule-based hero card, seven-day week strip, and a prioritized CTA that always surfaces the right next action based on the user's schedule and history."],
                 ["Progress screen",               "Mastery ranks per subject (Unranked through Diamond) with progress bars and milestones. Ranks earned by completing routines, not logging minutes."],
@@ -566,7 +566,6 @@ export default function SkillTrainerCaseStudy() {
                   ["Account and sync",          "Deferred to keep first use frictionless. Sync becomes valuable once users have history worth protecting."],
                   ["Community starter packs",   "High upside, but only after the solo workflow is proven and accounts exist."],
                   ["Social and coach features", "A natural expansion, but a second audience. The solo learner model comes first."],
-                  ["Settings screen",           "Low impact until there's a concrete reason users need data reset or preference management."],
                 ].map(([item, reason]) => (
                   <div key={item} className="px-4 py-3 flex gap-4 items-start">
                     <div className="w-1.5 h-1.5 rounded-full bg-site-strong mt-2 shrink-0" />
@@ -600,7 +599,7 @@ export default function SkillTrainerCaseStudy() {
             ].map((item) => (
               <details key={item.shift} className="group bg-site-surface border border-site-border rounded-xl overflow-hidden">
                 <summary className="flex gap-3 items-center px-4 py-3.5 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-                  <h4 className="text-sm font-semibold text-site-ink flex-1">{item.shift}</h4>
+                  <h3 className="text-sm font-semibold text-site-ink flex-1">{item.shift}</h3>
                   <svg className="w-4 h-4 text-site-muted group-open:rotate-180 transition-transform shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
                   </svg>
@@ -653,7 +652,7 @@ export default function SkillTrainerCaseStudy() {
               {
                 category: "Product quality signals",
                 metrics: [
-                  { name: "Rescheduled exercise rate per session",  why: "High rates signal over-scoped routines. That's a data quality problem and a sign the setup flow isn't helping users build realistic plans." },
+                  { name: "Skipped exercise rate per session",  why: "High rates signal over-scoped routines. That's a data quality problem and a sign the setup flow isn't helping users build realistic plans." },
                   { name: "Routine edit frequency after first use", why: "Heavy early editing means first-run setup produces poor-fit routines. If this is high, starter packs need refinement." },
                 ],
               },
@@ -681,7 +680,7 @@ export default function SkillTrainerCaseStudy() {
               {[
                 ["Freemium tier",           "One subject, two routines free. Upgrade trigger: adding a second subject — exactly when value is established."],
                 ["Cloud sync subscription", "Data stays on-device in MVP. Sync is the obvious paid tier once the habit forms and data has real value."],
-                ["Premium analytics",       "Completion trends, rescheduling patterns, velocity over time. Meaningful once users have weeks of history."],
+                ["Premium analytics",       "Completion trends, patterns in what gets skipped, velocity over time. Meaningful once users have weeks of history."],
               ].map(([model, note]) => (
                 <div key={model} className="px-4 py-3 flex gap-4 items-start">
                   <div className="w-1.5 h-1.5 rounded-full bg-site-accent/60 mt-2 shrink-0" />
@@ -705,24 +704,24 @@ export default function SkillTrainerCaseStudy() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-12">
             {[
               {
-                title: "Sessions Hub",
+                title: "Reminders when the app is closed",
                 priority: "High",
-                body: "The Sessions tab is a list of routines with recent sessions appended. It should be a hub: active session resume at top, today's schedule, quick history access. The data exists. The organization doesn't.",
+                body: "Today shows what's due, but only once you open the app. A phone notification at the time you choose would reach people on the days they forget.",
               },
               {
-                title: "Smarter Home CTA",
+                title: "A better default without a schedule",
                 priority: "High",
-                body: "The smart CTA has a rule hierarchy — resume, today's routine, overdue, any. The gap is a last-used fallback for non-schedulers and better surfacing of overdue sessions from earlier in the week.",
+                body: "Home puts an unfinished session first, then whatever is due today. People who don't schedule days still have to choose a routine. Offering the one they used last would save that step.",
               },
               {
-                title: "Subject-level history",
+                title: "Corrections that reach the Hub",
                 priority: "Medium",
-                body: "Subject Detail shows 8 sessions inline. A filtered view per subject lets users track their arc in one discipline without scrolling through unrelated sessions.",
+                body: "You can fix a finished session in the app, but the Hub keeps the first version it received. An edit should update both.",
               },
             ].map(item => (
               <Card key={item.title}>
                 <div className="flex items-center justify-between mb-2">
-                  <h4 className="text-sm font-semibold text-site-ink">{item.title}</h4>
+                  <h3 className="text-sm font-semibold text-site-ink">{item.title}</h3>
                   <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${
                     item.priority === "High"
                       ? "bg-site-tint text-site-tintink"
@@ -753,7 +752,7 @@ export default function SkillTrainerCaseStudy() {
               },
             ].map(item => (
               <div key={item.title} className="border-l-2 border-site-border pl-5">
-                <h4 className="text-sm font-semibold text-site-ink mb-1">{item.title}</h4>
+                <h3 className="text-sm font-semibold text-site-ink mb-1">{item.title}</h3>
                 <p className="text-sm text-site-muted leading-relaxed">{item.body}</p>
               </div>
             ))}

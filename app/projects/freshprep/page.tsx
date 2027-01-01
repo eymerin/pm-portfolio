@@ -162,7 +162,7 @@ export default function FreshPrepCaseStudy() {
               { title: "Eating without inventory",         body: "When nothing tracks what is available, they default to the same meal repeatedly and miss variety they already prepped." },
             ].map((item) => (
               <Card key={item.title}>
-                <h4 className="text-sm font-semibold text-site-ink mb-1.5">{item.title}</h4>
+                <h3 className="text-sm font-semibold text-site-ink mb-1.5">{item.title}</h3>
                 <p className="text-sm text-site-muted leading-relaxed">{item.body}</p>
               </Card>
             ))}
@@ -203,7 +203,7 @@ export default function FreshPrepCaseStudy() {
               },
             ].map(item => (
               <Card key={item.title}>
-                <h4 className="text-sm font-semibold text-site-ink mb-2">{item.title}</h4>
+                <h3 className="text-sm font-semibold text-site-ink mb-2">{item.title}</h3>
                 <p className="text-sm text-site-muted leading-relaxed">{item.body}</p>
               </Card>
             ))}
@@ -284,7 +284,7 @@ export default function FreshPrepCaseStudy() {
               { title: "Designed for weekly return",            body: "Onboarding captures prep frequency and weekly targets. The dashboard zones, streak tracking, coverage estimates, and weekly reset trigger all reinforce the recurring habit — not just the first prep session." },
             ].map((item) => (
               <Card key={item.title}>
-                <h4 className="text-sm font-semibold text-site-ink mb-2">{item.title}</h4>
+                <h3 className="text-sm font-semibold text-site-ink mb-2">{item.title}</h3>
                 <p className="text-sm text-site-muted leading-relaxed">{item.body}</p>
               </Card>
             ))}
@@ -389,7 +389,7 @@ export default function FreshPrepCaseStudy() {
               subtitle="Scheduling Design"
               title="Schedule from inventory, not from ideas"
               problem="Without a scheduling layer over a real inventory, users eat whatever's most visible. Variety and intention get lost by Tuesday."
-              insight="The calendar is a consumption interface over real inventory — not an abstract planner. Swap is always available; eaten meals lock out of further changes."
+              insight="The calendar is a consumption interface over real inventory, not an abstract planner. A planned meal can be swapped at any time; an eaten one cannot."
             >
               <ScheduleSwapDemo />
             </DemoSection>
@@ -457,7 +457,7 @@ export default function FreshPrepCaseStudy() {
             ].map((item) => (
               <Card key={item.title}>
                 <div className="flex items-start justify-between gap-2 mb-2">
-                  <h4 className="text-sm font-semibold text-site-ink">{item.title}</h4>
+                  <h3 className="text-sm font-semibold text-site-ink">{item.title}</h3>
                   <span className="text-xs text-site-tintink bg-site-tint px-2 py-0.5 rounded-full whitespace-nowrap shrink-0">{item.tradeoff}</span>
                 </div>
                 <p className="text-sm text-site-muted leading-relaxed">{item.body}</p>
@@ -550,7 +550,7 @@ export default function FreshPrepCaseStudy() {
             ].map((item) => (
               <details key={item.shift} className="group bg-site-surface border border-site-border rounded-xl overflow-hidden">
                 <summary className="flex gap-3 items-center px-4 py-3.5 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-                  <h4 className="text-sm font-semibold text-site-ink flex-1">{item.shift}</h4>
+                  <h3 className="text-sm font-semibold text-site-ink flex-1">{item.shift}</h3>
                   <svg className="w-4 h-4 text-site-muted group-open:rotate-180 transition-transform shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
                   </svg>
@@ -664,7 +664,7 @@ export default function FreshPrepCaseStudy() {
             ].map((item) => (
               <Card key={item.title}>
                 <div className="flex items-start justify-between gap-2 mb-2">
-                  <h4 className="text-sm font-semibold text-site-ink">{item.title}</h4>
+                  <h3 className="text-sm font-semibold text-site-ink">{item.title}</h3>
                   <span className="text-xs text-site-tintink bg-site-tint px-2 py-0.5 rounded-full whitespace-nowrap shrink-0">{item.tradeoff}</span>
                 </div>
                 <p className="text-sm text-site-secondary leading-relaxed">{item.body}</p>
@@ -673,7 +673,7 @@ export default function FreshPrepCaseStudy() {
           </div>
 
           <div className="border-l-2 border-site-accent pl-5 max-w-2xl">
-            <h4 className="text-sm font-semibold text-site-ink mb-1">What it taught me</h4>
+            <h3 className="text-sm font-semibold text-site-ink mb-1">What it taught me</h3>
             <p className="text-sm text-site-secondary leading-relaxed">
               My instincts about which flow was painful and which one worked turned out right, but only the numbers made them safe to act on. Measuring first kept the fixes where the effort actually was, and re-measuring turned &ldquo;should be better&rdquo; into &ldquo;is better.&rdquo;
             </p>
@@ -759,7 +759,7 @@ export default function FreshPrepCaseStudy() {
             ].map((item) => (
               <Card key={item.title}>
                 <div className="flex items-center justify-between mb-2">
-                  <h4 className="text-sm font-semibold text-site-ink">{item.title}</h4>
+                  <h3 className="text-sm font-semibold text-site-ink">{item.title}</h3>
                   <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${item.priority === "High" ? "bg-site-tint text-site-tintink" : "bg-site-slot text-site-muted"}`}>{item.priority}</span>
                 </div>
                 <p className="text-sm text-site-muted leading-relaxed">{item.body}</p>
@@ -775,7 +775,7 @@ export default function FreshPrepCaseStudy() {
               { title: "The data model is a business decision",  body: "Once the prep batch became the central object with real state — servings, freshness, scheduled slots — the metrics designed themselves. A clear data model produces clear instrumentation. Fuzzy objects produce fuzzy signals." },
             ].map((item) => (
               <div key={item.title} className="border-l-2 border-site-border pl-5">
-                <h4 className="text-sm font-semibold text-site-ink mb-1">{item.title}</h4>
+                <h3 className="text-sm font-semibold text-site-ink mb-1">{item.title}</h3>
                 <p className="text-sm text-site-muted leading-relaxed">{item.body}</p>
               </div>
             ))}
