@@ -17,9 +17,9 @@ const THINGS: Thing[] = [
   { id: "swipe", app: "recipe-swipe", text: "Pass on 12 recipes", kept: "What you swipe on stays in Recipe Swipe." },
 ];
 const APPS: { id: HubApp; tracks: string; heard: string }[] = [
-  { id: "brobot", tracks: "Workouts and reminders", heard: "10 min ago" },
-  { id: "freshprep", tracks: "Meals prepped and eaten", heard: "35 min ago" },
-  { id: "makeperfect", tracks: "Practice sessions", heard: "2 h ago" },
+  { id: "brobot", tracks: "Workouts, skip reasons, check-in times, reminders, and its guesses at your mood and energy from your chats", heard: "10 min ago" },
+  { id: "freshprep", tracks: "Meals prepped, planned, eaten and expired, nutrition and goals", heard: "35 min ago" },
+  { id: "makeperfect", tracks: "Practice sessions, practice days, ranks and milestones", heard: "2 h ago" },
   { id: "recipe-swipe", tracks: "Recipes sent to FreshPrep", heard: "yesterday" },
 ];
 
