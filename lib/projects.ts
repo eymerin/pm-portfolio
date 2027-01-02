@@ -2,7 +2,7 @@
 // Screenshots live in public/work/ (mock-ups designed from each app's real UI). UserBase and Hub
 // screens were captured from the apps running locally, on simulated and made-up data.
 
-export type ProjectSlug = "freshprep" | "makeperfect" | "brobot" | "userbase" | "hub" | "no-trouble";
+export type ProjectSlug = "freshprep" | "makeperfect" | "brobot" | "userbase" | "hub" | "no-trouble" | "privacy";
 
 /** srcDark: optional capture of the app in dark mode, shown when the visitor uses dark mode. */
 export type Screen = { src: string; alt: string; srcDark?: string };
@@ -68,6 +68,11 @@ const HB = {
   today: shot("hub-today-v3", "The Hub's Today screen with sample data: Push day from Brobot is next, above calories left, a FreshPrep dinner, a habit and MakePerfect practice in one list"),
   habits: shot("hub-habits-v3", "The Hub's Habits screen with sample data: two habits with their last 7 days as dots, and a Brobot reminder below them"),
   progress: shot("hub-progress-v3", "The Hub's Progress screen with sample data: workouts, practice sessions and meals eaten this week against each app's own targets"),
+};
+const PV = {
+  sharing: shot("privacy-sharing", "The Hub's Your apps screen: FreshPrep open to show what it shares, asking to confirm before it stops sharing"),
+  data: shot("privacy-data", "The Hub's Your data screen: save a full backup or a spreadsheet, or type DELETE to delete everything"),
+  lock: shot("privacy-lock", "The Hub's Settings with the lock turned on. It locks a minute after you leave"),
 };
 const NT = {
   message: shot("no-trouble-message", "No Trouble with a made-up customer email pasted in: it suggests the Emails going to spam workflow and quotes the sentence about junk folders"),
@@ -474,4 +479,76 @@ export const PROJECTS: Project[] = [
   },
 ];
 
-export const getProject = (slug: string) => PROJECTS.find((p) => p.slug === slug);
+/** Has its own pages and share picture, but isn't on Home's list. To add it there, move it into PROJECTS above, after Hub,
+ *  and check Home's count of products: this is work across five apps, not a seventh one. */
+const PRIVACY: Project = {
+  slug: "privacy",
+  name: "Privacy Controls",
+  color: "ub",
+  line: "See what each app shares, stop any of them, and take or delete your data.",
+  tagline: "Connected apps, with you in charge.",
+  summary:
+    "The privacy and security controls across my five connected apps. See what each one shares, stop any of them with a switch, and take your data or delete it.",
+  tags: ["Across five apps", "Security", "Privacy"],
+  meta: [
+    { label: "Role", value: "Solo: product, design, build" },
+    { label: "Platform", value: "Android and web, Supabase backend" },
+    { label: "Focus", value: "Control people can see and use" },
+  ],
+  problem: {
+    headline: "Connecting apps usually means sharing everything.",
+    body:
+      "One button connects it all. After that, it's hard to see who can read what, and harder to take it back.",
+  },
+  insight: "Give each app a key to its own room.",
+  steps: [
+    {
+      title: "See what's shared, and stop it",
+      body: "Every app has a line that says what it sends and a switch to stop it. The app keeps working on its own.",
+      screen: PV.sharing,
+    },
+    {
+      title: "Take your data, or delete it",
+      body: "Save every record as a file. Deleting says what goes and what stays before you confirm.",
+      screen: PV.data,
+    },
+    {
+      title: "Lock it on your phone",
+      body: "An optional lock uses the phone's fingerprint, face or PIN, and gives you a minute before it asks.",
+      screen: PV.lock,
+    },
+  ],
+  decisions: [
+    {
+      title: "A limited sign-in for each app",
+      body: "An app works with its own records. Features that cross apps take longer, because each needs its own agreed answer.",
+      tradeoff: "Safety vs. speed to build",
+    },
+    {
+      title: "Rules in the database",
+      body: "The data checks who's asking on every request. It's slower to change than a screen, and it covers every screen.",
+      tradeoff: "Certainty vs. flexibility",
+    },
+    {
+      title: "Stopping isn't deleting",
+      body: "Turning an app off keeps what it already sent. Deleting is its own step, so nobody loses history by accident.",
+      tradeoff: "Clear steps vs. fewer steps",
+    },
+  ],
+  status: {
+    headline: "The core is live. A few parts are waiting.",
+    points: [
+      "Live: separate rows for each person, limits for each app, the sharing switch and deleting all data",
+      "Built and not live yet: deleting a Hub account, and two smaller updates",
+      "One user today, me, so there are no results to report",
+    ],
+  },
+  caseStudy: "/projects/privacy",
+  screenNote: "Sample data, on screens rebuilt from the app for this site's demos.",
+  screens: [PV.sharing, PV.data, PV.lock],
+};
+
+/** Every project with pages, in the order "Next project" goes through them. */
+export const ALL_PROJECTS: Project[] = [...PROJECTS, PRIVACY];
+
+export const getProject = (slug: string) => ALL_PROJECTS.find((p) => p.slug === slug);

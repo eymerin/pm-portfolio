@@ -4,7 +4,7 @@ import type { ProjectSlug } from "@/lib/projects";
 /* FreshPrep, MakePerfect, Brobot and Hub are each app's current launcher icon, copied from its
    Android project (108-unit canvas, cropped to the middle 72 as Android does). When an app's icon
    changes, change it here: every page draws its marks from this file. No Trouble's is its favicon.
-   UserBase has no icon of its own, so its mark is drawn here. */
+   UserBase has no icon of its own, so its mark is drawn here. So is Privacy Controls', which covers all five apps. */
 const MARKS: Record<ProjectSlug, { viewBox: string; art: ReactNode }> = {
   freshprep: {
     viewBox: "18 18 72 72",
@@ -77,6 +77,16 @@ const MARKS: Record<ProjectSlug, { viewBox: string; art: ReactNode }> = {
         <g transform="translate(4 4)" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18" />
         </g>
+      </>
+    ),
+  },
+  privacy: {
+    viewBox: "0 0 24 24",
+    art: (
+      <>
+        <rect width="24" height="24" fill="#0D74CE" />
+        <path d="M12 4.5L18 6.8V11.6C18 15.3 15.5 18.2 12 19.5C8.5 18.2 6 15.3 6 11.6V6.8Z" fill="#fff" />
+        <path d="M9.3 11.9L11.3 13.9L14.9 10.2" stroke="#0D74CE" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" fill="none" />
       </>
     ),
   },

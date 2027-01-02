@@ -2,13 +2,13 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import AppMark from "@/components/ui/AppMark";
-import { PROJECTS, getProject, type Project } from "@/lib/projects";
+import { ALL_PROJECTS, PROJECTS, getProject, type Project } from "@/lib/projects";
 import { ROLE_LINE } from "@/lib/site";
 
 // The pictures that show when a page is shared: /og/home.png and one per project, drawn at build time.
 export const dynamic = "force-static";
 export const dynamicParams = false;
-export const generateStaticParams = () => ["home", ...PROJECTS.map((p) => p.slug)].map((slug) => ({ name: `${slug}.png` }));
+export const generateStaticParams = () => ["home", ...ALL_PROJECTS.map((p) => p.slug)].map((slug) => ({ name: `${slug}.png` }));
 
 /** Each theme's deep color, hero text and accent, from app/globals.css (light). */
 const DEEP: Record<Project["color"] | "home", [string, string]> = {

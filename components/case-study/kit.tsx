@@ -1,4 +1,4 @@
-// The shared parts of every case study, so all five keep the same sections, order and look.
+// The shared parts of every case study, so they all keep the same sections, order and look.
 // The format is described in docs/case-studies/README.md.
 import type { ReactNode } from "react";
 import Link from "next/link";

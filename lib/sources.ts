@@ -4,6 +4,7 @@ export const SOURCES = {
   myprotein: "https://us.myprotein.com/thezone/motivation/how-do-people-meal-prep-around-the-u-s",
   adquantum: "https://athletechnews.com/health-fitness-app-market-shows-promise-despite-decline-in-downloads/",
   pew: "https://www.pewresearch.org/internet/2016/03/22/lifelong-learning-and-technology/",
+  pewPrivacy: "https://www.pewresearch.org/internet/2023/10/18/how-americans-view-data-privacy/",
   imarc: "https://www.imarcgroup.com/education-apps-market",
   amplitude: "https://amplitude.com/blog/7-percent-retention-rule",
   macnamara: "https://www.psychologicalscience.org/news/releases/becoming-an-expert-takes-more-than-practice.html",

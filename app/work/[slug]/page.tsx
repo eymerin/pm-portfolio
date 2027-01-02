@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { PROJECTS, getProject } from "@/lib/projects";
+import { ALL_PROJECTS, getProject } from "@/lib/projects";
 import { pageMeta } from "@/lib/site";
 import AppMark from "@/components/ui/AppMark";
 import PhoneShot from "@/components/ui/PhoneShot";
@@ -12,7 +12,7 @@ import Reveal from "@/components/ui/Reveal";
 import { IconArrowLeft, IconArrowRight, IconCheck } from "@/components/ui/Icons";
 
 export function generateStaticParams() {
-  return PROJECTS.map((p) => ({ slug: p.slug }));
+  return ALL_PROJECTS.map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {

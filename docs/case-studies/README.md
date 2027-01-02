@@ -8,7 +8,7 @@ Detailed product data for each case study. These files are the source of truth f
 
 ## The format every case study follows
 
-FreshPrep and MakePerfect set the format. Read both pages before writing or changing one. The shared parts are in `components/case-study/kit.tsx`, so a change there reaches all five pages.
+FreshPrep and MakePerfect set the format. Read both pages before writing or changing one. The shared parts are in `components/case-study/kit.tsx`, so a change there reaches every page.
 
 | # | Section | What it does |
 |---|---|---|
@@ -63,6 +63,9 @@ Guided troubleshooting for support agents, a live web app. Page: `/projects/no-t
 
 ### Hub
 One list of the day from four other apps, an Android and web app. Page: `/projects/hub`. Facts come from the Hub repo.
+
+### Privacy Controls
+Privacy and security work across the five connected apps. Page: `/projects/privacy`. It isn't on Home's list. Facts come from the apps' repos, mostly the Hub's migrations and tests. Keep live, built and planned work apart.
 
 ## Usage
 
