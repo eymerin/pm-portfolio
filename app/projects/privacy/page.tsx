@@ -143,7 +143,7 @@ export default function PrivacyCaseStudy() {
           { title: "A limited sign-in for each app", body: "MakePerfect can read its practice sessions and can't read meals or habits. The cost is work on every feature that crosses apps: each one needs its own small, agreed answer from the Hub.", tradeoff: "Safety vs. speed to build" },
           { title: "Rules in the database", body: "Every table checks whose row it is before it answers. Changing a rule takes a migration and a test, which is slower than changing a screen. It also covers screens I haven't built yet.", tradeoff: "Certainty vs. flexibility" },
           { title: "Stopping keeps the past", body: "Turning an app off ends its sign-in and leaves what it already sent. Deleting is a separate choice, so nobody loses a month of history by pressing a switch.", tradeoff: "Clear steps vs. fewer steps" },
-          { title: "Chat stays out of the Hub", body: "Brobot sends Claude your chat so he can reply, and a notice says so before the first message. The Hub only gets facts like “workout done.” It can't explain a day from what you said, and I accepted that.", tradeoff: "Privacy vs. richer insight" },
+          { title: "Chat stays out of the Hub", body: "Brobot sends Claude your chat so he can reply, and a notice says so before the first message. The Hub never gets the messages. It gets results, like “workout done,” and Brobot's 1 to 5 guess at how your day went, and its settings say so. It can't tell you why a day went badly, and I accepted that.", tradeoff: "Privacy vs. richer insight" },
           { title: "A separate key for widgets", body: "A home screen widget has to work without opening the app. Its key can load the day and tick the Hub's own habits. The server keeps only a hash of it, so it can check the key and can't show it again.", tradeoff: "Convenience vs. one less key" },
           { title: "Only my apps, checked twice", body: "The Hub installs the copies packed inside it, and checks each file before installing. It gives a sign-in code only to an app with the right name and signature. Other developers' apps can't join this way.", tradeoff: "Trust vs. openness" },
           { title: "Saved sign-ins stay on the phone", body: "They're encrypted with a key Android holds, and left out of backups. After moving to a new phone, you sign in again.", tradeoff: "Protection vs. easy moves" },
@@ -168,6 +168,7 @@ export default function PrivacyCaseStudy() {
             ["Encrypted sign-ins", "All five apps, using the phone's own secure storage."],
             ["A notice before the first chat", "Brobot says what goes to Claude. Nothing goes to Claude until you tap “Got it.”"],
             ["Export and erase", "Hub, Brobot, FreshPrep and MakePerfect can save a copy and erase what they hold. In Recipe Swipe you can delete your account."],
+            ["A “What's shared” page", "Each app lists what it sends and where, in everyday words. I checked each list against the code, and fixed the lines that had fallen behind."],
             ["The Hub's lock", "Optional. Widgets still show their part of the day, and the setting says so."],
             ["Checks on every push", "Tests, a check for known problems in the packages I ship, and a scan for leaked keys."],
           ]} />
@@ -181,7 +182,6 @@ export default function PrivacyCaseStudy() {
         </Fold>
         <Fold title="Not built yet">
           <Rows items={[
-            ["Plain privacy pages", "One for each app, in everyday words."],
             ["Export for Recipe Swipe", "The other four have it. This one doesn't yet."],
           ]} />
         </Fold>
@@ -227,7 +227,7 @@ export default function PrivacyCaseStudy() {
         <Priorities items={[
           { title: "Switch on what's built", priority: "High", body: "Account deletion, the smaller widget answer and the new chat limits. Each goes live on its own, with a check after." },
           { title: "Ask five people", priority: "High", body: "Show them the sharing page and ask what Brobot sends. Their wrong answers are the next edit." },
-          { title: "Plain privacy pages", priority: "Medium", body: "Short enough to read, and checked against the code so they stay true." },
+          { title: "Keep the lists true", priority: "Medium", body: "A new feature can make an old sentence wrong. I want a test that fails when an app sends something its page doesn't mention." },
         ]} />
         <Lessons items={[
           ["Write down where data goes first", "I made a map of what each app keeps, sends and deletes. The limits for each app came after I could see it all on one page."],
