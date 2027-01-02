@@ -3,12 +3,14 @@ import { Inter_Tight } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import { ROLE_LINE, SITE } from "@/lib/site";
 
 const interTight = Inter_Tight({ subsets: ["latin"], variable: "--font-inter-tight", display: "swap" });
 
+// Each page sets its own title, description and preview (pageMeta in lib/site.ts).
 export const metadata: Metadata = {
-  title: "Garrett Young | Product Manager",
-  description: "Garrett Young's product management portfolio: shipped products, case studies, and the decisions behind them.",
+  metadataBase: new URL(SITE),
+  title: `Garrett Young | ${ROLE_LINE}`,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

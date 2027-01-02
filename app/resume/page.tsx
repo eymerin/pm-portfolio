@@ -1,13 +1,15 @@
-import type { Metadata } from "next";
 import { CONTACT } from "@/lib/contact";
+import { pageMeta } from "@/lib/site";
 import { IconFile, IconLinkedIn, IconMail } from "@/components/ui/Icons";
 
-export const metadata: Metadata = {
-  title: "Résumé | Garrett Young",
+export const metadata = pageMeta({
+  path: "/resume",
+  title: "Résumé",
   description: "Résumé of Garrett Young, product-focused technical professional seeking an Associate Product Manager role.",
-};
+});
 
-type Role = { title: string; dates: string; bullets: string[] };
+/** id: what the Home numbers link to. */
+type Role = { id?: string; title: string; dates: string; bullets: string[] };
 type Job = { company: string; location: string; roles: Role[] };
 
 // Source: "Garrett Young - Resume Draft" Claude Doc (rev 36). Keep the two in sync.
@@ -17,6 +19,7 @@ const EXPERIENCE: Job[] = [
     location: "Lehi, UT",
     roles: [
       {
+        id: "knowledge-program-analyst",
         title: "Knowledge Program Analyst",
         dates: "Aug 2026 – Present",
         bullets: [
@@ -68,6 +71,7 @@ const EXPERIENCE: Job[] = [
     location: "Salt Lake City, UT",
     roles: [
       {
+        id: "health-information-specialist",
         title: "Health Information Specialist",
         dates: "Mar 2014 – June 2020",
         bullets: [
@@ -141,7 +145,7 @@ export default function Resume() {
               </h3>
               <div className="mt-4 flex flex-col gap-6 border-l-2 border-site-border pl-5">
                 {job.roles.map((role) => (
-                  <div key={role.title}>
+                  <div key={role.title} id={role.id} className="scroll-mt-24">
                     <p className="font-semibold text-site-ink">
                       {role.title} <span className="font-normal text-sm text-site-muted">· {role.dates}</span>
                     </p>
