@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PROJECTS, getProject } from "@/lib/projects";
-import { CONTACT } from "@/lib/contact";
+import { pageMeta } from "@/lib/site";
 import AppMark from "@/components/ui/AppMark";
 import PhoneShot from "@/components/ui/PhoneShot";
 import DesktopShot from "@/components/ui/DesktopShot";
+import NextProject from "@/components/work/NextProject";
 import PhoneCarousel from "@/components/work/PhoneCarousel";
 import Reveal from "@/components/ui/Reveal";
-import { IconArrowLeft, IconArrowRight, IconCheck, IconMail } from "@/components/ui/Icons";
+import { IconArrowLeft, IconArrowRight, IconCheck } from "@/components/ui/Icons";
 
 export function generateStaticParams() {
   return PROJECTS.map((p) => ({ slug: p.slug }));
@@ -17,14 +18,12 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const p = getProject((await params).slug);
   if (!p) return {};
-  return { title: `${p.name} | Garrett Young`, description: p.summary };
+  return pageMeta({ path: `/work/${p.slug}`, title: p.name, description: p.summary, image: p.slug });
 }
 
 export default async function ProjectSnapshot({ params }: { params: Promise<{ slug: string }> }) {
   const p = getProject((await params).slug);
   if (!p) notFound();
-  const idx = PROJECTS.findIndex((x) => x.slug === p.slug);
-  const next = PROJECTS[(idx + 1) % PROJECTS.length];
   const desktop = p.device === "desktop";
   const caseStudy = p.caseStudy === "soon" ? null : p.caseStudy;
 
@@ -33,7 +32,7 @@ export default async function ProjectSnapshot({ params }: { params: Promise<{ sl
       {/* ── HERO: same roles and classes as the Home hero ── */}
       <section data-deep-hero className="bg-site-deep text-site-ondeep">
         <div className="max-w-6xl mx-auto px-6 sm:px-8 pt-8 pb-16 sm:pb-20">
-          <Link href="/#work" className="inline-flex items-center gap-2 text-sm text-site-deepsub hover:text-site-ondeep transition-colors mb-10">
+          <Link href="/#work" className="inline-flex min-h-11 items-center gap-2 text-sm text-site-deepsub hover:text-site-ondeep transition-colors mb-6">
             <IconArrowLeft size={16} /> All work
           </Link>
           <div className={`grid grid-cols-[minmax(0,1fr)] ${desktop ? "lg:grid-cols-2" : "lg:grid-cols-[minmax(0,1fr)_320px]"} gap-14 items-center`}>
@@ -93,7 +92,7 @@ export default async function ProjectSnapshot({ params }: { params: Promise<{ sl
           <p className="text-lg leading-relaxed text-site-secondary">{p.problem.body}</p>
         </Reveal>
         <Reveal delay={120} className={`rounded-[20px] bg-site-tint p-8 sm:p-10 flex flex-col justify-center`}>
-          <p className={`text-sm font-semibold tracking-[0.08em] uppercase mb-4 text-site-accent`}>The insight</p>
+          <p className={`text-sm font-semibold tracking-[0.08em] uppercase mb-4 text-site-tintink`}>The insight</p>
           <blockquote className="font-display font-semibold text-2xl sm:text-3xl leading-snug text-site-ink">
             &ldquo;{p.insight}&rdquo;
           </blockquote>
@@ -155,7 +154,7 @@ export default async function ProjectSnapshot({ params }: { params: Promise<{ sl
             <p className={`text-sm font-semibold tracking-[0.08em] uppercase mb-4 text-site-accent`}>Where it stands</p>
             <h2 className="font-display font-semibold text-3xl tracking-tight leading-tight text-site-ink mb-6">{p.status.headline}</h2>
             {caseStudy && (
-              <Link href={caseStudy} className={`inline-flex items-center gap-2 font-semibold text-site-accent group`}>
+              <Link href={caseStudy} className={`inline-flex min-h-11 items-center gap-2 font-semibold text-site-accent group`}>
                 Read the full case study <IconArrowRight className="transition-transform group-hover:translate-x-1" />
               </Link>
             )}
@@ -174,23 +173,7 @@ export default async function ProjectSnapshot({ params }: { params: Promise<{ sl
         </Reveal>
       </section>
 
-      {/* ── NEXT ── */}
-      <section className="border-t border-site-border">
-        <div className="max-w-6xl mx-auto px-6 sm:px-8 py-14 flex flex-wrap items-center justify-between gap-8">
-          <Link href={`/work/${next.slug}`} className="group flex items-center gap-4">
-            <AppMark slug={next.slug} size={48} />
-            <span>
-              <span className="block text-sm text-site-muted">Next project</span>
-              <span className="flex items-center gap-2 font-display font-semibold text-2xl text-site-ink group-hover:text-site-accent transition-colors">
-                {next.name} <IconArrowRight className="transition-transform group-hover:translate-x-1" />
-              </span>
-            </span>
-          </Link>
-          <a href={`mailto:${CONTACT.email}`} className="inline-flex items-center gap-2 px-6 py-[11px] rounded-md border border-site-strong text-site-ink text-[19px] font-medium hover:border-site-accent hover:text-site-accent transition-colors">
-            <IconMail /> Talk to me about {p.name}
-          </a>
-        </div>
-      </section>
+      <NextProject slug={p.slug} />
     </div>
   );
 }

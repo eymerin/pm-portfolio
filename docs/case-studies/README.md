@@ -8,23 +8,26 @@ Detailed product data for each case study. These files are the source of truth f
 
 ## The format every case study follows
 
-FreshPrep and MakePerfect set the format. Read both pages before writing or changing one, and copy their markup.
+FreshPrep and MakePerfect set the format. Read both pages before writing or changing one. The shared parts are in `components/case-study/kit.tsx`, so a change there reaches all five pages.
 
 | # | Section | What it does |
 |---|---|---|
-| 1 | Hero | Name, what it does and for whom, three cited numbers, a button to the demos |
+| 1 | Hero | Name, what it does and for whom, three cited numbers, buttons to the demos and to the live app if there is one. Right below: the three decisions that matter most |
 | 2 | Problem | The user's problem as a headline, four ways it shows up |
-| 3 | Market | The gap, how it was validated, the first target user |
+| 3 | Market | The gap and the first target user. Folded: market detail and how the gap was checked |
 | 4 | Insight | The one idea behind the design, and the harder problem |
-| 5 | Business case | The one metric the design centers on, a model labeled as a model, decisions mapped to metrics |
-| 6 | Demos | Four working demos, each with a problem and a decision |
-| 7 | Decisions | "What I chose and why," each with its tradeoff |
-| 8 | Scope | What shipped, what didn't, what changed during build |
-| 9 | Metrics | What I'd measure, with a hypothesis, then revenue paths |
-| 10 | Next | Priorities, and what building it taught me |
+| 5 | Business case | The one metric the design centers on, a model with a low case, a high case and what would prove it wrong. Folded: decisions mapped to metrics |
+| 6 | Demos | Four working demos, each with a problem and a decision. Two in view, two folded |
+| 7 | Decisions | "What I chose and why," each with its tradeoff. Five in view, three folded |
+| 8 | Scope | What it has, what waited, what changed during build, all folded |
+| 9 | Metrics | Whether there are results, the first number to watch and a hypothesis. Folded: all metrics, revenue paths |
+| 10 | Next | Priorities, what building it taught me, one closing line only this project could have, then the next project |
 
 - Lead with the product and the user's problem. Mistakes go in section 8, in a line or two.
-- Cite every outside number with its source and year. Label anything modeled.
+- FreshPrep also has a UX audit, between Scope and Metrics.
+- Aim for about 1,500 words in view. Fold good detail instead of deleting it.
+- Don't reuse sentences between pages.
+- Cite every outside number with its source and year. Link it from `lib/sources.ts`, but only to a page you've opened that says the same thing. Label anything modeled.
 - Demos follow the real app's rules and look. They're scripted: no AI calls, no accounts, no network.
 - Check every product fact against the app's own repo.
 
@@ -48,7 +51,7 @@ Universal structured practice system. Mobile-first web app using localStorage.
 Live page: `/projects/skilltrainer`
 
 ### FreshPrep (`freshprep/`)
-Meal prep execution system. Shipped as an Android app.
+Meal prep execution system, a working Android app.
 Live page: `/projects/freshprep`
 Documentation: placeholder, to be filled.
 
