@@ -334,7 +334,7 @@ export const PROJECTS: Project[] = [
       headline: "Working, with two of my apps learned.",
       points: [
         "Brobot and FreshPrep are learned, and the workspace runs on my own computer",
-        "Simulated result: two FreshPrep ideas, each tried on 5,000 simulated users, showed no clear difference. The simulation couldn't model the part of either change that mattered, so I don't read that as an answer",
+        "Simulated result, not real usage: a FreshPrep reminder before food expires raised prepped meals eaten by 2.5% among 323 simulated people, and 5% turned notifications off. A second idea changed a screen, which the simulation can't test",
         "Brobot's results need a fresh run, so I'm not quoting them here",
       ],
     },
