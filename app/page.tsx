@@ -3,6 +3,7 @@ import { PROJECTS } from "@/lib/projects";
 import { CONTACT } from "@/lib/contact";
 import { pageMeta, ROLE_LINE } from "@/lib/site";
 import AppMark from "@/components/ui/AppMark";
+import DesktopShot from "@/components/ui/DesktopShot";
 import PhoneShot from "@/components/ui/PhoneShot";
 import Reveal from "@/components/ui/Reveal";
 import { IconMail, IconLinkedIn } from "@/components/ui/Icons";
@@ -84,24 +85,24 @@ export default function Home() {
         <ol className="border-b border-site-border">
           {PROJECTS.map((p, i) => (
             <Reveal as="li" key={p.slug} delay={i * 80} className="border-t border-site-border">
-              <Link href={`/work/${p.slug}`} className={`group grid grid-cols-[24px_48px_minmax(0,1fr)] sm:grid-cols-[32px_56px_minmax(0,1fr)_auto] items-center gap-x-3 sm:gap-x-5 gap-y-5 ${i < 2 ? "py-8" : "py-5"}`}>
+              <Link href={`/work/${p.slug}`} className="group grid grid-cols-[24px_48px_minmax(0,1fr)] sm:grid-cols-[32px_56px_minmax(0,1fr)_auto] items-center gap-x-3 sm:gap-x-5 gap-y-5 py-8">
                 <span className="font-display text-lg text-site-accent">{NUMERALS[i]}</span>
                 <AppMark slug={p.slug} size={48} />
                 <span>
                   <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                    <span className={`text-site-ink group-hover:text-site-accent transition-colors ${i < 2 ? "font-display font-semibold text-2xl sm:text-[28px]" : "text-lg sm:text-xl"}`}>{p.name}</span>
+                    <span className="text-site-ink group-hover:text-site-accent transition-colors font-display font-semibold text-2xl sm:text-[28px]">{p.name}</span>
                     <span className="text-[13px] px-3 py-1 rounded-full bg-site-tint text-site-tintink">{p.live ? "Live to try" : p.tags[p.tags.length - 1]}</span>
                   </span>
                   <span className="block mt-1.5 text-[15px] sm:text-base leading-snug text-site-secondary max-w-[520px]">{p.line}</span>
                 </span>
-                {/* The first two also show the product. */}
-                {i < 2 && (
-                  <span className={`theme-${p.color} col-span-3 sm:col-span-1 flex justify-center gap-4 h-[240px] sm:w-[320px] overflow-hidden rounded-2xl bg-site-tint pt-7 px-6`}>
-                    {p.screens.slice(0, 2).map((s) => (
-                      <PhoneShot key={s.src} screen={s} sizes="130px" className="w-[130px] self-start" />
-                    ))}
-                  </span>
-                )}
+                {/* Desktop apps get one large shot, cropped at the edge so it stays readable. */}
+                <span className={`theme-${p.color} col-span-3 sm:col-span-1 flex h-[240px] sm:w-[320px] overflow-hidden rounded-2xl bg-site-tint pt-7 ${p.device === "desktop" ? "pl-7" : "justify-center gap-4 px-6"}`}>
+                  {p.device === "desktop" ? (
+                    <DesktopShot screen={p.screens[0]} sizes="480px" className="w-[480px] shrink-0 self-start" />
+                  ) : (
+                    p.screens.slice(0, 2).map((s) => <PhoneShot key={s.src} screen={s} sizes="130px" className="w-[130px] self-start" />)
+                  )}
+                </span>
               </Link>
             </Reveal>
           ))}
