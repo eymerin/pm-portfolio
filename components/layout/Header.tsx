@@ -11,7 +11,9 @@ const NAV = [
 
 export default function Header() {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
+  // The page the menu was opened on, so it closes by itself on any other page.
+  const [openOn, setOpenOn] = useState<string | null>(null);
+  const open = openOn === pathname;
   const [scrolled, setScrolled] = useState(false);
   // True while a drenched section (marked data-deep-hero) is still under the header.
   const [overDeep, setOverDeep] = useState(false);
@@ -31,13 +33,11 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, [pathname]);
 
-  useEffect(() => setOpen(false), [pathname]);
-
   const onDeep = overDeep && !open;
 
   // Small uppercase, letter-spaced nav (matches the chosen builder style).
   const linkClass = (match: string | null) =>
-    `text-[13px] uppercase tracking-[0.16em] transition-colors ${
+    `inline-flex min-h-11 items-center text-[13px] uppercase tracking-[0.16em] transition-colors ${
       onDeep
         ? "text-site-ondeep/75 hover:text-site-ondeep"
         : match && pathname.startsWith(match) ? "text-site-ink" : "text-site-ink/75 hover:text-site-accent"
@@ -50,7 +50,7 @@ export default function Header() {
       }`}
     >
       <div className="max-w-6xl mx-auto px-6 sm:px-8 h-16 flex items-center justify-between gap-6">
-        <Link href="/" className={`text-[13px] font-medium uppercase tracking-[0.16em] transition-colors ${onDeep ? "text-site-ondeep" : "text-site-ink hover:text-site-accent"}`}>
+        <Link href="/" className={`inline-flex min-h-11 items-center text-[13px] font-medium uppercase tracking-[0.16em] transition-colors ${onDeep ? "text-site-ondeep" : "text-site-ink hover:text-site-accent"}`}>
           Garrett Young
         </Link>
 
@@ -66,8 +66,8 @@ export default function Header() {
         </nav>
 
         <button
-          className={`sm:hidden -mr-2 p-2 ${onDeep ? "text-site-ondeep" : "text-site-ink"}`}
-          onClick={() => setOpen(!open)}
+          className={`sm:hidden -mr-3 w-11 h-11 inline-flex items-center justify-center ${onDeep ? "text-site-ondeep" : "text-site-ink"}`}
+          onClick={() => setOpenOn(open ? null : pathname)}
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           aria-controls="mobile-nav"
@@ -82,9 +82,9 @@ export default function Header() {
 
       {open && (
         <nav id="mobile-nav" aria-label="Main" className="sm:hidden border-t border-site-border bg-site-bg">
-          <div className="px-6 py-5 flex flex-col gap-5">
+          <div className="px-6 py-3 flex flex-col gap-1">
             {NAV.map((item) => (
-              <Link key={item.label} href={item.href} onClick={() => setOpen(false)} className={linkClass(item.match)}>
+              <Link key={item.label} href={item.href} onClick={() => setOpenOn(null)} className={linkClass(item.match)}>
                 {item.label}
               </Link>
             ))}
