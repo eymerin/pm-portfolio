@@ -16,6 +16,8 @@ export type Project = {
   name: string;
   /** Tailwind color key and page theme (see app/globals.css) */
   color: "fp" | "mp" | "bb" | "ub" | "hb" | "nt";
+  /** What it is, in one plain line, for the Home list. */
+  line: string;
   tagline: string;
   summary: string;
   tags: string[];
@@ -78,6 +80,7 @@ export const PROJECTS: Project[] = [
     slug: "freshprep",
     name: "FreshPrep",
     color: "fp",
+    line: "Keeps track of the meals you prepped: what's ready, what's still fresh, what to eat when.",
     tagline: "Meal prep fails after cooking, not before it.",
     summary:
       "A meal prep system for the week after cooking: what you made, what's still fresh, and what to eat when.",
@@ -101,7 +104,7 @@ export const PROJECTS: Project[] = [
       },
       {
         title: "See what's ready and what's expiring",
-        body: "Freshness bars and status pills show what to eat first. Expired meals never show up for scheduling.",
+        body: "Freshness bars and status pills show what to eat first. When you fill a day, expired meals aren't offered.",
         screen: FP.ready,
       },
       {
@@ -113,7 +116,7 @@ export const PROJECTS: Project[] = [
     decisions: [
       {
         title: "Coverage first, counts second",
-        body: "After a prep session the app says \"Covered through Sunday,\" not \"4 meals remaining.\" The counts wait on the Ready screen for when you're choosing what to eat.",
+        body: "After a prep session the app says \"Covered through Sunday.\" The counts wait on the Ready screen for when you're choosing what to eat.",
         tradeoff: "Clarity vs. precision",
       },
       {
@@ -122,17 +125,17 @@ export const PROJECTS: Project[] = [
         tradeoff: "Automation vs. control",
       },
       {
-        title: "No account, data stays on the device",
-        body: "Nothing stands between installing and using it. Sync can wait until the core loop proves itself.",
-        tradeoff: "Offline-first vs. sync",
+        title: "No account needed",
+        body: "Your food and plans live on the phone, so you can start right after installing. Connecting to the Hub is optional.",
+        tradeoff: "Easy start vs. sync",
       },
     ],
     status: {
       headline: "Built solo and working on Android.",
       points: [
-        "Designed around the 7% Day-30 retention typical of health apps (Adjust, 2023)",
-        "Eight documented product decisions, each with its tradeoff",
-        "Interactive demos of four core flows in the case study",
+        "There's no data from other users yet, so there are no results to report",
+        "Measured and improved: creating a recipe went from 26 taps to 19",
+        "Four working demos in the case study, with no sign-up",
       ],
     },
     caseStudy: "/projects/freshprep",
@@ -142,6 +145,7 @@ export const PROJECTS: Project[] = [
     slug: "makeperfect",
     name: "MakePerfect",
     color: "mp",
+    line: "Practice sessions for any skill, planned before you start and logged honestly.",
     tagline: "Showing up is solved. Getting better isn't.",
     summary:
       "Structured practice for people who already show up but still aren't improving. Any skill, one system.",
@@ -165,7 +169,7 @@ export const PROJECTS: Project[] = [
       },
       {
         title: "Log honestly, one thumb",
-        body: "A timer or rep counter for each exercise, and a required status before moving on: complete or partial, or rescheduled where the routine allows it.",
+        body: "A timer or rep counter for each exercise. One tap saves it as done, partial or skipped, so the log shows what really happened.",
         screen: MP.session,
       },
       {
@@ -181,9 +185,9 @@ export const PROJECTS: Project[] = [
         tradeoff: "Structure vs. flexibility",
       },
       {
-        title: "Status required, no default",
-        body: "A required choice produces an honest log. An optional field produces a field that gets skipped.",
-        tradeoff: "Friction vs. signal quality",
+        title: "Every exercise gets a status",
+        body: "Done, partial or skipped. The main button says which one it will save, so moving on takes one tap and the log stays honest.",
+        tradeoff: "Speed vs. honest data",
       },
       {
         title: "Mastery ranks replaced XP",
@@ -194,9 +198,9 @@ export const PROJECTS: Project[] = [
     status: {
       headline: "Built solo, with web and Android builds.",
       points: [
-        "Designed around the 3% Day-30 retention typical of education apps (AppsFlyer, 2022)",
+        "There's no data from other users yet, so there are no results to report",
         "Works for any skill: the user brings the domain, the app brings the structure",
-        "Interactive demos of onboarding, sessions and progress in the case study",
+        "Four working demos in the case study, with no sign-up",
       ],
     },
     caseStudy: "/projects/skilltrainer",
@@ -206,6 +210,7 @@ export const PROJECTS: Project[] = [
     slug: "brobot",
     name: "Brobot",
     color: "bb",
+    line: "A robot buddy who texts you at gym time and bargains hard for your best.",
     tagline: "Always in your corner. Hard to talk down.",
     summary:
       "Brobot texts you at gym time, cheers for your best, and bargains hard to help you reach it. He's happy to help any time: he writes your workouts, and reminds you to take your supplements and get to bed on time.",
@@ -270,6 +275,7 @@ export const PROJECTS: Project[] = [
     slug: "userbase",
     name: "UserBase",
     color: "ub",
+    line: "Simulates thousands of people using an app, so I can practice product decisions.",
     tagline: "A practice ground for product decisions.",
     summary:
       "UserBase learns an app, simulates thousands of people using it for weeks, and hands me the data a PM works from. Every number it produces is simulated and labeled that way.",
@@ -324,7 +330,7 @@ export const PROJECTS: Project[] = [
       points: [
         "Brobot and FreshPrep are learned, and the workspace runs on my own computer",
         "Simulated result: two FreshPrep ideas, each tried on 5,000 simulated users, showed no clear difference. The simulation couldn't model the part of either change that mattered, so I don't read that as an answer",
-        "I fixed a bug that hid part of the screen from the simulated users in Brobot, so I'm not quoting those results here",
+        "Brobot's results need a fresh run, so I'm not quoting them here",
       ],
     },
     caseStudy: null,
@@ -336,6 +342,7 @@ export const PROJECTS: Project[] = [
     slug: "hub",
     name: "Hub",
     color: "hb",
+    line: "Your whole day from four apps, in one list.",
     tagline: "Your whole day, from every app, in one list.",
     summary:
       "One screen for the workouts, meals, practice and habits that live in four other apps. It shows what's next, then opens the right app to do it.",
@@ -401,6 +408,7 @@ export const PROJECTS: Project[] = [
     slug: "no-trouble",
     name: "No Trouble",
     color: "nt",
+    line: "Guided troubleshooting that gives support agents the next question to ask.",
     tagline: "The hard part of a ticket is knowing what to ask.",
     summary:
       "Guided troubleshooting for support agents. Paste what the customer wrote, answer one question at a time, and finish with a fix or a report engineering can use.",
@@ -453,7 +461,7 @@ export const PROJECTS: Project[] = [
     status: {
       headline: "Live, and free to try.",
       points: [
-        "31 workflows across 14 areas, and 65 common errors explained",
+        "30 workflows across 13 areas, plus triage, and 65 common errors explained",
         "On 87 test problems it hadn't seen, the right workflow came first 82 times. I had AI write the test messages, so real ones will be harder",
         "No accounts yet: workflows and sessions stay in one browser, so teams can't share them",
       ],
