@@ -159,7 +159,7 @@ export default function PrivacyCaseStudy() {
             ["Limits for each app", "An app reads and sends as itself. It can't act as another app or as the Hub."],
             ["Stop and start sharing", "Turning an app off ends its sign-in and blocks a new one until you turn it back on."],
             ["Single-use codes", "One sign-in covers the set. Codes expire, and the server keeps only a hash."],
-            ["The widget's own key", "Loads today and ticks habits. Making a new key ends the old one."],
+            ["The widget's own key", "Loads only what the widgets show, and ticks habits. Making a new key ends the old one."],
             ["Delete all data", "Removes your records from the Hub, and nobody else's. An app you turned off stays off."],
           ]} />
         </Fold>
@@ -176,7 +176,6 @@ export default function PrivacyCaseStudy() {
         <Fold title="Built, not live yet">
           <Rows items={[
             ["Delete your Hub account", "Built and tested. It asks for your password again first, and a connected app can't do it."],
-            ["A smaller answer for widgets", "Trims what the widget's key loads to what the widgets show."],
             ["Updated daily limits for Brobot's chat", "A new way of counting requests, run only by the server."],
           ]} />
         </Fold>
@@ -225,7 +224,7 @@ export default function PrivacyCaseStudy() {
 
       <Section id="next" label="What's Next" title="Next priorities and what building this taught me.">
         <Priorities items={[
-          { title: "Switch on what's built", priority: "High", body: "Account deletion, the smaller widget answer and the new chat limits. Each goes live on its own, with a check after." },
+          { title: "Switch on what's built", priority: "High", body: "Account deletion and the new chat limits. Each goes live on its own, with a check after." },
           { title: "Ask five people", priority: "High", body: "Show them the sharing page and ask what Brobot sends. Their wrong answers are the next edit." },
           { title: "Keep the lists true", priority: "Medium", body: "A new feature can make an old sentence wrong. I want a test that fails when an app sends something its page doesn't mention." },
         ]} />

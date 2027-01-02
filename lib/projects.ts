@@ -539,7 +539,7 @@ const PRIVACY: Project = {
     headline: "The core is live. A few parts are waiting.",
     points: [
       "Live: separate rows for each person, limits for each app, the sharing switch and deleting all data",
-      "Built and not live yet: deleting a Hub account, and two smaller updates",
+      "Built and not live yet: deleting a Hub account, and new daily limits for Brobot's chat",
       "One user today, me, so there are no results to report",
     ],
   },
