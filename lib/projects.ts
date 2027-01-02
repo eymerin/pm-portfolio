@@ -462,7 +462,7 @@ export const PROJECTS: Project[] = [
       headline: "Live, and free to try.",
       points: [
         "30 workflows across 13 areas, plus triage, and 65 common errors explained",
-        "On 87 test problems it hadn't seen, the right workflow came first 82 times. I had AI write the test messages, so real ones will be harder",
+        "On 87 test problems it hadn't seen, the right workflow came first 80 times. I had AI write the test messages, so real ones will be harder",
         "No accounts yet: workflows and sessions stay in one browser, so teams can't share them",
       ],
     },

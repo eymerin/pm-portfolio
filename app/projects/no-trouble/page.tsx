@@ -199,7 +199,7 @@ export default function NoTroubleCaseStudy() {
           ["Workflows learned to hand off to each other", "Each problem began as its own closed path. But a “crash” is often a failed update, and a missing email is often sitting in junk. Now a session can move to another workflow and keep what it has learned."],
           ["One session became several", "Agents rarely work one ticket at a time, and leaving a session used to end it. Each ticket now has its own, and you can switch between them."],
           ["Workflows moved out of the code", "The first ones could only be changed by a developer. They became plain files with automatic checks, and that made the builder possible, so a support lead can write their own."],
-          ["The message reader was rebuilt after a fairer test", "The first version used phrases I wrote by hand. It did well on the messages I'd tuned it with and got only 32 of 58 new ones right. Its replacement learned from example messages, and now puts the right workflow first for 82 of 87 it has never seen. AI wrote those messages, so real ones will be harder."],
+          ["The message reader was rebuilt after a fairer test", "The first version used phrases I wrote by hand. It did well on the messages I'd tuned it with and got only 32 of 58 new ones right. Its replacement learned from example messages, and now puts the right workflow first for 80 of 87 it has never seen. AI wrote those messages, so real ones will be harder."],
         ]} />
       </Section>
 
